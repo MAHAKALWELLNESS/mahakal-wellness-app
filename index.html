@@ -1600,6 +1600,448 @@ html[lang="hi"] #mwTour .mwt-card.mwt-tight .mwt-title{line-height:1.28;}
 })();
 </script>
 <!-- MW-TOUR-END -->
+<!-- MW-NOTIF-START (the "Turn on notifications" popup: it lights up the bell like the App Tour does, lets the customer allow notifications with one tap, and - while they stay off - comes back now and then) -->
+<style id="mwNotifCss">
+/* ---------- the popup: a dark screen with a bright "window" (spotlight) on the bell and a card with the words - the same look as the App Tour ---------- */
+#mwNotif{position:fixed; left:0; top:0; right:0; bottom:0; z-index:2147483000; overflow:hidden; touch-action:none; -webkit-tap-highlight-color:transparent; font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',sans-serif;}
+#mwNotif *{box-sizing:border-box; letter-spacing:normal; text-transform:none;}
+#mwNotif .mwn-dim{position:absolute; left:0; top:0; right:0; bottom:0; background:rgba(16,12,48,.78); transition:opacity .25s;}
+#mwNotif.mwn-spot .mwn-dim{opacity:0;}
+#mwNotif .mwn-hole{position:absolute; left:0; top:0; width:0; height:0; opacity:0; pointer-events:none; box-shadow:0 0 0 200vmax rgba(16,12,48,.78);
+  transition:left .3s cubic-bezier(.4,0,.2,1), top .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1), height .3s cubic-bezier(.4,0,.2,1), border-radius .3s, opacity .2s;}
+#mwNotif.mwn-spot .mwn-hole{opacity:1;}
+#mwNotif .mwn-hole.mwn-jump{transition:opacity .2s;}
+#mwNotif .mwn-hole::after{content:''; position:absolute; left:-4px; top:-4px; right:-4px; bottom:-4px; border-radius:inherit; border:3px solid #fff; animation:mwnPulse 1.5s ease-in-out infinite;}
+@keyframes mwnPulse{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(1.08);}}
+#mwNotif .mwn-card{position:absolute; left:0; right:0; top:0; margin:0 auto; width:min(94vw, 420px); background:#fff; color:#1F2347; border-radius:24px; padding:16px 16px 14px; overflow-x:hidden; overflow-y:auto; touch-action:pan-y; outline:none;
+  box-shadow:0 20px 50px rgba(10,8,40,.55), 0 0 0 1px rgba(255,255,255,.5); transition:top .3s cubic-bezier(.4,0,.2,1);}
+#mwNotif .mwn-card.mwn-jump{transition:none;}
+#mwNotif .mwn-card.mwn-in{animation:mwnIn .28s ease-out;}
+@keyframes mwnIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+#mwNotif .mwn-head{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
+#mwNotif .mwn-ico{flex:none; width:48px; height:48px; border-radius:15px; display:flex; align-items:center; justify-content:center; background:var(--mwn-i,#FFA62B); color:#fff; font-size:26px; line-height:1; font-weight:800; overflow:hidden;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 3px 0 rgba(0,0,0,.16); transition:background-color .25s;}
+#mwNotif .mwn-title{flex:1 1 auto; min-width:0; margin:0; font-size:18px; line-height:1.25; font-weight:800; color:#1F2347;}
+#mwNotif .mwn-head .mw-lang{flex:none; margin-left:auto; --mw-lang-h:30px; --mw-lang-on:var(--mwn-c,#A86400); --mw-lang-fg:#33305C; --mw-lang-bg:#fff; --mw-lang-line:#D6D2EE;}
+#mwNotif .mwn-text{margin:0 0 12px; font-size:14.5px; line-height:1.5; font-weight:500; color:#3B3963; white-space:pre-line;}
+#mwNotif .mwn-btns{display:flex; gap:10px;}
+#mwNotif .mwn-btn{flex:1 1 auto; min-height:46px; padding:6px 16px; border:0; border-radius:14px; font-family:inherit; font-size:15px; font-weight:800; line-height:1.15; cursor:pointer;}
+#mwNotif .mwn-alt{flex:0 0 auto; background:#EFEDFA; color:#4B4780;}
+#mwNotif .mwn-main{background:var(--mwn-c,#A86400); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.25); transition:background-color .25s;}
+#mwNotif .mwn-main:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.25);}
+#mwNotif .mwn-main[disabled]{opacity:.72; cursor:default; transform:none; box-shadow:0 4px 0 rgba(0,0,0,.25);}
+#mwNotif button:focus{outline:none;}
+#mwNotif.mwn-kb button:focus-visible{outline:3px solid #FFB300; outline-offset:2px;}
+html[lang="hi"] #mwNotif .mwn-text{line-height:1.6;}
+html[lang="hi"] #mwNotif .mwn-title{line-height:1.35;}
+@media (max-height:640px){
+  #mwNotif .mwn-card{padding:12px 14px 12px; border-radius:20px;}
+  #mwNotif .mwn-head{margin-bottom:7px;}
+  #mwNotif .mwn-ico{width:40px; height:40px; font-size:22px; border-radius:12px;}
+  #mwNotif .mwn-title{font-size:16.5px;}
+  #mwNotif .mwn-text{font-size:13.5px; margin-bottom:9px;}
+  #mwNotif .mwn-btn{min-height:42px; font-size:14px;}
+}
+/* a very small screen where the card does not fit above or below the lit bell: a more compact card (set by the script) */
+#mwNotif .mwn-card.mwn-tight{padding:8px 12px 9px; border-radius:18px;}
+#mwNotif .mwn-card.mwn-tight .mwn-head{gap:9px; margin-bottom:4px;}
+#mwNotif .mwn-card.mwn-tight .mwn-ico{width:28px; height:28px; font-size:16px; border-radius:9px;}
+#mwNotif .mwn-card.mwn-tight .mwn-title{font-size:15px; line-height:1.22;}
+#mwNotif .mwn-card.mwn-tight .mwn-text{font-size:12.7px; line-height:1.34; margin-bottom:6px;}
+html[lang="hi"] #mwNotif .mwn-card.mwn-tight .mwn-text{line-height:1.44;}
+html[lang="hi"] #mwNotif .mwn-card.mwn-tight .mwn-title{line-height:1.28;}
+#mwNotif .mwn-card.mwn-tight .mwn-btn{min-height:42px; font-size:13.5px;}
+@media (prefers-reduced-motion:reduce){#mwNotif *,#mwNotif *::after{animation:none !important; transition:none !important;}}
+</style>
+<script id="mwNotifJs">
+/* TURN ON NOTIFICATIONS (home screen)
+   - what it does: lights up the bell (like the App Tour), says in a few words why notifications help, and asks for the phone's "Allow" with ONE tap on the big button (or on the glowing bell itself);
+     the answer is shown at once: "ON" (done), "not yet" (the box was closed - it can be tried again) or "blocked" (the phone says how to unblock it, step by step);
+   - when it comes: only when notifications are NOT allowed on this phone, on the main screen, after the App Tour (the first time) and never on top of a popup or the notification list;
+       installed app (Google Play app / home-screen icon): the first time the app is opened, then again after 1, 2 and 4 days, then every 7 days;
+       plain browser: not on the very first visit (the App Tour opens then), then after 3 days, 7 days, then every 14 days;
+       blocked on the phone: no pop-up straight away, then after 3 days, 14 days, then every 30 days (it explains how to unblock);
+   - the moment notifications are allowed, it never comes again (the phone's own setting is looked at every time - nothing is guessed);
+   - a reminder is counted as soon as it is shown, whatever the customer answers; the notes are kept in this phone's storage: mwNotifAsk (browser) and mwNotifAskApp (installed app);
+   - index.html?notif=1 shows it at once (a test / a link); the phone's Back key closes it like "Later". */
+(function () {
+  'use strict';
+  var D = document, W = window, root = D.documentElement;
+  var KEY = 'mwNotifAsk', DAY = 86400000, mem = {};
+  var GAPS_APP = [1, 2, 4, 7], GAPS_WEB = [3, 7, 14], GAPS_BLOCKED = [3, 14, 30];     // days to wait after the 1st, 2nd, 3rd ... time it was shown (the last number repeats)
+  var STILL_MS = 1200, TOUR_WAIT_MS = 9000, RECHECK_MS = 30 * 60 * 1000;
+  var wantNow = /[?&]notif=1(?:&|$)/.test(W.location.search);
+
+  var open = false, ui = null, mode = 'ask', repeat = false, lastFocus = null, lastKey = '', tick = 0, pend = 0, mo = null;
+  var poll = 0, readySince = 0, lastEval = 0, askedByWelcome = false, healed = false;
+
+  /* mode: ask = the first question | wait = the phone's box is open | done = allowed | later = the box was closed (still not decided) | blocked = the phone says "never" */
+  var COLORS = {
+    ask:     { c: '#A86400', i: '#FFA62B', ico: '🔔' },
+    wait:    { c: '#A86400', i: '#FFA62B', ico: '🔔' },
+    later:   { c: '#A86400', i: '#FFA62B', ico: '🔔' },
+    done:    { c: '#0A7A41', i: '#0FA35A', ico: '✅' },
+    blocked: { c: '#B3261E', i: '#E5484D', ico: '🔕' }
+  };
+  var ALLOW = { en: '“Allow”', hi: '“Allow / अनुमति दें”' };
+  var TXT = {
+    ask1:  { t: { en: 'Turn on notifications', hi: 'नोटिफिकेशन चालू करें' },
+             d: { en: 'Get our offers, order updates and important messages on your phone, even when the app is closed.\nTap the button below (or the glowing bell 🔔) and choose “Allow”.',
+                  hi: 'हमारे ऑफर, ऑर्डर अपडेट और ज़रूरी मैसेज ऐप बंद होने पर भी सीधे अपने फ़ोन पर पाएं।\nनीचे का बटन (या चमकती हुई बेल 🔔) दबाएं और “Allow / अनुमति दें” चुनें।' } },
+    ask2:  { t: { en: 'Notifications are still off', hi: 'नोटिफिकेशन अभी भी बंद हैं' },
+             d: { en: 'You may miss our offers, order updates and important messages. It takes only 5 seconds to turn them on.\nTap the button below (or the glowing bell 🔔) and choose “Allow”.',
+                  hi: 'आपसे हमारे ऑफर, ऑर्डर अपडेट और ज़रूरी मैसेज छूट सकते हैं। चालू करने में सिर्फ़ 5 सेकंड लगते हैं।\nनीचे का बटन (या चमकती हुई बेल 🔔) दबाएं और “Allow / अनुमति दें” चुनें।' } },
+    wait:  { d: { en: 'Now choose “Allow” in the box that just appeared on your screen.',
+                  hi: 'अब आपकी स्क्रीन पर जो बॉक्स आया है, उसमें “Allow / अनुमति दें” चुनें।' } },
+    done:  { t: { en: 'Notifications are ON', hi: 'नोटिफिकेशन चालू हो गए' },
+             d: { en: 'All set! You will now get our offers, order updates and messages. Tap the 🔔 bell any time to read them.',
+                  hi: 'हो गया! अब आपको हमारे ऑफर, ऑर्डर अपडेट और मैसेज मिलेंगे। इन्हें पढ़ने के लिए कभी भी 🔔 बेल दबाएं।' } },
+    later: { t: { en: 'Not turned on yet', hi: 'अभी चालू नहीं हुए' },
+             d: { en: 'No problem. You can turn them on any time: tap the 🔔 bell at the top right, then tap “Enable Notifications”.',
+                  hi: 'कोई बात नहीं। आप कभी भी चालू कर सकते हैं: ऊपर दाईं तरफ़ की 🔔 बेल दबाएं, फिर “नोटिफिकेशन चालू करें” दबाएं।' } },
+    blocked: { t: { en: 'Notifications are blocked', hi: 'नोटिफिकेशन ब्लॉक हैं' } }
+  };
+  function blockedText(L) {
+    var app = isPlay() ? 'AWPL Mahakal Wellness' : 'Mahakal Wellness';
+    if (isIOS() && inApp()) return L === 'hi'
+      ? 'इस फ़ोन में ऐप के नोटिफिकेशन ब्लॉक हैं। चालू करने के लिए:\niPhone की Settings → Notifications → ' + app + ' में “Allow Notifications” ON करें, फिर यहाँ वापस आएं।'
+      : 'This phone is blocking notifications for the app. To turn them on:\nOpen iPhone Settings → Notifications → ' + app + ' and switch on “Allow Notifications”, then come back here.';
+    if (inApp()) return L === 'hi'
+      ? 'इस फ़ोन में ऐप के नोटिफिकेशन ब्लॉक हैं। चालू करने के लिए:\n1. फ़ोन की Settings → Apps → ' + app + ' खोलें\n2. Notifications दबाएं\n3. उसे ON करें, फिर यहाँ वापस आएं।'
+      : 'This phone is blocking notifications for the app. To turn them on:\n1. Open phone Settings → Apps → ' + app + '\n2. Tap Notifications\n3. Switch it ON, then come back here.';
+    return L === 'hi'
+      ? 'इस वेबसाइट के नोटिफिकेशन ब्लॉक हैं। चालू करने के लिए:\n1. वेब पते के पास लॉक (या ⓘ) आइकन दबाएं\n2. Permissions (या Site settings) → Notifications खोलें\n3. Allow चुनें, फिर इस पेज को रीलोड करें।'
+      : 'Notifications are blocked for this website. To turn them on:\n1. Tap the lock (or ⓘ) icon next to the web address\n2. Open Permissions (or Site settings) → Notifications\n3. Choose Allow, then reload this page.';
+  }
+
+  function $(id) { return D.getElementById(id); }
+  function lang() { return W.mwLang === 'hi' ? 'hi' : 'en'; }
+  function tx(en, hi) { return lang() === 'hi' ? hi : en; }
+  function shown(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 4 && r.height > 4 && W.getComputedStyle(el).visibility !== 'hidden';
+  }
+  function visibleBox(id) { var e = $(id); return !!e && W.getComputedStyle(e).display !== 'none'; }
+  function mainShown() { return visibleBox('mainChoices'); }
+  function isPlay() {
+    try { if (W.sessionStorage.getItem('mwPlayApp') === '1') return true; } catch (e) { /* ignore */ }
+    try { return (D.referrer || '').indexOf('android-app://') === 0; } catch (e2) { return false; }
+  }
+  function isIOS() {
+    var u = W.navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(u) || (W.navigator.platform === 'MacIntel' && W.navigator.maxTouchPoints > 1);
+  }
+  /* the installed app (Google Play app, or the icon on the home screen) keeps its own notes - somebody who was asked in the browser is asked again in the app */
+  function inApp() {
+    if (isPlay()) return true;
+    try { if (W.matchMedia && (W.matchMedia('(display-mode: standalone)').matches || W.matchMedia('(display-mode: fullscreen)').matches || W.matchMedia('(display-mode: minimal-ui)').matches)) return true; } catch (e3) { /* ignore */ }
+    return W.navigator.standalone === true;
+  }
+  function supported() { return ('Notification' in W) && ('PushManager' in W) && ('serviceWorker' in W.navigator); }
+  function perm() { try { return W.Notification.permission; } catch (e) { return 'default'; } }
+
+  /* ---------- the notes kept in this phone: { n: how many times it was due (the count that sets the waiting time), t: when that was last, s: how many times it was really shown } ---------- */
+  function skey() { return inApp() ? KEY + 'App' : KEY; }
+  function load() {
+    var k = skey(), raw = null, o = null;
+    try { raw = W.localStorage.getItem(k); } catch (e) { /* no storage */ }
+    if (raw === null || raw === undefined) { try { raw = W.sessionStorage.getItem(k); } catch (e2) { /* none either */ } }
+    if (raw === null || raw === undefined) raw = mem[k] || null;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e3) { o = null; }
+    return o && typeof o === 'object' ? { n: Math.max(0, +o.n || 0), t: +o.t || 0, s: Math.max(0, +o.s || 0) } : { n: 0, t: 0, s: 0 };
+  }
+  function save(o) {
+    var k = skey(), raw = JSON.stringify({ n: o.n, t: o.t, s: o.s || 0 });
+    mem[k] = raw;
+    try { W.localStorage.setItem(k, raw); } catch (e) { /* ignore */ }
+    try { W.sessionStorage.setItem(k, raw); } catch (e2) { /* ignore */ }
+  }
+  function wipe() {
+    var k = skey(); delete mem[k];
+    try { W.localStorage.removeItem(k); } catch (e) { /* ignore */ }
+    try { W.sessionStorage.removeItem(k); } catch (e2) { /* ignore */ }
+  }
+
+  /* ---------- when is it time? ---------- */
+  function gapsFor(p) { return p === 'denied' ? GAPS_BLOCKED : (inApp() ? GAPS_APP : GAPS_WEB); }
+  function isDue(st, p) {
+    var now = Date.now();
+    if (!st.t) return true;
+    if (now < st.t) { st.t = now; save(st); return false; }              // the phone's clock was set back: count again from now
+    var g = gapsFor(p);
+    return now - st.t >= g[Math.min(Math.max(st.n, 1) - 1, g.length - 1)] * DAY;
+  }
+  /* 'show' = open it now, 'never' = nothing to do (allowed already, not time yet, or the page has just asked) */
+  function decide() {
+    if (!supported()) return 'never';
+    var p = perm();
+    if (p === 'granted') { var s0 = load(); if (s0.n || s0.t) wipe(); heal(); return 'never'; }
+    if (wantNow) return 'show';
+    if (askedByWelcome && p === 'default') return 'never';               // the home-screen app already showed the phone's own question a moment ago (Welcome > Continue)
+    var st = load();
+    if (!st.t && (p === 'denied' || !inApp())) { save({ n: 1, t: Date.now(), s: 0 }); return 'never'; }   // blocked already / first visit in the browser: start counting, no pop-up now
+    return isDue(st, p) ? 'show' : 'never';
+  }
+
+  /* allowed on this phone but no push address saved (the first try failed, storage was cleared): quietly make one - the phone asks nothing */
+  function heal() {
+    if (healed || !W.navigator.serviceWorker || typeof W.enablePushNotifications_ !== 'function') return;
+    healed = true;
+    var ready = W.navigator.serviceWorker.ready, wait = new Promise(function (res) { setTimeout(function () { res(null); }, 6000); });
+    Promise.race([ready, wait]).then(function (reg) {
+      if (!reg || !reg.pushManager) return null;
+      return reg.pushManager.getSubscription().then(function (sub) { if (!sub) W.enablePushNotifications_(); });
+    }).catch(function () { /* ignore */ });
+  }
+
+  /* anything else on the screen? then not now */
+  function busy() {
+    if (D.querySelector('.modal-overlay.show, .qty-modal-overlay.show')) return true;
+    if (visibleBox('notifPanel') || visibleBox('notifDetailPopup') || visibleBox('codeGate') || visibleBox('installWelcome')) return true;
+    return !!$('mwTour');
+  }
+  function tourPending(waited) {
+    if ($('mwTour')) return true;                                        // the App Tour is open: wait until it is finished
+    if (wantNow) return false;
+    var k = inApp() ? 'mwTourSeenApp' : 'mwTourSeen', v = null;
+    try { v = W.localStorage.getItem(k); } catch (e) { /* ignore */ }
+    if (v === null) { try { v = W.sessionStorage.getItem(k); } catch (e2) { /* ignore */ } }
+    return v !== '1' && waited < TOUR_WAIT_MS;                           // the first time the tour opens by itself in a moment: give it time to start
+  }
+
+  /* ---------- building and drawing ---------- */
+  function build() {
+    var r = D.createElement('div');
+    r.id = 'mwNotif'; r.className = 'notranslate'; r.setAttribute('translate', 'no');
+    r.innerHTML =
+      '<div class="mwn-dim"></div><div class="mwn-hole"></div>' +
+      '<div class="mwn-card" role="dialog" aria-modal="true" aria-labelledby="mwnTitle" aria-describedby="mwnText">' +
+        '<div class="mwn-head"><div class="mwn-ico" aria-hidden="true"></div><h2 class="mwn-title" id="mwnTitle"></h2>' +
+          '<span class="mw-lang" translate="no"><button type="button" data-mw-lang="en" aria-label="English">EN</button><button type="button" data-mw-lang="hi" aria-label="हिन्दी">हि</button></span></div>' +
+        '<p class="mwn-text" id="mwnText" aria-live="polite"></p>' +
+        '<div class="mwn-btns"><button type="button" class="mwn-btn mwn-alt"></button><button type="button" class="mwn-btn mwn-main"></button></div>' +
+      '</div>' +
+      '<div class="mwn-safe" style="position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)"></div>';
+    D.body.appendChild(r);
+    ui = { root: r, hole: r.querySelector('.mwn-hole'), card: r.querySelector('.mwn-card'), ico: r.querySelector('.mwn-ico'), title: r.querySelector('.mwn-title'),
+           text: r.querySelector('.mwn-text'), alt: r.querySelector('.mwn-alt'), main: r.querySelector('.mwn-main'), safe: r.querySelector('.mwn-safe') };
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(function (ev) { r.addEventListener(ev, function () { r.classList.remove('mwn-kb'); }, true); });
+    r.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (b) {
+        if (b === ui.main) onMain(); else if (b === ui.alt) onAlt();
+        return;
+      }
+      // a tap on the lit bell is the same as the big button
+      if ((mode === 'ask' || mode === 'later') && r.classList.contains('mwn-spot') && inHole(e.clientX, e.clientY)) onMain();
+    });
+  }
+  function inHole(x, y) {
+    var h = ui.hole.getBoundingClientRect(), s = 4;
+    return x >= h.left - s && x <= h.right + s && y >= h.top - s && y <= h.bottom + s;
+  }
+
+  function render() {
+    var L = lang(), k = COLORS[mode], t, d;
+    if (mode === 'ask' || mode === 'wait') { var a = repeat ? TXT.ask2 : TXT.ask1; t = a.t; d = mode === 'wait' ? TXT.wait.d : a.d; }
+    else if (mode === 'blocked') { t = TXT.blocked.t; d = { en: blockedText('en'), hi: blockedText('hi') }; }
+    else { t = TXT[mode].t; d = TXT[mode].d; }
+    ui.card.style.setProperty('--mwn-c', k.c); ui.card.style.setProperty('--mwn-i', k.i);
+    ui.ico.textContent = k.ico;
+    ui.title.textContent = t[L];
+    ui.text.textContent = d[L];
+    var main, alt = null, off = false;
+    if (mode === 'ask') { main = tx('🔔 Turn on notifications', '🔔 नोटिफिकेशन चालू करें'); alt = tx('Later', 'बाद में'); }
+    else if (mode === 'wait') { main = tx('Waiting for your choice…', 'आपके जवाब का इंतज़ार…'); alt = tx('Later', 'बाद में'); off = true; }
+    else if (mode === 'later') { main = tx('🔔 Try again', '🔔 फिर से कोशिश करें'); alt = tx('OK', 'ठीक है'); }
+    else if (mode === 'done') { main = tx('Done', 'ठीक है'); }
+    else { main = tx('OK', 'ठीक है'); }
+    ui.main.textContent = main; ui.main.disabled = off;
+    if (alt) { ui.alt.textContent = alt; ui.alt.style.display = ''; } else ui.alt.style.display = 'none';
+    var bs = ui.root.querySelectorAll('[data-mw-lang]');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-mw-lang') === L ? 'true' : 'false');
+  }
+
+  function safe() { var cs = W.getComputedStyle(ui.safe); return { t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 }; }
+
+  /* where the bright window and the card go. The card sits at the bottom of the screen (or at the top when the bell is low on the screen), so the big button stays under the thumb. */
+  function layout(force) {
+    if (!open || !ui) return;
+    var el = $('notifBellBtn');
+    if (el && !shown(el)) el = null;
+    var vw = W.innerWidth, vh = W.innerHeight, sf = safe(), r = null;
+    if (el) r = el.getBoundingClientRect();
+    ui.card.style.maxHeight = Math.max(160, vh - sf.t - sf.b - 24) + 'px';
+    ui.card.classList.remove('mwn-tight');
+    var ch = ui.card.offsetHeight, top, hx = 0, hy = 0, hw = 0, hh = 0, hr = 0;
+    if (r) {
+      var br = W.getComputedStyle(el).borderTopLeftRadius, rad = /%/.test(br) ? 9999 : (parseFloat(br) || 0);
+      var pad = 7, gap = 12, edge = 12, below = 0, above = 0, useBelow;
+      var halo = function () {
+        hx = Math.max(3, r.left - pad); hy = Math.max(3, r.top - pad);
+        hw = Math.min(vw - 3, r.right + pad) - hx; hh = r.bottom + pad + (pad > 5 ? 4 : 3) - hy;
+        hr = Math.min(rad >= 9999 ? 9999 : rad + pad, hw / 2, hh / 2);
+        below = vh - sf.b - (hy + hh) - gap; above = hy - sf.t - gap;
+      };
+      halo();
+      if (below < ch + edge && above < ch + edge) {   // no room on either side of the bell: the compact card, a thinner halo, the card closer to it
+        ui.card.classList.add('mwn-tight'); ch = ui.card.offsetHeight;
+        pad = 4; gap = 8; edge = 8; halo();
+      }
+      if (below >= ch + edge && above >= ch + edge) useBelow = (hy + hh / 2) < vh * 0.56;
+      else if (below >= ch + edge) useBelow = true;
+      else if (above >= ch + edge) useBelow = false;
+      else useBelow = below >= above;
+      top = useBelow ? vh - sf.b - edge - ch : sf.t + edge;
+    } else {
+      top = Math.round((vh - ch) / 2);
+    }
+    top = Math.round(Math.max(sf.t + 8, Math.min(top, vh - sf.b - 8 - ch)));
+    var key = [Math.round(hx), Math.round(hy), Math.round(hw), Math.round(hh), Math.round(hr), top, vw, vh, ch, r ? 1 : 0].join(',');
+    if (!force && key === lastKey) return;
+    lastKey = key;
+    ui.card.style.top = top + 'px';
+    if (r) {
+      var first = !ui.root.classList.contains('mwn-spot');
+      if (first) ui.hole.classList.add('mwn-jump');
+      ui.hole.style.left = hx + 'px'; ui.hole.style.top = hy + 'px'; ui.hole.style.width = hw + 'px'; ui.hole.style.height = hh + 'px'; ui.hole.style.borderRadius = hr + 'px';
+      if (first) { void ui.hole.offsetWidth; ui.root.classList.add('mwn-spot'); void ui.hole.offsetWidth; ui.hole.classList.remove('mwn-jump'); }
+    } else {
+      ui.root.classList.remove('mwn-spot');
+    }
+  }
+
+  function setMode(m) {
+    mode = m; render(); layout(true);
+    ui.card.classList.remove('mwn-in'); void ui.card.offsetWidth; ui.card.classList.add('mwn-in');
+    if (m === 'wait') { try { ui.alt.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    else { try { ui.main.focus({ preventScroll: true }); } catch (e2) { /* ignore */ } }
+  }
+
+  /* ---------- the buttons ---------- */
+  function onMain() {
+    if (mode === 'ask' || mode === 'later') askPhone(); else if (mode === 'done' || mode === 'blocked') finish();
+  }
+  function onAlt() { finish(); }
+
+  /* the phone's own question ("Allow notifications?") - it must be started by a tap, and this is that tap */
+  function askPhone() {
+    if (!supported()) { finish(); return; }
+    var p0 = perm();
+    if (p0 === 'granted') { allowed(); return; }
+    if (p0 === 'denied') { setMode('blocked'); return; }
+    setMode('wait');
+    var got = false;
+    function answer(p) {
+      if (got) return;
+      p = (typeof p === 'string' && p) ? p : perm();
+      if (p === 'default' && pend) return;                               // still waiting: the interval below will look again
+      got = true; if (pend) { clearInterval(pend); pend = 0; }
+      if (!open) return;
+      if (p === 'granted') allowed(); else if (p === 'denied') setMode('blocked'); else setMode('later');
+    }
+    var closed = function () { answer(perm()); };
+    try {
+      var rq = W.Notification.requestPermission(closed);                 // old browsers answer through the function, new ones through the promise
+      if (rq && typeof rq.then === 'function') rq.then(function (p) { if (p === 'default') { if (pend) { clearInterval(pend); pend = 0; } } answer(p); }, closed);
+    } catch (e) { closed(); return; }
+    // some phones never answer the promise: look at the setting every second as well
+    if (!got) pend = setInterval(function () { if (!open) { clearInterval(pend); pend = 0; return; } var p = perm(); if (p !== 'default') answer(p); }, 1000);
+  }
+  function allowed() {
+    try { if (typeof W.enablePushNotifications_ === 'function') W.enablePushNotifications_(); } catch (e) { /* the phone's setting is "Allow" anyway */ }
+    wipe();                                                              // nothing more to remind about
+    setMode('done');
+  }
+
+  /* ---------- keyboard, resize, language ---------- */
+  function onKey(e) {
+    if (!open) return;
+    var k = e.key;
+    if (ui && k && (k === 'Tab' || k === 'Enter' || k === ' ' || k.slice(0, 5) === 'Arrow')) ui.root.classList.add('mwn-kb');
+    if (k === 'Escape' || k === 'Esc') { e.preventDefault(); finish(); }
+    else if (k === 'Tab' && ui) {
+      var f = [].filter.call(ui.card.querySelectorAll('button'), function (b) { return b.offsetParent !== null && !b.disabled; });
+      if (!f.length) return;
+      var a = D.activeElement;
+      if (e.shiftKey && (a === f[0] || !ui.root.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (a === f[f.length - 1] || !ui.root.contains(a))) { e.preventDefault(); f[0].focus(); }
+    }
+  }
+  function onSize() { layout(false); }
+  function onLang() { if (open && ui) { render(); layout(true); } }
+
+  /* ---------- open / close ---------- */
+  function start(forced) {
+    if (open || !supported() || !shown($('notifBellBtn'))) return;
+    var p = perm(), st = load();
+    mode = p === 'denied' ? 'blocked' : (p === 'granted' ? 'done' : 'ask');
+    repeat = st.s >= 1;                                                  // it was really shown before: the "still off" words
+    if (!forced) { st.n += 1; st.s += 1; st.t = Date.now(); save(st); }             // counted as soon as it is shown
+    open = true; lastFocus = D.activeElement; lastKey = '';
+    build(); render(); layout(true);
+    ui.card.classList.add('mwn-in');
+    try { ui.main.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    D.addEventListener('keydown', onKey, true);
+    W.addEventListener('resize', onSize); W.addEventListener('orientationchange', onSize); W.addEventListener('scroll', onSize, true);
+    if (W.MutationObserver) { mo = new MutationObserver(onLang); mo.observe(root, { attributes: true, attributeFilter: ['lang'] }); }
+    tick = setInterval(function () {
+      if (!open) return;
+      if (!mainShown() || !shown($('notifBellBtn'))) { finish(); return; }
+      layout(false);
+    }, 300);
+  }
+
+  function finish() {
+    if (!open) return;
+    open = false;
+    clearInterval(tick); tick = 0;
+    if (pend) { clearInterval(pend); pend = 0; }
+    D.removeEventListener('keydown', onKey, true);
+    W.removeEventListener('resize', onSize); W.removeEventListener('orientationchange', onSize); W.removeEventListener('scroll', onSize, true);
+    if (mo) { mo.disconnect(); mo = null; }
+    if (ui && ui.root.parentNode) ui.root.parentNode.removeChild(ui.root);
+    ui = null;
+    var f = lastFocus; lastFocus = null;
+    try { if (f && f.focus && D.body.contains(f) && shown(f)) f.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- waiting for the right moment ---------- */
+  function check() {
+    if (open) return;
+    if (D.visibilityState !== 'visible') { readySince = 0; return; }
+    var w = $('installWelcome');
+    if (w && W.getComputedStyle(w).display !== 'none') { askedByWelcome = true; readySince = 0; return; }
+    if (!mainShown() || !shown($('notifBellBtn')) || busy()) { readySince = 0; return; }
+    var now = Date.now();
+    if (!readySince) readySince = now;
+    if (tourPending(now - readySince) || now - readySince < STILL_MS) return;
+    stopPoll(); lastEval = now;
+    if (decide() === 'show') start(wantNow);
+  }
+  function startPoll() { if (poll) return; readySince = 0; poll = setInterval(check, 500); }
+  function stopPoll() { if (poll) { clearInterval(poll); poll = 0; } }
+
+  function init() {
+    W.mwNotifAsk_ = function () { start(true); };
+    // the phone's Back key (and the Back arrow) close it first - the page's own "Back" system asks window.MW_BACK
+    var prevBack = W.MW_BACK;
+    W.MW_BACK = function () {
+      if (open) { finish(); return true; }
+      return typeof prevBack === 'function' ? prevBack() : false;
+    };
+    if (!supported()) return;
+    startPoll();
+    // an app that stays open for days is only "opened" again when it comes back to the screen: look again then
+    D.addEventListener('visibilitychange', function () {
+      if (D.visibilityState === 'visible' && !open && !poll && Date.now() - lastEval > RECHECK_MS) startPoll();
+    });
+  }
+  init();
+})();
+</script>
+<!-- MW-NOTIF-END -->
 <!-- MW-UX-START (keyboard + popup layers; the same in every page, built by tools/apply_ux_snippets.py) -->
 <style id="mwUxCss">
   :root{--kb:0px; --vvh:100vh;}
