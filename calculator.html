@@ -442,6 +442,179 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
     @keyframes crFlashNl{0%{background:#EEEAFF;} 100%{background:transparent;}}
   }
 </style>
+<style id="mwEst2Css">
+  /* ---- Estimate bill + the new calculator screen (customer bar, voice search, frequent chips, SP target, product cards, bottom total bar) ---- */
+  /* the page header keeps only the title row: the two big buttons moved down (Clear = the bin next to the customer, Download = "Bill banao" in the bottom bar) */
+  html.embed .stick{display:none;}
+
+  /* the customer, in one line */
+  .cb-row{display:flex; align-items:center; gap:8px; margin:0 0 12px;}
+  .cbar{flex:1; min-width:0; display:flex; align-items:center; gap:11px; padding:8px 14px 8px 9px; border:2px solid var(--line); border-radius:20px; background:#fff; font-family:inherit; text-align:left; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.06);}
+  .cbar.open{border-color:var(--green-700);}
+  .cb-av{flex:none; width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--green-700),var(--green-900)); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:16px; font-weight:800;}
+  .cb-av svg.i{width:19px; height:19px;}
+  .cb-main{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; font-size:15px; font-weight:800; line-height:1.25; color:var(--green-900);}
+  #cbName, .cb-hint{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cb-mob{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .cb-row:has(.cb-clear.armed) .cb-edit{display:none;}
+  .cb-hint{font-weight:700; color:var(--ink-soft);}
+  .cb-edit{flex:none; font-size:13px; font-weight:800; color:var(--green-800); white-space:nowrap;}
+  .cbar:not(.open):not(.has) .cb-edit{display:none;}
+  .cb-clear{flex:none; height:50px; min-width:50px; padding:0 13px; border:2px solid var(--line); border-radius:18px; background:#fff; color:var(--danger); display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; font-size:12.5px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.06);}
+  .cb-clear.armed{background:var(--danger); border-color:var(--danger); color:#fff;}
+  .cb-clear .cb-t:empty{display:none;}
+  #cardCust{margin-top:-2px;}
+
+  /* voice search */
+  .mic-btn{flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--green-100); color:var(--green-800); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
+  .mic-btn svg.i{width:21px; height:21px;}
+  .mic-btn.on{background:var(--danger); color:#fff; animation:micPulse 1.2s ease-in-out infinite;}
+  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,49,49,.45);} 50%{box-shadow:0 0 0 8px rgba(224,49,49,0);}}
+
+  /* the products used again and again */
+  .fq{display:flex; align-items:center; gap:8px; margin:0 -14px 12px; padding:2px 14px 6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .fq::-webkit-scrollbar{display:none;}
+  .fq-l{flex:none; font-size:10.5px; font-weight:800; letter-spacing:.9px; text-transform:uppercase; color:var(--green-800); opacity:.85;}
+  .fq-c{flex:none; display:inline-flex; align-items:center; gap:5px; padding:8px 13px; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--green-900); font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 3px 0 rgba(150,140,230,.18);}
+  .fq-c i{font-style:normal; font-weight:900; color:#0F9D6B;}
+  .fq-c:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(150,140,230,.18);}
+
+  /* the SP target */
+  .spt{margin:0 0 12px; padding:11px 14px; border:2px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 4px 14px rgba(60,50,150,.08);}
+  .spt-offrow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+  .spt-t{grid-column:1 / -1; font-size:13.5px; font-weight:800; color:var(--green-900);}
+  .spt-chip{padding:8px 4px; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--green-800); font-family:inherit; font-size:13.5px; font-weight:800; text-align:center; white-space:nowrap; cursor:pointer;}
+  .spt-in{display:flex; gap:8px; margin-top:10px;}
+  .spt-in input{flex:1; min-width:0; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:#fff; font-family:inherit; font-size:15px; font-weight:600;}
+  .spt-in input:focus{outline:none; border-color:var(--green-700);}
+  .spt-set{flex:none; padding:0 18px; border:0; border-radius:12px; background:var(--green-800); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer;}
+  .spt-top{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; font-weight:800; color:var(--green-800);}
+  .spt-nums{display:inline-flex; align-items:center; gap:4px;}
+  .spt-nums b{font-size:15px; color:var(--green-900);}
+  .spt-x{flex:none; width:26px; height:26px; padding:0; border:0; border-radius:8px; background:transparent; color:var(--ink-faint); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
+  .spt-x svg.i{width:15px; height:15px;}
+  .spt-bar{height:12px; margin:9px 0 8px; border-radius:999px; background:var(--green-100); overflow:hidden;}
+  .spt-fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#8B7BFF,#5B3FE0 60%,#D6336C); transition:width .35s ease;}
+  .spt.done .spt-fill{background:linear-gradient(90deg,#34D87F,#0F9D6B);}
+  .spt-bot{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:600; color:var(--ink-soft);}
+  .spt.done .spt-need{color:#0B7A4B; font-weight:800;}
+  .spt-sug{flex:none; padding:4px 0; border:0; background:none; color:var(--green-800); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap;}
+
+  /* the chosen products: one card each */
+  #cartBody{display:block;}
+  .cl{display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px 10px; margin:0 0 10px; padding:12px 14px; scroll-margin-bottom:230px; background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:20px; box-shadow:0 4px 14px rgba(60,50,150,.08);}
+  .cl-main{min-width:0;}
+  .cl .cart-name{font-size:14.5px; font-weight:800; line-height:1.22; text-transform:uppercase; letter-spacing:.1px; overflow-wrap:anywhere; color:var(--green-900);}
+  .cl-sub{margin-top:4px; font-size:12.5px; font-weight:600; color:var(--ink-faint);}
+  .cl .qty-ctrl{gap:3px;}
+  .cl .qty-btn{width:36px; height:36px; border-radius:12px; font-size:18px; line-height:1;}
+  html .cl .qty-input{width:38px; height:36px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:17px; font-weight:800; color:var(--green-900);}
+  html .cl .qty-input:focus{border:0; box-shadow:none; background:var(--green-100);}
+  .cl-amt{min-width:62px; text-align:right; font-size:16px; font-weight:800; color:#1F2937; overflow-wrap:anywhere;}
+  .cl.flash{animation:clFlash 1.1s ease-out;}
+  @keyframes clFlash{0%{background:var(--gold-100);} 100%{background:#fff;}}
+  @media (max-width:350px){
+    .cl{grid-template-columns:minmax(0,1fr) auto;}
+    .cl-amt{grid-column:2; grid-row:1; align-self:start;}
+    .cl .qty-ctrl{grid-column:1 / -1; justify-self:start;}
+  }
+
+  /* the bottom bar: what the customer pays + Bill banao (it sits just above the floating tabs) */
+  .sumbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(76px + env(safe-area-inset-bottom, 0px)); width:calc(100% - 20px); max-width:500px; z-index:44; padding:10px 12px 10px 14px; background:#fff; border:2px solid var(--line); border-radius:22px; box-shadow:0 10px 28px rgba(60,50,150,.28);}
+  html.kb-open .sumbar{display:none;}
+  .sb-top{display:flex; align-items:center; gap:10px;}
+  .sb-l{flex:1; min-width:0;}
+  .sb-lab{font-size:10.5px; font-weight:800; letter-spacing:.9px; text-transform:uppercase; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  html[lang="hi"] .fq-l, html[lang="hi"] .sb-lab{font-size:12.5px;}
+  .sb-amt{font-family:'Fraunces','Inter',serif; font-size:clamp(24px,7.4vw,30px); font-weight:800; color:var(--green-900); line-height:1.12; overflow-wrap:anywhere;}
+  .sb-go{flex:none; padding:13px 17px; border:0; border-radius:15px; background:linear-gradient(180deg,#FFD25E,#FFB400); color:#4A2B00; font-family:inherit; font-size:15px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 4px 0 #C98A00, 0 8px 14px rgba(255,166,43,.4);}
+  .sb-go:active{transform:translateY(3px); box-shadow:0 1px 0 #C98A00;}
+  .sb-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .sb-ch{padding:5px 11px; border:0; border-radius:999px; font-family:inherit; font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer;}
+  .sb-ch.sp{background:#EEEAFF; color:#4B3FD0;} .sb-ch.pf{background:#E5F8EE; color:#0B7A4B;} .sb-ch.dp{background:#FFF0E0; color:#B45309;}
+  html.has-sum main{padding-bottom:218px;}
+  html.has-sum #shareToast{bottom:206px;}
+  @media (max-width:400px){ .sumbar{width:calc(100% - 16px); padding-left:12px; padding-right:10px;} .sb-chips{gap:5px;} .sb-ch{padding:4px 9px; font-size:12px;} }
+  @media (max-width:340px){
+    .sumbar{padding:9px 10px 9px 12px;}
+    .sb-top{gap:8px;}
+    .sb-lab{font-size:9.5px; letter-spacing:.3px;}
+    html[lang="hi"] .sb-lab{font-size:11.5px; letter-spacing:0;}
+    .sb-go{padding:12px 12px; font-size:14px;}
+    .sb-chips{margin-top:6px;}
+  }
+  @media (max-height:480px){ .sb-chips{display:none;} html.has-sum main{padding-bottom:160px;} html.has-sum #shareToast{bottom:150px;} }
+
+  /* the small pop-ups: Hisaab (the four totals) and the SP target suggestions */
+  .hs-sheet .tot-grid{margin:0 0 6px;}
+  .sx-list{max-height:min(56vh,420px); overflow-y:auto; margin:0 -4px; padding:0 4px;}
+  .sx-row{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px dashed var(--line);}
+  .sx-row:last-child{border-bottom:0;}
+  .sx-m{flex:1; min-width:0;}
+  .sx-n{font-size:13.5px; font-weight:800; color:var(--green-900); overflow-wrap:anywhere;}
+  .sx-s{margin-top:2px; font-size:12px; font-weight:600; color:var(--ink-faint);}
+  .sx-b{flex:none; padding:9px 13px; border:0; border-radius:12px; background:linear-gradient(135deg,#12B981,#047857); color:#fff; font-family:inherit; font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 3px 8px rgba(4,120,87,.35);}
+  .sx-empty{padding:18px 4px; text-align:center; font-size:13px; font-weight:600; color:var(--ink-soft);}
+  .sx-done{margin:0 0 8px; padding:10px 12px; border-radius:12px; background:#E5F8EE; color:#0B7A4B; font-size:13.5px; font-weight:800; text-align:center;}
+
+  /* Billing Options: the optional UPI QR */
+  .upi-box{margin:2px 0 12px; padding:10px 12px 11px; border:1.5px dashed var(--line); border-radius:12px; background:rgba(255,255,255,.6);}
+  .sw{position:relative; display:flex; align-items:center; gap:10px; margin:0; font-size:13.5px; font-weight:800; color:var(--green-900); cursor:pointer;}
+  .sw input{position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none;}
+  .sw-ui{flex:none; position:relative; width:46px; height:26px; border-radius:999px; background:#C9CFCB; transition:background .15s;}
+  .sw-ui::after{content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform .15s;}
+  .sw input:checked + .sw-ui{background:#0F9D6B;}
+  .sw input:checked + .sw-ui::after{transform:translateX(20px);}
+  .sw input:focus-visible + .sw-ui{outline:3px solid rgba(91,63,224,.35); outline-offset:2px;}
+  .upi-box .field{margin:10px 0 0;}
+  .upi-hint{margin:8px 0 0 !important; font-size:12px; line-height:1.4;}
+  .upi-hint.ok{color:#0B7A4B;} .upi-hint.bad{color:var(--danger);}
+
+  /* the digital estimate (what the preview shows first) */
+  .iv2{background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 4px 18px rgba(61,47,181,.14); font-family:'Inter',sans-serif; color:#1F2937;}
+  .iv2-band{display:flex; align-items:center; gap:12px; padding:16px 14px 14px; background:linear-gradient(135deg,#2B1F8F 0%,#5B3FE0 62%,#8B3FD0 100%); color:#fff;}
+  .iv2-logo{flex:none; width:46px; height:46px; border-radius:14px; background:rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.55); display:grid; place-items:center; font-family:'Fraunces','Inter',serif; font-weight:800; font-size:19px;}
+  .iv2-shop{min-width:0;}
+  .iv2-shop .nm{margin:0; font-family:'Fraunces','Inter',serif; font-weight:700; font-size:18px; line-height:1.15; overflow-wrap:anywhere; color:#fff !important;}
+  .iv2-shop p{margin:3px 0 0; font-size:12px; opacity:.88;}
+  .iv2-stamp{margin-left:auto; flex:none; align-self:flex-start; padding:5px 9px; border-radius:8px; background:#FFC93C; color:#4A3200; font-weight:900; font-size:10.5px; letter-spacing:1.2px; transform:rotate(3deg); box-shadow:0 3px 0 #D99A00;}
+  .iv2-sub{margin:0; padding:9px 14px; background:#F3F0FF; color:#4B3FD0; font-weight:800; font-size:12.5px; display:flex; justify-content:space-between; gap:8px;}
+  .iv2-sub i{font-style:normal; font-weight:600; color:#7A7FA6;}
+  .iv2-meta{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:13px 14px 4px;}
+  .iv2-meta small{display:block; font-size:10px; font-weight:800; letter-spacing:.8px; color:#8A8FB0;}
+  .iv2-meta b{display:block; margin-top:2px; font-size:14px; color:#1F2937; overflow-wrap:anywhere;}
+  .iv2-meta span{display:block; font-size:12px; color:#6B6F95; overflow-wrap:anywhere;}
+  .iv2-meta .r{text-align:right;}
+  .iv2-items{list-style:none; margin:8px 0 0; padding:0 14px;}
+  .iv2-items li{display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px dashed #D8D3FF;}
+  .iv2-items .n{flex:none; width:22px; height:22px; border-radius:7px; background:#EEEAFF; color:#4B3FD0; font-weight:800; font-size:11px; display:grid; place-items:center; margin-top:1px;}
+  .iv2-items .d{flex:1; min-width:0;}
+  .iv2-items .d b{display:block; font-size:13px; line-height:1.25; color:#2B1F8F; overflow-wrap:anywhere;}
+  .iv2-items .d span{font-size:11.5px; color:#7A7FA6; font-weight:600;}
+  .iv2-items .a{font-weight:800; font-size:14px; white-space:nowrap;}
+  .iv2-tot{margin:12px 14px 0; padding:10px 12px 12px; border-radius:16px; background:#FAF9FF; border:1px solid #E6E2FF;}
+  .iv2-tot .r{display:flex; justify-content:space-between; gap:10px; padding:4px 0; font-size:13px; color:#4B5275;}
+  .iv2-tot .r b{color:#1F2937; text-align:right;}
+  .iv2-tot .r.sp, .iv2-tot .r.sp b{color:#6D28D9;} .iv2-tot .r.pf, .iv2-tot .r.pf b{color:#0B7A4B;} .iv2-tot .neg b{color:#C0392B;}
+  .iv2-pay{margin-top:6px; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:linear-gradient(135deg,#2B1F8F,#5B3FE0); color:#fff;}
+  .iv2-pay span{font-weight:700; font-size:13px; opacity:.92;}
+  .iv2-pay b{font-family:'Fraunces','Inter',serif; font-size:24px; font-weight:800; color:#fff; text-align:right; overflow-wrap:anywhere;}
+  .iv2-save{margin-top:8px; padding:8px 12px; border-radius:12px; background:#E5F8EE; color:#0B7A4B; font-weight:800; font-size:12.5px; text-align:center;}
+  .iv2-words{margin:8px 2px 0; font-size:11.5px; color:#6B6F95; font-style:italic; text-align:center; line-height:1.4;}
+  .iv2-upi{display:flex; gap:12px; align-items:center; margin:12px 14px 0; padding:10px 12px; border:2px dashed #C9C3FF; border-radius:16px;}
+  .iv2-upi svg{width:108px; height:108px; flex:none;}
+  .iv2-upi > div{min-width:0;}
+  .iv2-upi b{display:block; font-size:13px; color:#2B1F8F;}
+  .iv2-upi span{display:block; font-size:11.5px; color:#6B6F95; line-height:1.4; overflow-wrap:anywhere;}
+  .iv2-upi span.v{font-weight:800; color:#1F2937;}
+  .iv2-upi span.w{margin-top:4px; font-size:10.5px; color:#8A8FB0;}
+  .iv2-rem{margin:12px 14px 0; font-size:12.5px; overflow-wrap:anywhere;}
+  .iv2-thanks{margin:14px 14px 0; text-align:center; font-family:'Fraunces','Inter',serif; font-size:15px; font-weight:700; color:#2B1F8F; overflow-wrap:anywhere;}
+  .iv2-note{margin:10px 14px 14px; padding-top:10px; border-top:1px solid #ECE9FF; font-size:10.5px; color:#8A8FB0; text-align:center; line-height:1.5;}
+
+  /* the file name next to the preview tabs: shortened with ... when there is no room (it used to be cut off at the screen edge) */
+  .pv-tabs .pv-file{flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; text-align:right;}
+</style>
 <!-- MW-I18N:BEGIN -->
 <style id="mwLangCss">
 /* EN | हि language switch (CSS vars: --mw-lang-h --mw-lang-line --mw-lang-bg --mw-lang-fg --mw-lang-on --mw-lang-on-fg) (small variant for crowded headers: class="mw-lang one" = ONE square button that shows the OTHER language) (markup:  <span class="mw-lang" translate="no"><button type="button" data-mw-lang="en" aria-label="English">EN</button><button type="button" data-mw-lang="hi" aria-label="हिन्दी">हि</button></span> ) */
@@ -466,7 +639,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 (function () {
   'use strict';
   var W = window, D = document, root = D.documentElement, KEY = 'mwLang', SVGNS = 'http://www.w3.org/2000/svg';
-  var RAW = {"Enter qty":"मात्रा लिखें","Quantity likho (1 ya zyada)":"मात्रा लिखें (1 या ज़्यादा)","Aapka bill abhi khali hai":"आपका बिल अभी खाली है","Aapki list taiyaar ho rahi hai":"आपकी लिस्ट तैयार हो रही है","Abhi ki list replace ho jayegi — Edit dobara dabao":"अभी की लिस्ट रिप्लेस हो जाएगी — बदलें दोबारा दबाएं","Abhi koi bill nahi hai":"अभी कोई बिल नहीं है","Action":"एक्शन","Add":"जोड़ें","Add the product to the list":"प्रोडक्ट को लिस्ट में जोड़ें","Add {0}":"{0} जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Back / Edit":"वापस / बदलें","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill Preview":"बिल प्रीव्यू","Bill bahut lambi hai — PDF se bhej rahe hain":"बिल बहुत लंबा है — PDF से भेज रहे हैं","Bill edit ke liye khul gayi":"बिल बदलने के लिए खुल गया","Bill edit ke liye khul gayi — {0#} item ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill edit ke liye khul gayi — {0#} items ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill hata di":"बिल हटा दिया","Bill ka type chuno aur PDF preview dekho":"बिल का टाइप चुनें और PDF प्रीव्यू देखें","Bill seedha {0#} ko jayegi. Jo app aapke phone me hai wahi chuno.":"बिल सीधे {0} को जाएगा। जो ऐप आपके फोन में है वही चुनें।","Bill type":"बिल का टाइप","Bill view":"बिल व्यू","Billing Options":"बिलिंग ऑप्शन","Book Hall":"हॉल बुक करें","Business wala app":"बिज़नेस वाला ऐप","Calculator":"कैलकुलेटर","Calculator, product list and history":"कैलकुलेटर, प्रोडक्ट लिस्ट और हिस्ट्री","Cancel":"रद्द करें","Cash":"कैश","Chune hue products ({0#})":"चुने हुए प्रोडक्ट्स ({0})","Clear":"साफ करें","Clear List":"लिस्ट साफ करें","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not update":"अपडेट नहीं हो पाया","Customer details":"कस्टमर की जानकारी","Customer ka naam likho":"कस्टमर का नाम लिखें","DISCOUNT":"डिस्काउंट","DISCOUNT BILL":"डिस्काउंट बिल","DP BILL":"DP बिल","DP Price Bill (Distributor":"DP प्राइस बिल (डिस्ट्रीब्यूटर","DS / customer ID":"DS / कस्टमर ID","Date":"तारीख","Decrease quantity":"मात्रा घटाएं","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delete this bill":"यह बिल हटाएं","Digital Invoice":"डिजिटल इनवॉइस","Discount amount (₹ mein":"डिस्काउंट की राशि (₹ में","Discount profit ({0}) se zyada nahi ho sakta":"डिस्काउंट प्रॉफिट ({0}) से ज़्यादा नहीं हो सकता","Done":"हो गया","Download Bill":"बिल डाउनलोड करें","Download PDF":"PDF डाउनलोड करें","Download this bill":"यह बिल डाउनलोड करें","Edit":"बदलें","Edit this bill":"यह बिल बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","GRAND TOTAL":"कुल राशि","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","History":"हिस्ट्री","History save nahi ho payi — phone me jagah kam hai":"हिस्ट्री सेव नहीं हो पाई — फोन में जगह कम है","History, {0#} bill":"हिस्ट्री, {0} बिल","History, {0#} bills":"हिस्ट्री, {0} बिल","Home":"होम","ID number":"ID नंबर","ID number aur remark (optional":"ID नंबर और रिमार्क (ज़रूरी नहीं","Increase quantity":"मात्रा बढ़ाएं","Is bill me discount nahi de sakte (profit ₹0 hai":"इस बिल में डिस्काउंट नहीं दे सकते (प्रॉफिट ₹0 है","Is phone me seedha share nahi ho sakta — PDF download ho gayi":"इस फोन में सीधे शेयर नहीं हो सकता — PDF डाउनलोड हो गई","Items Count":"आइटम","Kaun sa WhatsApp":"कौन सा WhatsApp","List nahi aayi — internet check karo":"लिस्ट नहीं आई — इंटरनेट चेक करें","List pehle se khali hai":"लिस्ट पहले से खाली है","Live billing":"लाइव बिलिंग","Loading":"लोड हो रहा है","Loading the product list":"प्रोडक्ट लिस्ट लोड हो रही है","MRP BILL":"MRP बिल","MRP Price Bill (Customer":"MRP प्राइस बिल (कस्टमर","MRP with Custom Discount":"MRP के साथ अपना डिस्काउंट","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Matching products":"मिलते-जुलते प्रोडक्ट्स","Maximum amount: {0}":"ज़्यादा से ज़्यादा राशि: {0}","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Naam ya code":"नाम या कोड","Name":"नाम","Name / naam":"नाम","Nayi bill ready":"नया बिल तैयार","Next":"आगे","No":"नहीं","No products found for \"{0}\".":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला।","Normal WhatsApp":"नॉर्मल WhatsApp","OK":"ठीक है","Offline":"ऑफलाइन","Online":"ऑनलाइन","PDF File View":"PDF फाइल व्यू","PDF ban rahi hai":"PDF बन रही है","PDF bhejo / doosre app se (Share":"PDF भेजें / दूसरे ऐप से (शेयर","PDF download ho gayi · {0}":"PDF डाउनलोड हो गई · {0}","PDF nahi ban payi — dobara try karo":"PDF नहीं बन पाई — दोबारा कोशिश करें","Password":"पासवर्ड","Pehle preview dekho":"पहले प्रीव्यू देखें","Pehle product ka naam ya code likho":"पहले प्रोडक्ट का नाम या कोड लिखें","Pehle products jodo":"पहले प्रोडक्ट्स जोड़ें","Pehle products jodo, phir bill banao":"पहले प्रोडक्ट्स जोड़ें, फिर बिल बनाएं","Please wait":"कृपया रुकें","Points":"पॉइंट्स","Price list update ho gayi":"प्राइस लिस्ट अपडेट हो गई","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product Calculator — Mahakal Wellness":"प्रोडक्ट कैलकुलेटर — महाकाल वेलनेस","Product List":"प्रोडक्ट लिस्ट","Product list":"प्रोडक्ट लिस्ट","Product list ({0#} of {1#})":"प्रोडक्ट लिस्ट ({1} में से {0})","Product list ({0#})":"प्रोडक्ट लिस्ट ({0})","Product name":"प्रोडक्ट का नाम","Products":"प्रोडक्ट्स","Purane bills":"पुराने बिल","Purchase Product":"प्रोडक्ट खरीदें","Qty":"मात्रा","Quantity":"मात्रा","Quantity of {0}":"{0} की मात्रा","Quantity to add":"जोड़ने की मात्रा","RETAIL":"रिटेल","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Remark":"रिमार्क","Remove":"हटाएं","Remove {0}":"{0} हटाएं","Replace":"रिप्लेस करें","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search by name or code":"नाम या कोड से खोजें","Search products by code or name":"कोड या नाम से प्रोडक्ट खोजें","Search the product list":"प्रोडक्ट लिस्ट में खोजें","Seedha share karo":"सीधे शेयर करें","Share":"शेयर","Share this bill":"यह बिल शेयर करें","Shop / business name":"शॉप / बिज़नेस का नाम","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Showing the first {0#} of {1#} — type more to narrow down.":"{1} में से पहले {0} दिख रहे हैं — और टाइप करके छांटें।","Submit":"सबमिट करें","Tap again: sab saaf":"दोबारा टैप करें: सब साफ","These prices were saved {0#} days ago and may have changed. Connect to the internet once to get the latest prices.":"ये प्राइस {0} दिन पहले सेव हुए थे और बदल गए हो सकते हैं। नए प्राइस पाने के लिए एक बार इंटरनेट से कनेक्ट करें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total DP price":"कुल DP प्राइस","Total MRP price":"कुल MRP प्राइस","Total SP":"कुल SP","Total net profit":"कुल नेट प्रॉफिट","Total points (SP":"कुल पॉइंट्स (SP","Try again":"दोबारा कोशिश करें","Update nahi ho paya — saved list chal rahi hai":"अपडेट नहीं हो पाया — सेव की हुई लिस्ट चल रही है","View this bill":"यह बिल देखें","WELCOME":"स्वागत है","Walk-in Customer":"वॉक-इन कस्टमर","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp / Share":"WhatsApp / शेयर","WhatsApp par seedha share karo":"WhatsApp पर सीधे शेयर करें","Ye products abhi price list me nahi hain":"ये प्रोडक्ट्स अभी प्राइस लिस्ट में नहीं हैं","Yes":"हां","Your details":"आपकी जानकारी","Your mobile":"आपका मोबाइल","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","e.g. delivery on Friday":"जैसे: शुक्रवार को डिलीवरी","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} bill":"{0} बिल","{0#} bills":"{0} बिल","{0#} item":"{0} आइटम","{0#} item hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} items":"{0} आइटम","{0#} items hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} product price list me nahi mile":"{0} प्रोडक्ट प्राइस लिस्ट में नहीं मिला","{0#} products":"{0} प्रोडक्ट्स","{0#} products price list me nahi mile":"{0} प्रोडक्ट्स प्राइस लिस्ट में नहीं मिले","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Bill download ya share karte hi wo yahan save ho jayegi (sirf is phone me).":"बिल डाउनलोड या शेयर करते ही वह यहां सेव हो जाएगा (सिर्फ इसी फोन में)।","~Bill no.":"बिल नंबर","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Jo app aapke phone me hai wahi chuno. Dono hain to jisse bhejna ho.":"जो ऐप आपके फोन में है वही चुनें। दोनों हों तो जिससे भेजना हो उसे चुनें।","~MRP":"MRP","~Mobile / मोबाइल":"मोबाइल","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~PDF nahi ban payi. Digital Invoice dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल इनवॉइस देखें या दोबारा कोशिश करें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Price list load hote hi list yahan dikhegi.":"प्राइस लिस्ट लोड होते ही लिस्ट यहां दिखेगी।","~Profit se kam discount dene ke liye.":"प्रॉफिट से कम डिस्काउंट देने के लिए।","~SP":"SP","~SP, Total SP, MRP aur DP price ki poori jaankari.":"SP, कुल SP, MRP और DP प्राइस की पूरी जानकारी।","~Shop naam, mobile aur bill no.":"शॉप का नाम, मोबाइल और बिल नंबर","~Sirf MRP rate par based retail bill.":"सिर्फ MRP रेट पर बना रिटेल बिल।","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The product list could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट लिस्ट लोड नहीं हो पाई। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~The product list is not loaded yet.":"प्रोडक्ट लिस्ट अभी लोड नहीं हुई है।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Upar search bar se product jodo.":"ऊपर सर्च बार से प्रोडक्ट जोड़ें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no price list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्राइस लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से कनेक्ट करें।","✓ {0#} product Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट लिस्ट में जुड़ गया","✓ {0#} products Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट्स लिस्ट में जुड़ गए"};
+  var RAW = {"Enter qty":"मात्रा लिखें","Quantity likho (1 ya zyada)":"मात्रा लिखें (1 या ज़्यादा)","Aapka bill abhi khali hai":"आपका बिल अभी खाली है","Aapki list taiyaar ho rahi hai":"आपकी लिस्ट तैयार हो रही है","Abhi ki list replace ho jayegi — Edit dobara dabao":"अभी की लिस्ट रिप्लेस हो जाएगी — बदलें दोबारा दबाएं","Abhi koi bill nahi hai":"अभी कोई बिल नहीं है","Action":"एक्शन","Add":"जोड़ें","Add the product to the list":"प्रोडक्ट को लिस्ट में जोड़ें","Add {0}":"{0} जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Back / Edit":"वापस / बदलें","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill Preview":"बिल प्रीव्यू","Bill bahut lambi hai — PDF se bhej rahe hain":"बिल बहुत लंबा है — PDF से भेज रहे हैं","Bill edit ke liye khul gayi":"बिल बदलने के लिए खुल गया","Bill edit ke liye khul gayi — {0#} item ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill edit ke liye khul gayi — {0#} items ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill hata di":"बिल हटा दिया","Bill ka type chuno aur PDF preview dekho":"बिल का टाइप चुनें और PDF प्रीव्यू देखें","Bill seedha {0#} ko jayegi. Jo app aapke phone me hai wahi chuno.":"बिल सीधे {0} को जाएगा। जो ऐप आपके फोन में है वही चुनें।","Bill type":"बिल का टाइप","Bill view":"बिल व्यू","Billing Options":"बिलिंग ऑप्शन","Book Hall":"हॉल बुक करें","Business wala app":"बिज़नेस वाला ऐप","Calculator":"कैलकुलेटर","Calculator, product list and history":"कैलकुलेटर, प्रोडक्ट लिस्ट और हिस्ट्री","Cancel":"रद्द करें","Cash":"कैश","Chune hue products ({0#})":"चुने हुए प्रोडक्ट्स ({0})","Clear":"साफ करें","Clear List":"लिस्ट साफ करें","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not update":"अपडेट नहीं हो पाया","Customer details":"कस्टमर की जानकारी","Customer ka naam likho":"कस्टमर का नाम लिखें","DISCOUNT":"डिस्काउंट","DISCOUNT BILL":"डिस्काउंट बिल","DP BILL":"DP बिल","DP Price Bill (Distributor":"DP प्राइस बिल (डिस्ट्रीब्यूटर","DS / customer ID":"DS / कस्टमर ID","Date":"तारीख","Decrease quantity":"मात्रा घटाएं","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delete this bill":"यह बिल हटाएं","Digital Invoice":"डिजिटल इनवॉइस","Discount amount (₹ mein":"डिस्काउंट की राशि (₹ में","Discount profit ({0}) se zyada nahi ho sakta":"डिस्काउंट प्रॉफिट ({0}) से ज़्यादा नहीं हो सकता","Done":"हो गया","Download Bill":"बिल डाउनलोड करें","Download PDF":"PDF डाउनलोड करें","Download this bill":"यह बिल डाउनलोड करें","Edit":"बदलें","Edit this bill":"यह बिल बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","GRAND TOTAL":"कुल राशि","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","History":"हिस्ट्री","History save nahi ho payi — phone me jagah kam hai":"हिस्ट्री सेव नहीं हो पाई — फोन में जगह कम है","History, {0#} bill":"हिस्ट्री, {0} बिल","History, {0#} bills":"हिस्ट्री, {0} बिल","Home":"होम","ID number":"ID नंबर","ID number aur remark (optional":"ID नंबर और रिमार्क (ज़रूरी नहीं","Increase quantity":"मात्रा बढ़ाएं","Is bill me discount nahi de sakte (profit ₹0 hai":"इस बिल में डिस्काउंट नहीं दे सकते (प्रॉफिट ₹0 है","Is phone me seedha share nahi ho sakta — PDF download ho gayi":"इस फोन में सीधे शेयर नहीं हो सकता — PDF डाउनलोड हो गई","Items Count":"आइटम","Kaun sa WhatsApp":"कौन सा WhatsApp","List nahi aayi — internet check karo":"लिस्ट नहीं आई — इंटरनेट चेक करें","List pehle se khali hai":"लिस्ट पहले से खाली है","Live billing":"लाइव बिलिंग","Loading":"लोड हो रहा है","Loading the product list":"प्रोडक्ट लिस्ट लोड हो रही है","MRP BILL":"MRP बिल","MRP Price Bill (Customer":"MRP प्राइस बिल (कस्टमर","MRP with Custom Discount":"MRP के साथ अपना डिस्काउंट","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Matching products":"मिलते-जुलते प्रोडक्ट्स","Maximum amount: {0}":"ज़्यादा से ज़्यादा राशि: {0}","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Naam ya code":"नाम या कोड","Name":"नाम","Name / naam":"नाम","Nayi bill ready":"नया बिल तैयार","Next":"आगे","No":"नहीं","No products found for \"{0}\".":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला।","Normal WhatsApp":"नॉर्मल WhatsApp","OK":"ठीक है","Offline":"ऑफलाइन","Online":"ऑनलाइन","PDF File View":"PDF फाइल व्यू","PDF ban rahi hai":"PDF बन रही है","PDF bhejo / doosre app se (Share":"PDF भेजें / दूसरे ऐप से (शेयर","PDF download ho gayi · {0}":"PDF डाउनलोड हो गई · {0}","PDF nahi ban payi — dobara try karo":"PDF नहीं बन पाई — दोबारा कोशिश करें","Password":"पासवर्ड","Pehle preview dekho":"पहले प्रीव्यू देखें","Pehle product ka naam ya code likho":"पहले प्रोडक्ट का नाम या कोड लिखें","Pehle products jodo":"पहले प्रोडक्ट्स जोड़ें","Pehle products jodo, phir bill banao":"पहले प्रोडक्ट्स जोड़ें, फिर बिल बनाएं","Please wait":"कृपया रुकें","Points":"पॉइंट्स","Price list update ho gayi":"प्राइस लिस्ट अपडेट हो गई","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product Calculator — Mahakal Wellness":"प्रोडक्ट कैलकुलेटर — महाकाल वेलनेस","Product List":"प्रोडक्ट लिस्ट","Product list":"प्रोडक्ट लिस्ट","Product list ({0#} of {1#})":"प्रोडक्ट लिस्ट ({1} में से {0})","Product list ({0#})":"प्रोडक्ट लिस्ट ({0})","Product name":"प्रोडक्ट का नाम","Products":"प्रोडक्ट्स","Purane bills":"पुराने बिल","Purchase Product":"प्रोडक्ट खरीदें","Qty":"मात्रा","Quantity":"मात्रा","Quantity of {0}":"{0} की मात्रा","Quantity to add":"जोड़ने की मात्रा","RETAIL":"रिटेल","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Remark":"रिमार्क","Remove":"हटाएं","Remove {0}":"{0} हटाएं","Replace":"रिप्लेस करें","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search by name or code":"नाम या कोड से खोजें","Search products by code or name":"कोड या नाम से प्रोडक्ट खोजें","Search the product list":"प्रोडक्ट लिस्ट में खोजें","Seedha share karo":"सीधे शेयर करें","Share":"शेयर","Share this bill":"यह बिल शेयर करें","Shop / business name":"शॉप / बिज़नेस का नाम","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Showing the first {0#} of {1#} — type more to narrow down.":"{1} में से पहले {0} दिख रहे हैं — और टाइप करके छांटें।","Submit":"सबमिट करें","Tap again: sab saaf":"दोबारा टैप करें: सब साफ","These prices were saved {0#} days ago and may have changed. Connect to the internet once to get the latest prices.":"ये प्राइस {0} दिन पहले सेव हुए थे और बदल गए हो सकते हैं। नए प्राइस पाने के लिए एक बार इंटरनेट से कनेक्ट करें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total DP price":"कुल DP प्राइस","Total MRP price":"कुल MRP प्राइस","Total SP":"कुल SP","Total net profit":"कुल नेट प्रॉफिट","Total points (SP":"कुल पॉइंट्स (SP","Try again":"दोबारा कोशिश करें","Update nahi ho paya — saved list chal rahi hai":"अपडेट नहीं हो पाया — सेव की हुई लिस्ट चल रही है","View this bill":"यह बिल देखें","WELCOME":"स्वागत है","Walk-in Customer":"वॉक-इन कस्टमर","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp / Share":"WhatsApp / शेयर","WhatsApp par seedha share karo":"WhatsApp पर सीधे शेयर करें","Ye products abhi price list me nahi hain":"ये प्रोडक्ट्स अभी प्राइस लिस्ट में नहीं हैं","Yes":"हां","Your details":"आपकी जानकारी","Your mobile":"आपका मोबाइल","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","e.g. delivery on Friday":"जैसे: शुक्रवार को डिलीवरी","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} bill":"{0} बिल","{0#} bills":"{0} बिल","{0#} item":"{0} आइटम","{0#} item hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} items":"{0} आइटम","{0#} items hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} product price list me nahi mile":"{0} प्रोडक्ट प्राइस लिस्ट में नहीं मिला","{0#} products":"{0} प्रोडक्ट्स","{0#} products price list me nahi mile":"{0} प्रोडक्ट्स प्राइस लिस्ट में नहीं मिले","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Bill download ya share karte hi wo yahan save ho jayegi (sirf is phone me).":"बिल डाउनलोड या शेयर करते ही वह यहां सेव हो जाएगा (सिर्फ इसी फोन में)।","~Bill no.":"बिल नंबर","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Jo app aapke phone me hai wahi chuno. Dono hain to jisse bhejna ho.":"जो ऐप आपके फोन में है वही चुनें। दोनों हों तो जिससे भेजना हो उसे चुनें।","~MRP":"MRP","~Mobile / मोबाइल":"मोबाइल","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~PDF nahi ban payi. Digital Invoice dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल इनवॉइस देखें या दोबारा कोशिश करें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Price list load hote hi list yahan dikhegi.":"प्राइस लिस्ट लोड होते ही लिस्ट यहां दिखेगी।","~Profit se kam discount dene ke liye.":"प्रॉफिट से कम डिस्काउंट देने के लिए।","~SP":"SP","~SP, Total SP, MRP aur DP price ki poori jaankari.":"SP, कुल SP, MRP और DP प्राइस की पूरी जानकारी।","~Shop naam, mobile aur bill no.":"शॉप का नाम, मोबाइल और बिल नंबर","~Sirf MRP rate par based retail bill.":"सिर्फ MRP रेट पर बना रिटेल बिल।","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The product list could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट लिस्ट लोड नहीं हो पाई। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~The product list is not loaded yet.":"प्रोडक्ट लिस्ट अभी लोड नहीं हुई है।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Upar search bar se product jodo.":"ऊपर सर्च बार से प्रोडक्ट जोड़ें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no price list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्राइस लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से कनेक्ट करें।","✓ {0#} product Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट लिस्ट में जुड़ गया","✓ {0#} products Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट्स लिस्ट में जुड़ गए","Customer jodo (optional":"कस्टमर जोड़ें (ज़रूरी नहीं","Voice search":"बोलकर खोजें","Stop listening":"सुनना बंद करें","Baar-baar wale":"बार-बार वाले","SP target set karo":"SP टारगेट सेट करें","SP target":"SP टारगेट","Custom":"अपना","Kitne SP":"कितने SP","Set":"सेट करें","Remove SP target":"SP टारगेट हटाएं","Products suggest karo":"प्रोडक्ट्स सुझाएं","{0#} SP aur chahiye":"{0} SP और चाहिए","Target pura":"टारगेट पूरा","SP target pura":"SP टारगेट पूरा","SP target 1 se zyada likho":"SP टारगेट 1 से ज़्यादा लिखें","Hisaab":"हिसाब","SP target ke liye products":"SP टारगेट के लिए प्रोडक्ट्स","~Ek product se ye pura nahi hota — products jodte jao.":"एक प्रोडक्ट से यह पूरा नहीं होता — प्रोडक्ट्स जोड़ते जाएं।","Customer pays":"कस्टमर देगा","After discount":"डिस्काउंट के बाद","DP total":"DP कुल","{0#} qty":"{0} नग","Munafa {0}":"मुनाफ़ा {0}","Bill banao":"बिल बनाओ","Estimate ka type chuno aur PDF preview dekho":"अनुमान (Estimate) का टाइप चुनें और PDF प्रीव्यू देखें","DP Estimate (Distributor":"DP अनुमान (डिस्ट्रीब्यूटर","MRP Estimate (Customer":"MRP अनुमान (कस्टमर","~Sirf MRP rate par based retail estimate.":"सिर्फ MRP रेट पर बना रिटेल अनुमान।","~Shop naam, mobile, estimate no. aur UPI":"शॉप का नाम, मोबाइल, अनुमान नंबर और UPI","~Estimate no.":"अनुमान नंबर","UPI QR lagao (optional":"UPI QR लगाएं (ज़रूरी नहीं","Your UPI ID":"आपका UPI ID","~Customer ke estimate par aapka UPI QR chhap jayega. UPI ID sirf aapke phone me rehti hai.":"कस्टमर के अनुमान पर आपका UPI QR छप जाएगा। UPI ID सिर्फ आपके फोन में रहती है।","~DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).":"DP अनुमान में QR नहीं लगता (वह आपका अंदर का हिसाब है)।","~Apna UPI ID likho (jaise name@bank).":"अपना UPI ID लिखें (जैसे name@bank)।","~UPI ID sahi nahi lag raha (jaise name@bank).":"UPI ID सही नहीं लग रहा (जैसे name@bank)।","~QR ke liye upar Shop / business name likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.":"QR के लिए ऊपर शॉप / बिज़नेस का नाम लिखें — कस्टमर को दिखना चाहिए कि वह किसे पे कर रहा है।","~✓ QR taiyaar. Bhejne se pehle UPI app me naam check kar lo.":"✓ QR तैयार। भेजने से पहले UPI ऐप में नाम चेक कर लें।","Estimate Preview":"अनुमान प्रीव्यू","Digital Estimate":"डिजिटल अनुमान","DP ESTIMATE":"DP अनुमान","MRP ESTIMATE":"MRP अनुमान","DISCOUNT ESTIMATE":"डिस्काउंट अनुमान","~PDF nahi ban payi. Digital Estimate dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल अनुमान देखें या दोबारा कोशिश करें।","ESTIMATED TOTAL":"अनुमानित कुल","Is browser me voice nahi chalti — type karke likho":"इस ब्राउज़र में वॉइस नहीं चलती — टाइप करके लिखें","Mic ki permission nahi mili — settings me Microphone allow karo":"माइक की अनुमति नहीं मिली — सेटिंग्स में माइक्रोफोन की अनुमति दें","Kuch sunai nahi diya — dobara bolo":"कुछ सुनाई नहीं दिया — दोबारा बोलें","Mic nahi mila — phone ka mic check karo":"माइक नहीं मिला — फोन का माइक चेक करें","Voice ke liye internet chahiye":"वॉइस के लिए इंटरनेट चाहिए","Voice me dikkat aayi — type karke likho":"वॉइस में दिक्कत आई — टाइप करके लिखें","Mic shuru nahi ho paya — dobara try karo":"माइक शुरू नहीं हो पाया — दोबारा कोशिश करें"};
   var lang = 'en', started = false, running = false, patched = false, domReady = D.readyState !== 'loading', waitT = 0;
   var origLang = root.getAttribute('lang');
   var FULL, CORE, PATS, REV = null, compiled = false;
@@ -765,6 +938,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/></symbol>
     <symbol id="i-trend" viewBox="0 0 24 24"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
   </svg>
 
   <div class="stick" id="stick">
@@ -773,22 +947,18 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       <div class="hdr-title"><h1>Mahakal Wellness</h1><p>Product Calculator</p></div>
       <button type="button" class="hdr-btn" id="refreshBtn" aria-label="Refresh the price list" onclick="refreshProducts_(true)"><svg class="i"><use href="#i-refresh"/></svg></button>
     <span class="mw-lang one" id="mwLangPill" translate="no"><button type="button" data-mw-lang="en" aria-label="English">EN</button><button type="button" data-mw-lang="hi" aria-label="हिन्दी">हि</button></span></header>
-    <div class="acts">
-      <button type="button" class="act-btn" id="btnClear" onclick="clearAll_()">Clear List</button>
-      <button type="button" class="act-btn go" id="btnBill" onclick="openBill_()"><svg class="i"><use href="#i-download"/></svg>Download Bill</button>
-    </div>
   </div>
 
   <!-- Billing Options: which bill, then preview / share -->
   <div class="qty-modal-overlay" id="billModal" onclick="if(event.target===this)closeBill_()">
     <div class="qty-modal-sheet bo-sheet" role="dialog" aria-modal="true" aria-labelledby="boTitle">
       <div class="bo-head">
-        <div><h2 id="boTitle">Billing Options</h2><p>Bill ka type chuno aur PDF preview dekho</p></div>
+        <div><h2 id="boTitle">Billing Options</h2><p>Estimate ka type chuno aur PDF preview dekho</p></div>
         <button type="button" class="x-btn" id="boClose" aria-label="Close" onclick="closeBill_()"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
       <div role="radiogroup" aria-label="Bill type">
-        <div class="bo-opt" id="optDp" role="radio" tabindex="0" aria-checked="false" onclick="pickType_('dp')" onkeydown="optKey_(event,'dp')"><b>1. DP Price Bill (Distributor)</b><span class="d">SP, Total SP, MRP aur DP price ki poori jaankari.</span></div>
-        <div class="bo-opt on" id="optMrp" role="radio" tabindex="0" aria-checked="true" onclick="pickType_('mrp')" onkeydown="optKey_(event,'mrp')"><b>2. MRP Price Bill (Customer)</b><span class="d">Sirf MRP rate par based retail bill.</span></div>
+        <div class="bo-opt" id="optDp" role="radio" tabindex="0" aria-checked="false" onclick="pickType_('dp')" onkeydown="optKey_(event,'dp')"><b>1. DP Estimate (Distributor)</b><span class="d">SP, Total SP, MRP aur DP price ki poori jaankari.</span></div>
+        <div class="bo-opt on" id="optMrp" role="radio" tabindex="0" aria-checked="true" onclick="pickType_('mrp')" onkeydown="optKey_(event,'mrp')"><b>2. MRP Estimate (Customer)</b><span class="d">Sirf MRP rate par based retail estimate.</span></div>
         <div class="bo-opt" id="optDisc" role="radio" tabindex="0" aria-checked="false" onclick="pickType_('disc')" onkeydown="optKey_(event,'disc')"><b>3. MRP with Custom Discount</b><span class="d">Profit se kam discount dene ke liye.</span>
           <div id="discBox" hidden>
             <label for="discAmt">Discount amount (₹ mein)</label>
@@ -798,7 +968,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
         </div>
       </div>
       <details class="fold" id="shopFold">
-        <summary>Shop naam, mobile aur bill no.</summary>
+        <summary>Shop naam, mobile, estimate no. aur UPI</summary>
         <div class="field">
           <label for="bShopName">Shop / business name</label>
           <input type="text" id="bShopName" translate="no" maxlength="60" autocomplete="off" placeholder="AWPL Product Calculator &amp; Bill" enterkeyhint="next" oninput="onShopField_(this)">
@@ -809,9 +979,17 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
             <input type="tel" id="bShopMobile" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="10-digit mobile" enterkeyhint="next" oninput="onShopField_(this)">
           </div>
           <div class="field">
-            <label for="bNo">Bill no.</label>
-            <input type="text" id="bNo" maxlength="20" autocomplete="off" placeholder="AWPL-0001" enterkeyhint="done" oninput="onShopField_(this)">
+            <label for="bNo">Estimate no.</label>
+            <input type="text" id="bNo" maxlength="20" autocomplete="off" placeholder="EST-0001" translate="no" enterkeyhint="done" oninput="onShopField_(this)">
           </div>
+        </div>
+        <div class="upi-box" id="upiBox">
+          <label class="sw" for="bUpiOn"><input type="checkbox" id="bUpiOn" onchange="onShopField_(this)"><span class="sw-ui" aria-hidden="true"></span><span>UPI QR lagao (optional)</span></label>
+          <div class="field" id="upiField" hidden>
+            <label for="bUpi">Your UPI ID</label>
+            <input type="text" id="bUpi" translate="no" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@bank" enterkeyhint="done" oninput="onShopField_(this)">
+          </div>
+          <p class="hint upi-hint" id="upiHint"></p>
         </div>
       </details>
       <div class="bo-acts">
@@ -827,12 +1005,12 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     <div class="qty-modal-sheet pv-sheet" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
       <div class="pv-head">
         <span class="pv-ic"><svg class="i"><use href="#i-eye"/></svg></span>
-        <h2 id="pvTitle">Bill Preview</h2>
-        <span class="pv-badge" id="pvBadge">MRP BILL</span>
+        <h2 id="pvTitle">Estimate Preview</h2>
+        <span class="pv-badge" id="pvBadge">MRP ESTIMATE</span>
         <button type="button" class="x-btn" id="pvClose" aria-label="Close" onclick="closePreview_()"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
       <div class="pv-tabs" role="tablist" aria-label="Bill view">
-        <button type="button" class="pv-tab on" id="pvTabDigital" role="tab" aria-selected="true" onclick="pvTab_('digital')">Digital Invoice</button>
+        <button type="button" class="pv-tab on" id="pvTabDigital" role="tab" aria-selected="true" onclick="pvTab_('digital')">Digital Estimate</button>
         <button type="button" class="pv-tab" id="pvTabPdf" role="tab" aria-selected="false" onclick="pvTab_('pdf')">PDF File View</button>
         <span class="pv-file" id="pvFile" translate="no"></span>
       </div>
@@ -879,13 +1057,48 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     </div>
   </div>
 
+  <!-- Hisaab: the four totals of the list -->
+  <div class="qty-modal-overlay" id="hisabModal" onclick="if(event.target===this)closeHisab_()">
+    <div class="qty-modal-sheet bo-sheet hs-sheet" role="dialog" aria-modal="true" aria-labelledby="hsTitle">
+      <div class="bo-head">
+        <div><h2 id="hsTitle">Hisaab</h2><p id="hsSub"></p></div>
+        <button type="button" class="x-btn" aria-label="Close" onclick="closeHisab_()"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="tot-grid" id="totGrid">
+        <div class="tc tc-mrp"><div class="tc-l">Total MRP price</div><span class="tc-i"><svg class="i"><use href="#i-bag"/></svg></span><div class="tc-v" id="tMrp">₹0.00</div></div>
+        <div class="tc tc-dp"><div class="tc-l">Total DP price</div><span class="tc-i"><svg class="i"><use href="#i-tag"/></svg></span><div class="tc-v" id="tDp">₹0.00</div></div>
+        <div class="tc tc-sp"><div class="tc-l">Total points (SP)</div><span class="tc-i"><svg class="i"><use href="#i-award"/></svg></span><div class="tc-v" id="tSp">0.00</div></div>
+        <div class="tc tc-pf"><div class="tc-l">Total net profit</div><span class="tc-i"><svg class="i"><use href="#i-trend"/></svg></span><div class="tc-v" id="tPf">₹0.00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SP target: products that close the gap -->
+  <div class="qty-modal-overlay" id="spSheet" onclick="if(event.target===this)closeSpSheet_()">
+    <div class="qty-modal-sheet bo-sheet sx-sheet" role="dialog" aria-modal="true" aria-labelledby="sxTitle">
+      <div class="bo-head">
+        <div><h2 id="sxTitle">SP target ke liye products</h2><p id="sxSub"></p></div>
+        <button type="button" class="x-btn" aria-label="Close" onclick="closeSpSheet_()"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sx-list" id="sxList"></div>
+    </div>
+  </div>
+
   <main id="mainArea">
     <!-- 1. Calculator -->
     <section class="view" id="viewCalc" role="tabpanel" aria-labelledby="tabCalc">
       <p class="status" id="listStatus" role="status">Loading the product list…</p>
       <div class="box warn stale" id="staleBox"></div>
 
-      <div class="card" id="cardCust">
+      <div class="cb-row">
+        <button type="button" class="cbar" id="custBar" aria-expanded="false" aria-controls="cardCust" onclick="toggleCust_()">
+          <span class="cb-av"><span id="cbAvT" translate="no" hidden></span><svg class="i" id="cbAvI"><use href="#i-user"/></svg></span>
+          <span class="cb-main"><span id="cbName" translate="no" hidden></span><span class="cb-mob" id="cbMob" translate="no" hidden></span><span class="cb-hint" id="cbHint">Customer jodo (optional)</span></span>
+          <span class="cb-edit" id="cbEdit">Edit ✎</span>
+        </button>
+        <button type="button" class="cb-clear" id="btnClear" aria-label="Clear List" onclick="clearAll_()"><svg class="i"><use href="#i-trash"/></svg><span class="cb-t"></span></button>
+      </div>
+      <div class="card" id="cardCust" hidden>
         <p class="card-t"><span class="ic-box"><svg class="i"><use href="#i-user"/></svg></span>Customer details</p>
         <div class="field">
           <label for="custName">Name / naam</label>
@@ -912,16 +1125,31 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
         <div class="srch-bar">
           <svg class="i"><use href="#i-search"/></svg>
           <input type="text" id="searchInput" placeholder="Naam ya code…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search products by code or name" oninput="renderSearch_(this.value)" onkeydown="searchKeydown_(event)">
+          <button type="button" class="mic-btn" id="micBtn" aria-label="Voice search" aria-pressed="false" onclick="micToggle_()"><svg class="i"><use href="#i-mic"/></svg></button>
           <button type="button" class="add-go" id="addGo" aria-label="Add the product to the list" onclick="addActive_()"><svg class="i"><use href="#i-arrow"/></svg></button>
         </div>
         <div id="searchResults" class="search-results" role="listbox" aria-label="Matching products"></div>
       </div>
 
-      <div class="tot-grid" id="totGrid">
-        <div class="tc tc-mrp"><div class="tc-l">Total MRP price</div><span class="tc-i"><svg class="i"><use href="#i-bag"/></svg></span><div class="tc-v" id="tMrp">₹0.00</div></div>
-        <div class="tc tc-dp"><div class="tc-l">Total DP price</div><span class="tc-i"><svg class="i"><use href="#i-tag"/></svg></span><div class="tc-v" id="tDp">₹0.00</div></div>
-        <div class="tc tc-sp"><div class="tc-l">Total points (SP)</div><span class="tc-i"><svg class="i"><use href="#i-award"/></svg></span><div class="tc-v" id="tSp">0.00</div></div>
-        <div class="tc tc-pf"><div class="tc-l">Total net profit</div><span class="tc-i"><svg class="i"><use href="#i-trend"/></svg></span><div class="tc-v" id="tPf">₹0.00</div></div>
+      <div class="fq" id="freqRow" hidden></div>
+
+      <div class="spt off" id="spCard">
+        <div class="spt-offrow" id="sptOff">
+          <span class="spt-t">🎯 SP target set karo</span>
+          <button type="button" class="spt-chip" data-spt="50">50</button>
+          <button type="button" class="spt-chip" data-spt="100">100</button>
+          <button type="button" class="spt-chip" data-spt="200">200</button>
+          <button type="button" class="spt-chip" id="sptCustomBtn">Custom</button>
+        </div>
+        <div class="spt-in" id="sptIn" hidden>
+          <input type="number" id="sptInput" min="1" max="999999" step="any" inputmode="decimal" placeholder="Kitne SP?" enterkeyhint="done" aria-label="SP target">
+          <button type="button" class="spt-set" id="sptSet">Set</button>
+        </div>
+        <div class="spt-on" id="sptOn" hidden>
+          <div class="spt-top"><span>🎯 SP target</span><span class="spt-nums"><b id="sptNums" translate="no">0 / 0 SP</b><button type="button" class="spt-x" id="sptX" aria-label="Remove SP target"><svg class="i"><use href="#i-x"/></svg></button></span></div>
+          <div class="spt-bar"><div class="spt-fill" id="sptFill"></div></div>
+          <div class="spt-bot"><span class="spt-need" id="sptNeed"></span><button type="button" class="spt-sug" id="sptSug">Products suggest karo ›</button></div>
+        </div>
       </div>
 
       <div class="empty-card" id="emptyCard">
@@ -930,13 +1158,18 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
         <span id="emptyText">Upar search bar se product jodo.</span>
       </div>
 
-      <div class="card tbl-card" id="cardCart" hidden>
-        <div class="tbl-head"><span id="cartHeading">Chune hue products (0)</span><span class="live-tag">Live billing</span></div>
-        <div class="tw" id="cartWrap">
-          <table class="pt">
-            <thead><tr><th class="c-name">Product name</th><th class="c-qty">Qty</th><th>MRP</th><th>DP</th><th>SP</th><th>Total DP</th><th>Action</th></tr></thead>
-            <tbody id="cartBody"></tbody>
-          </table>
+      <div id="cardCart" hidden><div id="cartBody"></div></div>
+
+      <!-- the bottom bar: what the customer pays, Bill banao, and the three small totals (a tap on them opens Hisaab) -->
+      <div class="sumbar" id="sumBar" hidden>
+        <div class="sb-top">
+          <div class="sb-l"><div class="sb-lab" id="sbLab">Customer pays</div><div class="sb-amt" id="sbAmt" translate="no">₹0</div></div>
+          <button type="button" class="sb-go" id="btnBill" onclick="openBill_()">Bill banao ›</button>
+        </div>
+        <div class="sb-chips">
+          <button type="button" class="sb-ch sp" id="sbSp" translate="no" onclick="openHisab_()">0 SP</button>
+          <button type="button" class="sb-ch pf" id="sbPf" onclick="openHisab_()">Munafa ₹0 · 0%</button>
+          <button type="button" class="sb-ch dp" id="sbDp" translate="no" onclick="openHisab_()">DP ₹0</button>
         </div>
       </div>
     </section>
@@ -989,10 +1222,11 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   const MAX_QTY = 99999, MAX_HIST = 300;
   const FETCH_TIMEOUT_MS = 15000, REFRESH_AFTER_MS = 6 * 3600 * 1000, STALE_AFTER_MS = 2 * 86400000;
   const EMBED = document.documentElement.classList.contains('embed');
-  const TYPE_BADGE = { dp: 'DP BILL', mrp: 'MRP BILL', disc: 'DISCOUNT BILL' };   // the badge on the preview
-  const TYPE_TAG = { dp: 'DP BILL', mrp: 'RETAIL', disc: 'DISCOUNT' };            // the badge on a History card
-  const TYPE_FILE = { dp: 'DP-Bill', mrp: 'MRP-Bill', disc: 'Discount-Bill' };
-  const BILL_BRAND = 'AWPL Product Calculator & Bill';                          // the title of a bill when no shop name is typed (preview, PDF and WhatsApp text)
+  const TYPE_BADGE = { dp: 'DP ESTIMATE', mrp: 'MRP ESTIMATE', disc: 'DISCOUNT ESTIMATE' };   // the badge on the preview
+  const TYPE_TAG = { dp: 'DP ESTIMATE', mrp: 'RETAIL', disc: 'DISCOUNT' };                    // the badge on a History card
+  const TYPE_FILE = { dp: 'DP-Estimate', mrp: 'MRP-Estimate', disc: 'Discount-Estimate' };
+  const BILL_BRAND = 'AWPL Product Calculator & Bill';                          // the title of an estimate when no shop name is typed (preview, PDF and WhatsApp text)
+  const EST_VALID_DAYS = 7;                                                      // an estimate says it is valid for 7 days
 
   let PRODUCTS = [];                         // [{code, name, mrp, dp, sp}] in the order the server sent them
   let BYCODE = Object.create(null);          // code -> product (no prototype: a product code can never clash with a built-in name)
@@ -1003,8 +1237,8 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   let SEARCH_MATCHES = [], SEARCH_ACTIVE = -1, CLEAR_ARMED = false, CLEAR_TIMER = null;
   let VIEW = 'calc';                         // which tab is open: calc / list / hist
   let PL_SIG = '', PL_DIRTY = true, LIST_EL = Object.create(null), LIST_Q = Object.create(null);   // Product List tab: what the list was built from, the row of each code, the quantity each row shows
-  const BILL_MAX = { sname: 60, smobile: 10, name: 80, mobile: 10, id: 30, remark: 160, no: 20 };
-  let BILL = { seller: { name: '', mobile: '' }, cust: { name: '', mobile: '', id: '', remark: '' }, no: 'AWPL-0001', next: 'AWPL-0001', cur: null };   // cur = the History bill being edited
+  const BILL_MAX = { sname: 60, smobile: 10, name: 80, mobile: 10, id: 30, remark: 160, no: 20, upi: 60 };
+  let BILL = { seller: { name: '', mobile: '', upi: '', upiOn: false }, cust: { name: '', mobile: '', id: '', remark: '' }, no: 'EST-0001', next: 'EST-0001', cur: null };   // cur = the History bill being edited; seller.upi / upiOn = the optional UPI QR (kept on this phone only)
   let HIST = [];                             // the saved bills, newest first
   let PV = { snap: null, live: false, tab: 'digital', urls: [] };   // the bill shown in the preview
   let SHARE = null;                          // the bill the "which WhatsApp" pop-up is for
@@ -1069,7 +1303,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function saveState_() {
     lsSet_(LS_STATE, JSON.stringify({ v: 2, type: BTYPE, disc: BDISC, cart: CART.map(function (l) { return [l.code, l.qty]; }) }));
   }
-  function awplNo_(n) { const m = /^MW-(\d{1,12})$/i.exec(String(n || '').trim()); return m ? 'AWPL-' + m[1] : n; }   // the old series MW-0007 -> AWPL-0007
+  function estNo_(n) { const m = /^(?:MW|AWPL)-(\d{1,12})$/i.exec(String(n || '').trim()); return m ? 'EST-' + m[1] : n; }   // the old series MW-0007 / AWPL-0007 -> EST-0007
   function loadBill_() {
     const s = lsJson_(LS_BILL);
     if (!s || typeof s !== 'object') return;
@@ -1077,10 +1311,11 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     BILL.seller.name = str_(sl.name, BILL_MAX.sname); BILL.seller.mobile = phone_(sl.mobile);
     BILL.cust.name = str_(cu.name, BILL_MAX.name); BILL.cust.mobile = phone_(cu.mobile);
     BILL.cust.id = str_(cu.id, BILL_MAX.id); BILL.cust.remark = str_(cu.remark, BILL_MAX.remark);
-    BILL.no = (typeof s.no === 'string' && s.no.trim()) ? str_(s.no, BILL_MAX.no) : 'AWPL-0001';
+    BILL.no = (typeof s.no === 'string' && s.no.trim()) ? str_(s.no, BILL_MAX.no) : 'EST-0001';
     BILL.next = (typeof s.next === 'string' && s.next.trim()) ? str_(s.next, BILL_MAX.no) : BILL.no;
-    BILL.no = awplNo_(BILL.no); BILL.next = awplNo_(BILL.next);
     BILL.cur = (typeof s.cur === 'string' && s.cur) ? s.cur.slice(0, 40) : null;
+    BILL.next = estNo_(BILL.next); if (!BILL.cur) BILL.no = estNo_(BILL.no);          // the old numbers continue as EST- (a bill being edited keeps the number it has)
+    BILL.seller.upi = str_(sl.upi, BILL_MAX.upi); BILL.seller.upiOn = sl.upiOn === true;
   }
   function saveBill_() {
     lsSet_(LS_BILL, JSON.stringify({ v: 2, seller: BILL.seller, cust: BILL.cust, no: BILL.no, next: BILL.next, cur: BILL.cur }));
@@ -1100,9 +1335,9 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     });
     if (!items.length) return null;
     const cu = (e.cust && typeof e.cust === 'object') ? e.cust : {}, sh = (e.shop && typeof e.shop === 'object') ? e.shop : {}, d = Number(e.disc), la = Number(e.listAt);
-    return { id: id, no: str_(e.no, BILL_MAX.no).trim() || 'AWPL-0001', t: t, type: type, disc: (isFinite(d) && d > 0) ? r2_(d) : 0,
+    return { id: id, no: str_(e.no, BILL_MAX.no).trim() || 'EST-0001', t: t, type: type, disc: (isFinite(d) && d > 0) ? r2_(d) : 0,
       cust: { name: str_(cu.name, BILL_MAX.name), mobile: phone_(cu.mobile), id: str_(cu.id, BILL_MAX.id), remark: str_(cu.remark, BILL_MAX.remark) },
-      shop: { name: str_(sh.name, BILL_MAX.sname), mobile: phone_(sh.mobile) }, items: items, listAt: isFinite(la) ? la : 0 };
+      shop: { name: str_(sh.name, BILL_MAX.sname), mobile: phone_(sh.mobile), upi: vpaOk_(sh.upi) ? str_(sh.upi, BILL_MAX.upi).trim() : '' }, items: items, listAt: isFinite(la) ? la : 0 };
   }
   function loadHist_() {
     HIST = [];
@@ -1178,7 +1413,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     CART = CART.filter(function (l) { return BYCODE[l.code]; });         // a product that is no longer on the list cannot be priced
     const dropped = before - CART.length;
     if (dropped) saveState_();
-    renderListStatus_(); renderSearch_(el_('searchInput').value); renderCart_();
+    renderListStatus_(); renderSearch_(el_('searchInput').value); renderCart_(); renderFreq_();
     if (VIEW === 'list' && PL_DIRTY) renderPl_();
     if (dropped) toast_(dropped + (dropped === 1 ? ' item' : ' items') + ' hata diye (ab price list me nahi hain)');
     return dropped;
@@ -1289,37 +1524,36 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (!SEARCH_MATCHES.length) { toast_('Pehle product ka naam ya code likho'); el_('searchInput').focus(); return; }
     askQty_(SEARCH_MATCHES[SEARCH_ACTIVE > -1 ? SEARCH_ACTIVE : 0].code);
   }
-  function addLine_(code, qty) {
+  function addLine_(code, qty, quiet) {
     const p = BYCODE[code]; if (!p) return;
     qty = Math.min(MAX_QTY, Math.max(1, Math.round(qty) || 1));
     let l = lineOf_(code);
     if (l) l.qty = Math.min(MAX_QTY, l.qty + qty); else { l = { code: code, qty: qty }; CART.push(l); }
-    el_('searchInput').value = ''; renderSearch_('');
-    saveState_(); renderCart_(code);
+    if (!quiet) { el_('searchInput').value = ''; renderSearch_(''); }
+    saveState_(); renderCart_(code); bumpFreq_(code);
     toast_('✓ ' + p.name + ' × ' + trimNum(l.qty));
-    el_('searchInput').focus();                                         // straight back to the search box for the next product
+    if (!quiet) el_('searchInput').focus();                             // straight back to the search box for the next product
   }
   function removeLine_(code) {
     CART = CART.filter(function (l) { return l.code !== code; });
     saveState_(); renderCart_();
   }
 
-  // ---- the chosen products (a table: name, quantity, MRP, DP, SP, total DP, delete)
+  // ---- the chosen products (one card each: name, code + SP, quantity - / +, amount)
+  function lineAmt_(l, p) { return money(l.qty * (BTYPE === 'dp' ? p.dp : p.mrp)); }               // a DP estimate adds up the DP, the other two the MRP
   function rowHtml_(ln) {
     const p = BYCODE[ln.code];
-    return '<tr class="cart-row" data-code="' + escapeHtml(p.code) + '">' +
-      '<td class="c-name"><div class="cart-name">' + escapeHtml(p.name) + '</div><div class="cart-code">#' + escapeHtml(p.code) + '</div></td>' +
-      '<td class="c-qty"><div class="qty-ctrl">' +
+    return '<div class="cl" data-code="' + escapeHtml(p.code) + '">' +
+      '<div class="cl-main" translate="no"><div class="cart-name">' + escapeHtml(p.name) + '</div><div class="cl-sub">#' + escapeHtml(p.code) + ' · ' + trimNum(p.sp) + ' SP' + (BTYPE === 'dp' ? ' · DP ' + money(p.dp) : '') + '</div></div>' +
+      '<div class="qty-ctrl">' +
         '<button type="button" class="qty-btn" data-act="dec" aria-label="Decrease quantity">−</button>' +
         '<input type="number" class="qty-input" inputmode="numeric" min="0" step="1" value="' + ln.qty + '" aria-label="Quantity of ' + escapeHtml(p.name) + '">' +
-        '<button type="button" class="qty-btn" data-act="inc" aria-label="Increase quantity">+</button></div></td>' +
-      '<td>' + money(p.mrp) + '</td><td>' + money(p.dp) + '</td><td><span class="sp-badge">' + trimNum(p.sp) + '</span></td>' +
-      '<td class="t-dp cr-tdp">' + money2_(ln.qty * p.dp) + '</td>' +
-      '<td><button type="button" class="del-btn" data-act="del" aria-label="Remove ' + escapeHtml(p.name) + '"><svg class="i"><use href="#i-trash"/></svg></button></td></tr>';
+        '<button type="button" class="qty-btn" data-act="inc" aria-label="Increase quantity">+</button></div>' +
+      '<div class="cl-amt" translate="no">' + lineAmt_(ln, p) + '</div></div>';
   }
+  function rowEl_(code) { return Array.prototype.filter.call(document.querySelectorAll('#cartBody .cl'), function (r) { return r.getAttribute('data-code') === code; })[0] || null; }
   function renderCart_(flashCode) {
     const rows = CART.filter(function (l) { return BYCODE[l.code]; });
-    el_('cartHeading').textContent = 'Chune hue products (' + rows.length + ')';
     el_('cardCart').hidden = !rows.length; el_('emptyCard').hidden = rows.length > 0;
     const waiting = !PRODUCTS.length && CART.length > 0;
     el_('emptyTitle').textContent = waiting ? 'Aapki list taiyaar ho rahi hai' : 'Aapka bill abhi khali hai';
@@ -1327,18 +1561,17 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const body = el_('cartBody');
     body.innerHTML = rows.map(rowHtml_).join('');
     if (flashCode) {
-      const el = Array.prototype.filter.call(body.querySelectorAll('.cart-row'), function (r) { return r.getAttribute('data-code') === flashCode; })[0];
+      const el = rowEl_(flashCode);
       if (el) { el.classList.add('flash'); try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
     }
     recalc_();
   }
   function updateRow_(code) {
-    const l = lineOf_(code), p = BYCODE[code];
-    const row = Array.prototype.filter.call(document.querySelectorAll('#cartBody .cart-row'), function (r) { return r.getAttribute('data-code') === code; })[0];
+    const l = lineOf_(code), p = BYCODE[code], row = rowEl_(code);
     if (!l || !p || !row) return;
-    row.querySelector('.cr-tdp').textContent = money2_(l.qty * p.dp);
+    row.querySelector('.cl-amt').textContent = lineAmt_(l, p);
   }
-  function rowCode_(el) { const row = el && el.closest ? el.closest('.cart-row') : null; return row ? row.getAttribute('data-code') : null; }
+  function rowCode_(el) { const row = el && el.closest ? el.closest('.cl') : null; return row ? row.getAttribute('data-code') : null; }
   function onCartClick_(e) {
     const b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
     const code = rowCode_(b), l = code && lineOf_(code); if (!l) return;
@@ -1369,10 +1602,11 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function onCartKey_(e) {
     if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('qty-input')) { e.preventDefault(); e.target.blur(); }
   }
-  function recalc_() {                                         // the four total cards, the History badge and the Product List quantities
+  function recalc_() {                                         // the four total cards (in Hisaab), the bottom bar, the SP target, the History badge and the Product List quantities
     const t = cartTotals_();
     el_('tMrp').textContent = money2_(t.mrp); el_('tDp').textContent = money2_(t.dp);
     el_('tSp').textContent = num2_(t.sp); el_('tPf').textContent = money2_(t.margin);
+    renderSumBar_(t); renderSpt_(t);
     syncListRows_();                                           // the Product List tab shows the same quantities
   }
 
@@ -1381,13 +1615,14 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function syncCustUi_() {
     const set = function (id, v) { const el = el_(id); if (el && el.value !== v) el.value = v; };
     set('custName', BILL.cust.name); set('custMobile', BILL.cust.mobile); set('custId', BILL.cust.id); set('custRemark', BILL.cust.remark);
-    set('bShopName', BILL.seller.name); set('bShopMobile', BILL.seller.mobile); set('bNo', BILL.no);
+    set('bShopName', BILL.seller.name); set('bShopMobile', BILL.seller.mobile); set('bNo', BILL.no); set('bUpi', BILL.seller.upi);
+    syncUpiUi_(); toggleCust_(false);                                            // (the customer details fold back into the one-line bar)
   }
   function onCustField_(el) {
     const f = (el && el.id && Object.prototype.hasOwnProperty.call(CUST_FIELD, el.id)) ? CUST_FIELD[el.id] : null; if (!f) return;
     const mob = f[2] === 'tel', v = mob ? phone_(el.value) : str_(el.value, f[1]);
     if (mob && el.value !== v) el.value = v;                                     // a mobile box shows only what is kept: digits, 10 at most
-    BILL.cust[f[0]] = v; saveBill_();
+    BILL.cust[f[0]] = v; saveBill_(); renderCustBar_();
   }
   function anyCust_() { const c = BILL.cust; return !!(c.name.trim() || c.mobile.trim() || c.id.trim() || c.remark.trim()); }
 
@@ -1449,6 +1684,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     else { qty = Math.min(MAX_QTY, qty); if (l) l.qty = qty; else CART.push({ code: code, qty: qty }); }
     saveState_();
     const now = qty > 0 ? qty : 0;
+    if (had === 0 && now > 0) bumpFreq_(code);
     if (had > 0 && now > 0) { const row = LIST_EL[code], inp = row && row.querySelector('.qty-input'); if (inp) inp.value = now; LIST_Q[code] = now; }
     else setPlCtl_(code, now);
     renderCart_();                                                     // the Calculator tab's table and the totals follow
@@ -1488,7 +1724,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       const on = x[0] === v, sec = el_(x[1]), tab = el_(x[2]);
       sec.hidden = !on; tab.classList.toggle('on', on); tab.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    hideToast_(); disarmHist_();
+    hideToast_(); disarmHist_(); syncHasSum_();
     if (v === 'list') { if (PL_DIRTY) renderPl_(); else syncListRows_(); }
     if (v === 'hist') renderHist_();
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -1498,10 +1734,10 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function snapFromState_() {
     const items = [];
     lines_().forEach(function (l) { items.push([l.p.code, l.p.name, l.qty, l.p.mrp, l.p.dp, l.p.sp]); });
-    const cu = BILL.cust;
-    return { id: BILL.cur || newId_(), no: BILL.no.trim() || BILL.next || 'AWPL-0001', t: Date.now(), type: BTYPE, disc: BTYPE === 'disc' ? BDISC : 0,
+    const cu = BILL.cust, sl = BILL.seller, upi = (sl.upiOn && vpaOk_(sl.upi)) ? String(sl.upi).trim() : '';
+    return { id: BILL.cur || newId_(), no: BILL.no.trim() || BILL.next || 'EST-0001', t: Date.now(), type: BTYPE, disc: BTYPE === 'disc' ? BDISC : 0,
       cust: { name: cu.name.trim(), mobile: cu.mobile, id: cu.id.trim(), remark: cu.remark.trim() },
-      shop: { name: BILL.seller.name.trim(), mobile: BILL.seller.mobile }, items: items, listAt: LIST_AT || 0 };
+      shop: { name: sl.name.trim(), mobile: sl.mobile, upi: upi }, items: items, listAt: LIST_AT || 0 };
   }
   function calcSnap_(s) {                                                      // the sums of a bill: DP bill pays the DP total, MRP bill the MRP total, discount bill the MRP total less the discount (never more than the profit)
     let qty = 0, mrp = 0, dp = 0, sp = 0;
@@ -1514,52 +1750,237 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     return { items: s.items.length, qty: qty, mrp: mrp, dp: dp, sp: sp, margin: margin, disc: disc, pay: pay };
   }
   function slug_(v) { return String(v || '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+  // ---- QR code (used only by the optional UPI QR): byte mode, error correction level M, versions 1-10. It is drawn on this phone, nothing is sent anywhere.
+  const QR_ECB = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];            // error-correction codewords per block, by version
+  const QR_NBLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];                      // number of blocks, by version
+  const QR_TOTAL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];   // all codewords, by version
+  const QR_ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];   // centres of the alignment squares
+  let QR_EXP = null, QR_LOG = null;
+  function qrGf_() {
+    if (QR_EXP) return;
+    QR_EXP = []; QR_LOG = []; let x = 1;
+    for (let i = 0; i < 255; i++) { QR_EXP[i] = x; QR_LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+    for (let i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+  }
+  function qrMul_(a, b) { return (a && b) ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0; }
+  function qrRs_(data, ecLen) {                                           // the error-correction codewords of one block
+    let gen = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const g2 = new Array(gen.length + 1).fill(0);
+      for (let j = 0; j < gen.length; j++) { g2[j] ^= gen[j]; g2[j + 1] ^= qrMul_(gen[j], QR_EXP[i]); }
+      gen = g2;
+    }
+    const res = new Array(ecLen).fill(0);
+    data.forEach(function (b) { const f = b ^ res.shift(); res.push(0); if (f) for (let i = 0; i < ecLen; i++) res[i] ^= qrMul_(gen[i + 1], f); });
+    return res;
+  }
+  function qrMatrix_(bytes) {                                              // bytes -> the square of modules (rows of 0 = light / 1 = dark), or null when it does not fit
+    qrGf_();
+    let ver = 0, dataCw = 0;
+    for (let v = 1; v <= 10; v++) {
+      const dc = QR_TOTAL[v] - QR_ECB[v] * QR_NBLK[v], cc = v < 10 ? 8 : 16;
+      if (bytes.length * 8 + 4 + cc <= dc * 8) { ver = v; dataCw = dc; break; }
+    }
+    if (!ver) return null;
+    const bits = [];                                                       // mode (byte) + length + the bytes + end mark, filled up with the two standard pad bytes
+    const put = function (val, n) { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, dataCw * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const cw = [];
+    for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+    for (let pad = 0xEC; cw.length < dataCw; pad ^= 0xEC ^ 0x11) cw.push(pad);
+    const nb = QR_NBLK[ver], ecl = QR_ECB[ver], shortLen = Math.floor(dataCw / nb), nLong = dataCw % nb, blocks = [];   // the blocks, each with its own error correction, then woven together
+    for (let i = 0, k = 0; i < nb; i++) { const len = shortLen + (i >= nb - nLong ? 1 : 0), d = cw.slice(k, k + len); k += len; blocks.push({ d: d, e: qrRs_(d, ecl) }); }
+    const out = [];
+    for (let i = 0; i <= shortLen; i++) blocks.forEach(function (b) { if (i < b.d.length) out.push(b.d[i]); });
+    for (let i = 0; i < ecl; i++) blocks.forEach(function (b) { out.push(b.e[i]); });
+
+    const n = 17 + 4 * ver, mod = [], fn = [];
+    for (let y = 0; y < n; y++) { mod.push(new Array(n).fill(0)); fn.push(new Array(n).fill(false)); }
+    const setF = function (x, y, d) { mod[y][x] = d ? 1 : 0; fn[y][x] = true; };
+    for (let i = 0; i < n; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }                      // the two dotted lines
+    const finder = function (cx, cy) {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= n || y >= n) continue;
+        const d = Math.max(Math.abs(dx), Math.abs(dy)); setF(x, y, d !== 2 && d !== 4);
+      }
+    };
+    finder(3, 3); finder(n - 4, 3); finder(3, n - 4);                                                  // the three big corner squares
+    const al = QR_ALIGN[ver];
+    al.forEach(function (ay, i) { al.forEach(function (ax, j) {
+      if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }); });
+    const drawFmt = function (mask) {                                                                  // level M + the mask number, with their own error correction
+      const d = mask; let r = d;
+      for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412, bit = function (i) { return ((b >>> i) & 1) === 1; };
+      for (let i = 0; i <= 5; i++) setF(8, i, bit(i));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) setF(n - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) setF(8, n - 15 + i, bit(i));
+      setF(8, n - 8, true);                                                                             // the one module that is always dark
+    };
+    drawFmt(0);                                                                                         // (marks the format places as "not data"; the real mask is drawn at the end)
+    if (ver >= 7) {
+      let r = ver;
+      for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const vb = (ver << 12) | r;
+      for (let i = 0; i < 18; i++) { const bt = ((vb >>> i) & 1) === 1, a = n - 11 + (i % 3), b = Math.floor(i / 3); setF(a, b, bt); setF(b, a, bt); }
+    }
+    let bi = 0; const total = out.length * 8;                                                          // the data, two columns at a time, from the bottom right
+    for (let right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
+        if (!fn[y][x] && bi < total) { mod[y][x] = (out[bi >>> 3] >>> (7 - (bi & 7))) & 1; bi++; }
+      }
+    }
+    const maskFn = [
+      function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x, y) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+      function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+      function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+    const applyMask = function (k) { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fn[y][x] && maskFn[k](x, y)) mod[y][x] ^= 1; };
+    const penalty = function () {                                                                       // the standard "how easy to scan" score of a mask (lower is better)
+      let p = 0, dark = 0; const lines = [];
+      for (let y = 0; y < n; y++) lines.push(mod[y].join(''));
+      for (let x = 0; x < n; x++) { let s = ''; for (let y = 0; y < n; y++) s += mod[y][x]; lines.push(s); }
+      lines.forEach(function (s) {
+        (s.match(/0+|1+/g) || []).forEach(function (r) { if (r.length >= 5) p += 3 + r.length - 5; });
+        p += 40 * (s.match(/(?=10111010000|00001011101)/g) || []).length;
+      });
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        dark += mod[y][x];
+        if (x + 1 < n && y + 1 < n && mod[y][x] === mod[y][x + 1] && mod[y][x] === mod[y + 1][x] && mod[y][x] === mod[y + 1][x + 1]) p += 3;
+      }
+      const t = n * n; p += (Math.ceil(Math.abs(dark * 20 - t * 10) / t) - 1) * 10;
+      return p;
+    };
+    let best = 0, bestP = Infinity;
+    for (let k = 0; k < 8; k++) {
+      applyMask(k); drawFmt(k);
+      const p = penalty(); if (p < bestP) { bestP = p; best = k; }
+      applyMask(k);
+    }
+    applyMask(best); drawFmt(best);
+    return mod;
+  }
+  function qrSvg_(mx, dark, q) {                                          // the QR as one small inline picture (q = the light border round it, in modules)
+    const n = mx.length, s = n + 2 * q; let d = '';
+    for (let y = 0; y < n; y++) {
+      let x = 0;
+      while (x < n) { if (!mx[y][x]) { x++; continue; } let e = x; while (e < n && mx[y][e]) e++; d += 'M' + (x + q) + ' ' + (y + q) + 'h' + (e - x) + 'v1h-' + (e - x) + 'z'; x = e; }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" shape-rendering="crispEdges" role="img" aria-label="UPI QR code"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="' + dark + '"/></svg>';
+  }
+
+  // ---- the optional UPI QR on the bill: OFF until the user turns it on and types HIS OWN UPI ID. The UPI ID stays on this phone (and on the bills made with it); nothing is sent to any server.
+  const UPI_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,49}@[A-Za-z][A-Za-z0-9.-]{1,29}$/;
+  function vpaOk_(v) { return UPI_RE.test(String(v == null ? '' : v).trim()); }
+  function upiPayload_(vpa, shop, amount, note) {                         // upi://pay?pa=...&pn=...&am=...&cu=INR&tn=...  (every typed part is made safe, so it can never add a field of its own)
+    const nm = String(shop || '').replace(/[^A-Za-z0-9 .&'-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 25) || 'Merchant';
+    const q = ['pa=' + String(vpa).trim(), 'pn=' + encodeURIComponent(nm)];
+    if (amount > 0 && amount <= 100000) q.push('am=' + amount.toFixed(2));                  // the UPI apps do not take more than 1 lakh in one payment: then the customer types the amount
+    q.push('cu=INR');
+    const tn = String(note || '').replace(/[^A-Za-z0-9 -]/g, '').trim().slice(0, 20);
+    if (tn) q.push('tn=' + encodeURIComponent(tn));
+    return 'upi://pay?' + q.join('&');
+  }
+  function upiQrOf_(u) {                                                  // u = { vpa, shop, amount, ref } -> { payload, mx } (the QR as a square of modules), or null
+    const tries = [[u.shop, u.ref], [u.shop, ''], [String(u.shop).slice(0, 12), '']];
+    for (let i = 0; i < tries.length; i++) {
+      const payload = upiPayload_(u.vpa, tries[i][0], u.amount, tries[i][1]), bytes = [];
+      for (let k = 0; k < payload.length; k++) bytes.push(payload.charCodeAt(k) & 255);
+      const mx = qrMatrix_(bytes);
+      if (mx) return { payload: payload, mx: mx };
+    }
+    return null;
+  }
+
+  function rupeeWords_(amt) {                                          // 11999 -> "Rupees Eleven Thousand Nine Hundred Ninety-Nine only" (the Indian way: thousand, lakh, crore)
+    amt = r2_(amt);
+    if (!(amt >= 0) || amt >= 1e14) return '';
+    let rs = Math.floor(amt), ps = Math.round((amt - rs) * 100);
+    if (ps === 100) { rs++; ps = 0; }
+    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    const two = function (x) { return x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? '-' + ones[x % 10] : ''); };
+    const three = function (x) { let s = ''; if (x >= 100) { s = ones[Math.floor(x / 100)] + ' Hundred'; x %= 100; } if (x) s += (s ? ' ' : '') + two(x); return s; };
+    const words = function (n) {
+      if (n === 0) return 'Zero';
+      const parts = [], cr = Math.floor(n / 1e7); n -= cr * 1e7;
+      if (cr) parts.push(words(cr) + ' Crore');
+      const lk = Math.floor(n / 1e5); n -= lk * 1e5; if (lk) parts.push(three(lk) + ' Lakh');
+      const th = Math.floor(n / 1e3); n -= th * 1e3; if (th) parts.push(three(th) + ' Thousand');
+      if (n) parts.push(three(n));
+      return parts.join(' ');
+    };
+    return 'Rupees ' + words(rs) + (ps ? ' and ' + words(ps) + ' Paise' : '') + ' only';
+  }
+  function logoOf_(name) {                                              // the round-cornered badge on the estimate: the first letters of the shop name (a rupee sign when no shop name is typed)
+    const w = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!w.length) return '₹';
+    const a = Array.from(w[0])[0] || '', b = w.length > 1 ? (Array.from(w[1])[0] || '') : '';
+    return (a + b).toUpperCase();
+  }
   function modelOf_(s) {
     const t = calcSnap_(s), dp = s.type === 'dp';
     const cols = dp
-      ? [{ k: 'n', h: 'S.No' }, { k: 'p', h: 'Product Name' }, { k: 'q', h: 'Qty', r: 1 }, { k: 'mrp', h: 'MRP', r: 1 }, { k: 'dp', h: 'DP Price', r: 1 }, { k: 'sp', h: 'SP', r: 1 }, { k: 'amt', h: 'Amount', r: 1 }]
-      : [{ k: 'n', h: 'S.No' }, { k: 'p', h: 'Product Description' }, { k: 'q', h: 'Qty', r: 1 }, { k: 'rate', h: 'Rate (MRP)', r: 1 }, { k: 'amt', h: 'Amount', r: 1 }];
+      ? [{ k: 'n', h: '#' }, { k: 'p', h: 'Product' }, { k: 'q', h: 'Qty', r: 1 }, { k: 'mrp', h: 'MRP', r: 1 }, { k: 'dp', h: 'DP Price', r: 1 }, { k: 'sp', h: 'SP', r: 1 }, { k: 'amt', h: 'Amount', r: 1 }]
+      : [{ k: 'n', h: '#' }, { k: 'p', h: 'Product Description' }, { k: 'q', h: 'Qty', r: 1 }, { k: 'rate', h: 'Rate (MRP)', r: 1 }, { k: 'amt', h: 'Amount', r: 1 }];
     const rows = s.items.map(function (it, i) {
       return { n: String(i + 1), code: it[0], name: it[1], q: trimNum(it[2]), mrp: money(it[3]), dp: money(it[4]), sp: trimNum(it[5]), rate: money(it[3]), amt: money(dp ? it[2] * it[4] : it[2] * it[3]) };
     });
     const tot = [];                                                    // [label, value, kind]  kind: sp / pf / neg / pay (the amount to pay) / ''
-    if (s.type === 'dp') {
-      tot.push(['Total Points (SP):', num2_(t.sp) + ' SP', 'sp']); tot.push(['Total MRP Price:', money2_(t.mrp), '']);
-      tot.push(['Total Profit Margin:', money2_(t.margin), 'pf']); tot.push(['Total DP Price:', money2_(t.pay), 'pay']);
+    if (dp) {
+      tot.push(['Total Points (SP)', num2_(t.sp) + ' SP', 'sp']); tot.push(['Total MRP Price', money2_(t.mrp), '']);
+      tot.push(['Total Profit Margin', money2_(t.margin), 'pf']); tot.push(['Estimated DP total', money2_(t.pay), 'pay']);
     } else if (s.type === 'mrp') {
-      tot.push(['Grand Total (MRP):', money2_(t.pay), 'pay']);
+      tot.push(['Estimated total', money2_(t.pay), 'pay']);
     } else {
-      tot.push(['Sub-Total (MRP):', money2_(t.mrp), '']); tot.push(['Special Discount:', '(-) ' + money2_(t.disc), 'neg']); tot.push(['Grand Total:', money2_(t.pay), 'pay']);
+      tot.push(['Sub-total (MRP)', money2_(t.mrp), '']); tot.push(['Special discount', '– ' + money2_(t.disc), 'neg']); tot.push(['Estimated total', money2_(t.pay), 'pay']);
     }
-    const cu = s.cust, cust = [['Customer', cu.name.trim() || 'Walk-in Customer'], ['Mobile', cu.mobile.trim() || 'Not Provided']];
-    if (cu.id.trim()) cust.push(['ID no', cu.id.trim()]);
-    const shopName = s.shop.name.trim(), title = shopName || BILL_BRAND;
-    return { type: s.type, badge: TYPE_BADGE[s.type], title: title, thanks: shopName ? 'Thank you for choosing ' + shopName + '!' : 'Thank you!', shopMobile: s.shop.mobile.trim(), sub: dp ? 'Detailed Internal Business Report' : 'Retail Sales Invoice',
-             no: s.no, date: fmtDate_(s.t), cust: cust, remark: cu.remark.trim(), cols: cols, rows: rows, tot: tot, t: t, listDate: s.listAt ? fmtDate_(s.listAt) : '',
-             file: (slug_(s.shop.name) || 'AWPL-Product-Calculator') + '_' + TYPE_FILE[s.type] + '_' + (slug_(s.no) || 'bill') + '.pdf' };
+    const cu = s.cust, shopName = s.shop.name.trim(), title = shopName || BILL_BRAND, listDate = s.listAt ? fmtDate_(s.listAt) : '';
+    const vpa = String(s.shop.upi || '').trim();
+    const upi = (!dp && shopName && vpaOk_(vpa)) ? { vpa: vpa, shop: shopName, amount: t.pay, fixed: t.pay > 0 && t.pay <= 100000, ref: s.no } : null;   // a QR only on a customer estimate, only with a shop name and a proper UPI ID
+    return { type: s.type, badge: TYPE_BADGE[s.type], title: title, logo: logoOf_(shopName), thanks: shopName ? 'Thank you for choosing ' + shopName + '!' : 'Thank you!', shopMobile: s.shop.mobile.trim(),
+             sub: dp ? 'Distributor Estimate (Internal)' : 'Retail Sales Estimate', subHi: dp ? 'वितरक अनुमान' : 'अनुमानित बिल',
+             no: s.no, date: fmtDate_(s.t), valid: fmtDate_(s.t + EST_VALID_DAYS * 86400000),
+             custName: cu.name.trim() || 'Walk-in Customer', custMobile: cu.mobile.trim() || 'Not Provided', custId: cu.id.trim(), remark: cu.remark.trim(),
+             cols: cols, rows: rows, tot: tot, t: t, save: (s.type === 'disc' && t.disc > 0) ? t.disc : 0, words: rupeeWords_(t.pay), upi: upi, listDate: listDate,
+             note: 'This is an estimate, not a tax invoice. Valid for ' + EST_VALID_DAYS + ' days. Prices and SP are as per the company price list' + (listDate ? ' of ' + listDate : '') + ' and may change.',
+             file: (slug_(s.shop.name) || 'AWPL-Product-Calculator') + '_' + TYPE_FILE[s.type] + '_' + (slug_(s.no) || 'estimate') + '.pdf' };
   }
-  function invoiceHtml_(m) {                                           // the digital invoice in the preview
-    const th = m.cols.map(function (c) { return '<th' + (c.r ? ' class="r"' : '') + '>' + escapeHtml(c.h) + '</th>'; }).join('');
-    const trs = m.rows.map(function (r) {
-      return '<tr>' + m.cols.map(function (c) {
-        if (c.k === 'p') return '<td class="pc">' + escapeHtml(r.name) + '<span class="bd-code">#' + escapeHtml(r.code) + '</span></td>';
-        return '<td' + (c.r ? ' class="r"' : '') + '>' + escapeHtml(r[c.k]) + '</td>';
-      }).join('') + '</tr>';
+  function invoiceHtml_(m) {                                           // the digital estimate in the preview
+    const e = escapeHtml, dp = m.type === 'dp';
+    const items = m.rows.map(function (r, i) {
+      const sub = dp ? '#' + r.code + ' · ' + r.q + ' × ' + r.dp + ' · MRP ' + r.mrp + ' · ' + r.sp + ' SP' : '#' + r.code + ' · ' + r.q + ' × ' + r.rate;
+      return '<li><span class="n">' + (i + 1) + '</span><div class="d"><b>' + e(r.name) + '</b><span>' + e(sub) + '</span></div><div class="a">' + e(r.amt) + '</div></li>';
     }).join('');
-    let h = '<div class="iv"><h2 class="iv-t">' + escapeHtml(m.title) + '</h2><p class="iv-s">' + escapeHtml(m.sub) + '</p>';
-    if (m.shopMobile) h += '<p class="iv-c">Contact: ' + escapeHtml(m.shopMobile) + '</p>';
-    h += '<div class="iv-info"><p class="iv-h">CUSTOMER INFO</p>' + m.cust.map(function (c) { return '<div>' + escapeHtml(c[0]) + ': <b>' + escapeHtml(c[1]) + '</b></div>'; }).join('') +
-      '<p class="iv-h">BILL INFO</p><div>Date: <b>' + escapeHtml(m.date) + '</b></div><div>Bill No: <b>' + escapeHtml(m.no) + '</b></div></div>';
-    h += '<div class="iv-tw"><table class="iv-tb' + (m.type === 'dp' ? ' dp' : '') + '"><thead><tr>' + th + '</tr></thead><tbody>' + trs + '</tbody></table></div>';
-    h += '<div class="iv-sum">' + m.tot.map(function (t) { return '<div class="iv-r' + (t[2] ? ' ' + escapeHtml(t[2]) : '') + '"><span>' + escapeHtml(t[0]) + '</span><b>' + escapeHtml(t[1]) + '</b></div>'; }).join('') + '</div>';
-    if (m.remark) h += '<p class="iv-rem"><b>Remark:</b> ' + escapeHtml(m.remark) + '</p>';
-    h += '<p class="iv-note">' + escapeHtml(m.thanks) + '</p></div>';
+    const lines = m.tot.filter(function (t) { return t[2] !== 'pay'; }), pay = m.tot.filter(function (t) { return t[2] === 'pay'; })[0];
+    let h = '<div class="iv2"><div class="iv2-band"><div class="iv2-logo">' + e(m.logo) + '</div><div class="iv2-shop"><div class="nm">' + e(m.title) + '</div>' + (m.shopMobile ? '<p>📞 ' + e(m.shopMobile) + '</p>' : '') + '</div><span class="iv2-stamp">ESTIMATE</span></div>';
+    h += '<p class="iv2-sub"><span>' + e(m.sub) + '</span><i>' + e(m.subHi) + '</i></p>';
+    h += '<div class="iv2-meta"><div><small>PREPARED FOR</small><b>' + e(m.custName) + '</b><span>' + e(m.custMobile) + '</span>' + (m.custId ? '<span class="id">ID: ' + e(m.custId) + '</span>' : '') + '</div>' +
+         '<div class="r"><small>ESTIMATE NO.</small><b>' + e(m.no) + '</b><span>' + e(m.date) + ' · valid ' + EST_VALID_DAYS + ' days</span></div></div>';
+    h += '<ul class="iv2-items">' + items + '</ul>';
+    h += '<div class="iv2-tot">' + lines.map(function (t) { return '<div class="r' + (t[2] ? ' ' + e(t[2]) : '') + '"><span>' + e(t[0]) + '</span><b>' + e(t[1]) + '</b></div>'; }).join('') +
+         '<div class="iv2-pay"><span>' + e(pay[0]) + '</span><b>' + e(pay[1]) + '</b></div>' +
+         (m.save > 0 ? '<div class="iv2-save">🎉 You save ' + e(money2_(m.save)) + '</div>' : '') + (m.words ? '<p class="iv2-words">' + e(m.words) + '</p>' : '') + '</div>';
+    const q = m.upi ? upiQrOf_(m.upi) : null;
+    if (q) h += '<div class="iv2-upi">' + qrSvg_(q.mx, '#1A1446', 2) + '<div><b>' + (m.upi.fixed ? 'Scan &amp; pay ' + e(money2_(m.upi.amount)) : 'Scan to pay') + '</b><span>Any UPI app · Ref ' + e(m.no) + '</span><span class="v">UPI ID: ' + e(m.upi.vpa) + '</span>' +
+                (m.upi.fixed ? '' : '<span>Enter ' + e(money2_(m.upi.amount)) + ' in your UPI app</span>') + '<span class="w">Check the payee name in your UPI app before paying.</span></div></div>';
+    if (m.remark) h += '<p class="iv2-rem"><b>Remark:</b> ' + e(m.remark) + '</p>';
+    h += '<p class="iv2-thanks">' + e(m.thanks) + '</p><p class="iv2-note">' + e(m.note) + '</p></div>';
     return h;
   }
-  function billTextOf_(s) {                                            // the same bill as WhatsApp text
-    const m = modelOf_(s), o = ['*' + m.title + '*'];
+  function billTextOf_(s) {                                            // the same estimate as WhatsApp text
+    const m = modelOf_(s), o = ['*' + m.title + '*', m.sub + ' · ' + m.subHi];
     if (m.shopMobile) o.push('Contact: ' + m.shopMobile);
-    o.push('Bill no: ' + m.no + ' · ' + m.date);
+    o.push('Estimate no: ' + m.no + ' · ' + m.date);
+    o.push('Valid till: ' + m.valid);
     const cu = s.cust, cl = [];
     if (cu.name.trim()) cl.push('Customer: ' + cu.name.trim());
     if (cu.mobile.trim()) cl.push('Mobile: ' + cu.mobile.trim());
@@ -1572,16 +1993,20 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       o.push(s.type === 'dp' ? '   ' + r.q + ' × ' + r.dp + ' = ' + r.amt + ' · MRP ' + r.mrp + ' · ' + r.sp + ' SP' : '   ' + r.q + ' × ' + r.rate + ' = ' + r.amt);
     });
     o.push('');
-    m.tot.forEach(function (t) { const line = t[0].replace(/:$/, '') + ': ' + t[1]; o.push(t[2] === 'pay' ? '*' + line + '*' : line); });
+    m.tot.forEach(function (t) { const line = t[0] + ': ' + t[1]; o.push(t[2] === 'pay' ? '*' + line + '*' : line); });
+    if (m.save > 0) o.push('You save ' + money2_(m.save));
+    if (m.words) o.push('(' + m.words + ')');
+    if (m.upi) { o.push(''); o.push('Pay by UPI: ' + m.upi.vpa); o.push('(check the name in your UPI app before paying)'); }
     if (m.remark) { o.push(''); o.push('Remark: ' + m.remark); }
-    o.push(''); o.push(m.thanks);
+    o.push(''); o.push('This is an estimate, not a tax invoice. Prices may change.');
+    o.push(m.thanks);
     return o.join('\n');
   }
 
   // ---- History: a bill is saved when it is downloaded or shared (a bill made again after Edit replaces its own entry and keeps its number)
-  function nextNo_(no) {                                               // AWPL-0007 -> AWPL-0008, 0007 -> 0008, nothing -> AWPL-0001
+  function nextNo_(no) {                                               // EST-0007 -> EST-0008, 0007 -> 0008, nothing -> EST-0001
     no = String(no || '').trim();
-    if (!no) return 'AWPL-0001';
+    if (!no) return 'EST-0001';
     const m = /^(.*?)(\d{1,12})$/.exec(no);
     if (!m) return (no + '1').slice(0, BILL_MAX.no);
     const n = String(Number(m[2]) + 1);
@@ -1611,7 +2036,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       '<p class="hc-date">' + fmtDate_(s.t) + ' · ' + escapeHtml(fmtTime_(s.t)) + '</p>' +
       '<div class="hc-cust"><svg class="i"><use href="#i-user"/></svg><span>' + escapeHtml(name || 'Walk-in Customer') + (s.cust.mobile ? ' <small>· ' + escapeHtml(s.cust.mobile) + '</small>' : '') + '</span></div>' +
       '<div class="hc-meta"><span>Items Count: <b>' + t.items + '</b></span><span>Points: <b>' + trimNum(t.sp) + ' SP</b></span></div>' +
-      '<div class="hc-foot"><div class="hc-gt"><small>GRAND TOTAL</small><b>' + money(t.pay) + '</b></div><div class="hc-acts">' +
+      '<div class="hc-foot"><div class="hc-gt"><small>ESTIMATED TOTAL</small><b>' + money(t.pay) + '</b></div><div class="hc-acts">' +
         '<button type="button" class="hc-b' + (editArmed ? ' arm-edit' : '') + '" data-act="edit" aria-label="Edit this bill"><svg class="i"><use href="#i-edit"/></svg>' + (editArmed ? 'Replace?' : 'Edit') + '</button>' +
         '<button type="button" class="hc-b" data-act="view" aria-label="View this bill"><svg class="i"><use href="#i-eye"/></svg></button>' +
         '<button type="button" class="hc-b" data-act="share" aria-label="Share this bill"><svg class="i"><use href="#i-share"/></svg></button>' +
@@ -1675,12 +2100,12 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   // ---- Clear List: two taps, no pop-up (the first one asks, the second one clears the list AND the customer and starts the next bill)
   function disarmClear_() {
     CLEAR_ARMED = false; clearTimeout(CLEAR_TIMER);
-    const b = el_('btnClear'); if (b) { b.textContent = 'Clear List'; b.classList.remove('armed'); }
+    const b = el_('btnClear'); if (b) { const t = b.querySelector('.cb-t'); if (t) t.textContent = ''; b.classList.remove('armed'); }
   }
   function clearAll_() {
     if (!CART.length && !anyCust_() && !BILL.cur) { toast_('List pehle se khali hai'); return; }
     if (!CLEAR_ARMED) {
-      CLEAR_ARMED = true; const b = el_('btnClear'); b.textContent = 'Tap again: sab saaf'; b.classList.add('armed');
+      CLEAR_ARMED = true; const b = el_('btnClear'); b.querySelector('.cb-t').textContent = 'Tap again: sab saaf'; b.classList.add('armed');
       clearTimeout(CLEAR_TIMER); CLEAR_TIMER = setTimeout(disarmClear_, 3000); return;
     }
     disarmClear_();
@@ -1708,11 +2133,12 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (inp.value !== want && document.activeElement !== inp) inp.value = want;
     el_('discMax').textContent = max > 0 ? 'Maximum amount: ' + money(max) : 'Is bill me discount nahi de sakte (profit ₹0 hai)';
     const set = function (id, v) { const el = el_(id); if (el && el.value !== v) el.value = v; };
-    set('bShopName', BILL.seller.name); set('bShopMobile', BILL.seller.mobile); set('bNo', BILL.no);
+    set('bShopName', BILL.seller.name); set('bShopMobile', BILL.seller.mobile); set('bNo', BILL.no); set('bUpi', BILL.seller.upi);
+    syncUpiUi_();
   }
   function pickType_(t) {
     if (t !== 'dp' && t !== 'mrp' && t !== 'disc') return;
-    BTYPE = t; saveState_(); syncBillModal_();
+    BTYPE = t; saveState_(); syncBillModal_(); renderCart_();                  // (the amounts on the cards follow: DP estimate = DP, the others = MRP)
     if (t === 'disc' && !el_('discAmt').disabled) setTimeout(function () { try { el_('discAmt').focus(); } catch (e) {} }, 60);
   }
   function optKey_(e, t) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickType_(t); } }
@@ -1720,14 +2146,20 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     let v = Number(el.value); const max = maxDisc_();
     if (!isFinite(v) || v < 0) v = 0;
     if (v > max) { v = max; el.value = max > 0 ? String(max) : '0'; toast_('Discount profit (' + money(max) + ') se zyada nahi ho sakta'); }
-    BDISC = r2_(v); saveState_();
+    BDISC = r2_(v); saveState_(); recalc_();
   }
   function onShopField_(el) {
     if (!el || !el.id) return;
     if (el.id === 'bShopName') BILL.seller.name = str_(el.value, BILL_MAX.sname);
     else if (el.id === 'bShopMobile') { const v = phone_(el.value); if (el.value !== v) el.value = v; BILL.seller.mobile = v; }
     else if (el.id === 'bNo') BILL.no = str_(el.value, BILL_MAX.no);
+    else if (el.id === 'bUpi') BILL.seller.upi = str_(el.value, BILL_MAX.upi);
+    else if (el.id === 'bUpiOn') {
+      BILL.seller.upiOn = !!el.checked;
+      if (el.checked) setTimeout(function () { const f = el_('bUpi'); if (f && !f.value) { try { f.focus(); } catch (e) { /* ignore */ } } }, 60);
+    }
     saveBill_();
+    if (el.id === 'bUpi' || el.id === 'bUpiOn' || el.id === 'bShopName') syncUpiUi_();
   }
 
   // ---- Bill Preview (the digital invoice, or the PDF pages as they will be sent)
@@ -1756,10 +2188,10 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (!box.firstChild) box.innerHTML = '<div class="pv-wait">PDF ban rahi hai…</div>';
     const f = await pdfFor_(s);
     if (PV.snap !== s || PV.tab !== 'pdf' || !el_('prevModal').classList.contains('show')) return;     // closed, or another bill / tab meanwhile
-    if (!f) { box.innerHTML = '<div class="pv-wait">PDF nahi ban payi. Digital Invoice dekho ya dobara try karo.</div>'; return; }
+    if (!f) { box.innerHTML = '<div class="pv-wait">PDF nahi ban payi. Digital Estimate dekho ya dobara try karo.</div>'; return; }
     if (box.querySelector('img')) return;
     revokePv_();
-    box.innerHTML = f.pages.map(function (b, i) { const u = URL.createObjectURL(b); PV.urls.push(u); return '<img alt="Bill page ' + (i + 1) + ' of ' + f.pages.length + '" src="' + u + '">'; }).join('');
+    box.innerHTML = f.pages.map(function (b, i) { const u = URL.createObjectURL(b); PV.urls.push(u); return '<img alt="Estimate page ' + (i + 1) + ' of ' + f.pages.length + '" src="' + u + '">'; }).join('');
   }
 
   // ---- the PDF: the bill is drawn on A4 pages (a canvas), each page is a JPEG, and the pages are put in a real PDF file - no library, works offline
@@ -1779,102 +2211,200 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (cur) lines.push(cur);
     return lines.length ? lines : [''];
   }
-  function pdfLayout_(m) {                                             // -> the pages, each a list of drawing steps (text / rectangle); null when there is no canvas
+  function wrapLead_(ctx, text, w1, w) {                               // like wrapText_, but the first line is only w1 wide (something is already written at its start)
+    const words = String(text).split(/\s+/).filter(Boolean); let first = '', i = 0;
+    while (i < words.length) { const t = first ? first + ' ' + words[i] : words[i]; if (ctx.measureText(t).width <= w1) { first = t; i++; } else break; }
+    const rest = words.slice(i).join(' ');
+    return [first].concat(rest ? wrapText_(ctx, rest, w) : []);
+  }
+  function pdfLayout_(m) {                                             // -> the pages, each a list of drawing steps (text / rectangle / rounded box); null when there is no canvas
     const probe = document.createElement('canvas').getContext('2d');
     if (!probe) return null;
-    const FF = 'Inter, Arial, Helvetica, sans-serif', IW = PG.W - 2 * PG.M, LIM = PG.H - PG.M - 14;
-    const F = function (wt, px) { return wt + ' ' + px + 'px ' + FF; };
-    const INK = '#1F2937', SOFT = '#6B7280', GREEN = '#1E4A3D', LINE = '#DDE2DD';
+    const SANS = 'Inter, Arial, Helvetica, sans-serif', SERIF = 'Fraunces, Inter, Georgia, "Times New Roman", serif', IW = PG.W - 2 * PG.M, LIM = PG.H - 58;
+    const F = function (wt, px) { return wt + ' ' + px + 'px ' + SANS; }, FR = function (wt, px) { return wt + ' ' + px + 'px ' + SERIF; }, FI = 'italic 500 10px ' + SANS;
+    const INK = '#1F2937', SOFT = '#6B7280', LAV = '#8A8FB0', IND = '#4B3FD0', DEEP = '#2B1F8F', HAIR = '#E6E2FF', GRAD = [[0, '#2B1F8F'], [0.62, '#5B3FE0'], [1, '#8B3FD0']];
     const pages = []; let ops = null, y = 0;
-    const T = function (s, x, yy, font, color, align) { ops.push({ k: 't', s: String(s), x: x, y: yy, f: font, c: color, a: align || 'left' }); };
+    const T = function (s, x, yy, font, color, align, ls) { const o = { k: 't', s: String(s), x: x, y: yy, f: font, c: color, a: align || 'left' }; if (ls) o.ls = ls; ops.push(o); return o; };
     const R = function (x, yy, w, h, color) { ops.push({ k: 'r', x: x, y: yy, w: w, h: h, c: color }); };
+    const RR = function (x, yy, w, h, r, o) { const q = { k: 'rr', x: x, y: yy, w: w, h: h, r: r }; for (const key in o) q[key] = o[key]; ops.push(q); return q; };
     const WR = function (text, font, maxW) { probe.font = font; return wrapText_(probe, text, maxW); };
     const MW = function (text, font) { probe.font = font; return probe.measureText(String(text)).width; };
     const FIT = function (text, font, maxW) { let t = String(text); if (MW(t, font) <= maxW) return t; while (t.length > 1 && MW(t + '…', font) > maxW) t = t.slice(0, -1); return t + '…'; };
     const page = function (first) {
       ops = []; pages.push(ops); y = PG.M;
-      if (!first) { T(FIT(m.title + ' · Bill ' + m.no, F(600, 10), IW), PG.M, y + 10, F(600, 10), SOFT); y += 26; }
+      if (!first) { T(FIT(m.title + ' · Estimate ' + m.no, F(600, 10), IW), PG.M, y + 10, F(600, 10), SOFT); R(PG.M, y + 18, IW, 0.8, HAIR); y += 36; }
     };
-    // column widths: the number columns are as wide as their widest text, the product column gets what is left
+    const dp = m.type === 'dp';
+
+    // ---- the top band: badge, shop name (and phone), the ESTIMATE stamp; then the strip with the kind of estimate
+    page(true);
+    const titleW = IW - 52 - 14 - 112, tl = WR(m.title, FR(700, 22), titleW).slice(0, 3);
+    if (tl.length === 3 && WR(m.title, FR(700, 22), titleW).length > 3) tl[2] = FIT(tl[2] + ' …', FR(700, 22), titleW);
+    const nameH = tl.length * 26 + (m.shopMobile ? 20 : 0), bandH = Math.max(108, Math.ceil(nameH) + 56), top = (bandH - nameH) / 2;
+    RR(0, 0, PG.W, bandH, 0, { g: GRAD });
+    RR(PG.M, (bandH - 52) / 2, 52, 52, 14, { c: 'rgba(255,255,255,0.18)', sc: 'rgba(255,255,255,0.6)', sw: 1.5 });
+    T(m.logo, PG.M + 26, (bandH - 52) / 2 + 33, FR(800, m.logo.length > 1 ? 20 : 24), '#FFFFFF', 'center');
+    tl.forEach(function (s, i) { T(s, PG.M + 66, top + 21 + i * 26, FR(700, 22), '#FFFFFF'); });
+    if (m.shopMobile) T('Phone: ' + m.shopMobile, PG.M + 66, top + tl.length * 26 + 13, F(500, 11.5), 'rgba(255,255,255,0.9)');
+    const sx = PG.W - PG.M - 100, sy = 24, rot = [0.052, sx + 50, sy + 13];                              // the gold ESTIMATE stamp, a little tilted
+    RR(sx, sy + 3, 100, 26, 7, { c: '#D99A00', rot: rot });
+    RR(sx, sy, 100, 26, 7, { c: '#FFC93C', rot: rot });
+    const st = T('ESTIMATE', sx + 50, sy + 17.5, F(900, 11.5), '#4A3200', 'center', 1.3); st.rot = rot;
+    R(0, bandH, PG.W, 32, '#F3F0FF');
+    T(m.sub, PG.M, bandH + 21, F(800, 12.5), IND); T(m.subHi, PG.W - PG.M, bandH + 21, F(600, 11.5), '#7A7FA6', 'right');
+    y = bandH + 32 + 24;
+
+    // ---- who it is for, the number, the dates
+    const mcx = [PG.M, PG.M + 170, PG.M + 290, PG.M + 410], mcw = [158, 112, 112, IW - 410];
+    const nameL = WR(m.custName, F(800, 12), mcw[0]), noL = WR(m.no, F(800, 12), mcw[1]);
+    ['PREPARED FOR', 'ESTIMATE NO.', 'DATE', 'VALID TILL'].forEach(function (l, i) { T(l, mcx[i], y, F(800, 8.5), LAV, 'left', 0.9); });
+    let ly = y + 16;
+    nameL.forEach(function (s) { T(s, mcx[0], ly, F(800, 12), INK); ly += 15; });
+    T(m.custMobile, mcx[0], ly, F(500, 10.5), SOFT); ly += 14;
+    if (m.custId) { WR('ID: ' + m.custId, F(500, 10.5), mcw[0]).forEach(function (s) { T(s, mcx[0], ly, F(500, 10.5), SOFT); ly += 13; }); }
+    let ny = y + 16; noL.forEach(function (s) { T(s, mcx[1], ny, F(800, 12), INK); ny += 15; });
+    T(m.date, mcx[2], y + 16, F(800, 12), INK); T(m.valid, mcx[3], y + 16, F(800, 12), INK);
+    y = Math.max(ly, ny) + 12;
+
+    // ---- the table (the heading is drawn again on every page): the number columns are as wide as their widest text, the product column gets what is left
     const cw = Object.create(null); let fixed = 0;
     m.cols.forEach(function (c) {
       if (c.k === 'p') return;
-      let w = MW(c.h, F(700, 10.5));
+      if (c.k === 'n') { cw.n = 28; fixed += 28; return; }
+      let w = MW(c.h, F(700, 10));
       m.rows.forEach(function (r) { w = Math.max(w, MW(r[c.k], F(600, 11))); });
-      cw[c.k] = Math.ceil(w) + 16; fixed += cw[c.k];
+      cw[c.k] = Math.ceil(w) + 18; fixed += cw[c.k];
     });
-    cw.p = Math.max(120, IW - fixed);
+    cw.p = Math.max(110, IW - fixed);
     const sum = fixed + cw.p;
     if (sum > IW) { const k = IW / sum; Object.keys(cw).forEach(function (c) { cw[c] = cw[c] * k; }); }
     const colX = Object.create(null); let x0 = PG.M;
     m.cols.forEach(function (c) { colX[c.k] = x0; x0 += cw[c.k]; });
-    const cellX = function (c) { return c.r ? colX[c.k] + cw[c.k] - 8 : colX[c.k] + 8; };
-
-    page(true);
-    WR(m.title, F(700, 22), IW).forEach(function (s) { y += 26; T(s, PG.W / 2, y, F(700, 22), GREEN, 'center'); });
-    y += 18; T(m.sub, PG.W / 2, y, F(600, 12), SOFT, 'center');
-    if (m.shopMobile) { y += 16; T('Contact: ' + m.shopMobile, PG.W / 2, y, F(500, 11), SOFT, 'center'); }
-    y += 14; R(PG.M, y, IW, 1.2, LINE); y += 14;
-    // customer (left) and bill (right)
-    const left = m.cust.map(function (c) { return [c[0] + ':', c[1]]; }), right = [['Date:', m.date], ['Bill No:', m.no]], half = IW / 2 - 14, LBL = 64;
-    const lw = left.map(function (r) { return WR(r[1], F(700, 11.5), half - LBL - 6); }), rw = right.map(function (r) { return WR(r[1], F(700, 11.5), half - LBL - 6); });
-    const hOf = function (a) { return a.reduce(function (s, ls) { return s + 16 * ls.length + 2; }, 0); };
-    const bh = 30 + Math.max(hOf(lw), hOf(rw)) + 6;
-    R(PG.M, y, IW, bh, '#F3F6F3');
-    T('CUSTOMER INFO', PG.M + 12, y + 17, F(700, 9.5), SOFT); T('BILL INFO', PG.M + IW / 2 + 8, y + 17, F(700, 9.5), SOFT);
-    let ly = y + 36, ry = y + 36;
-    left.forEach(function (r, i) { T(r[0], PG.M + 12, ly, F(500, 11), SOFT); lw[i].forEach(function (s, j) { T(s, PG.M + 12 + LBL, ly + j * 16, F(700, 11.5), INK); }); ly += 16 * lw[i].length + 2; });
-    right.forEach(function (r, i) { T(r[0], PG.M + IW / 2 + 8, ry, F(500, 11), SOFT); rw[i].forEach(function (s, j) { T(s, PG.M + IW / 2 + 8 + LBL, ry + j * 16, F(700, 11.5), INK); }); ry += 16 * rw[i].length + 2; });
-    y += bh + 16;
-    // the table (the heading is drawn again on every page)
+    const cellX = function (c) { return c.r ? colX[c.k] + cw[c.k] - 9 : colX[c.k] + (c.k === 'n' ? 10 : 8); };
     const head = function () {
-      R(PG.M, y, IW, 26, GREEN);
-      m.cols.forEach(function (c) { T(c.h, cellX(c), y + 17, F(700, 10.5), '#FFFFFF', c.r ? 'right' : 'left'); });
+      RR(PG.M, y, IW, 26, 7, { c: IND });
+      m.cols.forEach(function (c) { T(c.h, cellX(c), y + 17, F(700, 10), '#FFFFFF', c.r ? 'right' : 'left'); });
       y += 26;
     };
     head();
     m.rows.forEach(function (r, idx) {
-      const nl = WR(r.name, F(700, 11.5), cw.p - 16), rh = Math.max(32, 24 + nl.length * 14);
+      const nl = WR(r.name, F(700, 11.5), cw.p - 16), rh = Math.max(34, 24 + nl.length * 14);
       if (y + rh > LIM) { page(false); head(); }
-      if (idx % 2 === 1) R(PG.M, y, IW, rh, '#F8FAF8');
-      nl.forEach(function (s, i) { T(s, colX.p + 8, y + 17 + i * 14, F(700, 11.5), INK); });
+      if (idx % 2 === 1) R(PG.M, y, IW, rh, '#F9F8FF');
+      nl.forEach(function (s, i) { T(s, colX.p + 8, y + 17 + i * 14, F(700, 11.5), DEEP); });
       T('#' + r.code, colX.p + 8, y + 15 + nl.length * 14, F(500, 9.5), SOFT);
-      m.cols.forEach(function (c) { if (c.k === 'p') return; T(r[c.k], cellX(c), y + 17, F(c.k === 'amt' ? 700 : 500, 11), INK, c.r ? 'right' : 'left'); });
-      y += rh; R(PG.M, y - 0.6, IW, 0.6, LINE);
+      m.cols.forEach(function (c) {
+        if (c.k === 'p') return;
+        if (c.k === 'n') { T(r.n, cellX(c), y + 17, F(800, 11), IND); return; }
+        T(r[c.k], cellX(c), y + 17, F(c.k === 'amt' ? 800 : 500, 11), INK, c.r ? 'right' : 'left');
+      });
+      y += rh; R(PG.M, y - 0.6, IW, 0.6, HAIR);
     });
-    // the totals (kept together with the thank-you line on one page)
-    const rowH = function (t) { return t[2] === 'pay' ? 36 : 21; };
-    let need = 0;                                                      // the box is as wide as its widest line needs (a very big amount must not run into its own label)
-    m.tot.forEach(function (t) { const pay = t[2] === 'pay'; need = Math.max(need, MW(t[0], F(pay ? 700 : 600, pay ? 12.5 : 11.5)) + MW(t[1], F(700, pay ? 14.5 : 11.5)) + 44); });
-    const TW = Math.min(IW, Math.max(272, Math.ceil(need))), tx = PG.W - PG.M - TW;
-    const th = 14 + m.tot.reduce(function (a, t) { return a + rowH(t); }, 0);
-    const remLines = m.remark ? WR('Remark: ' + m.remark, F(500, 11), IW) : [], thanks = WR(m.thanks, F(600, 11), IW);
-    const tail = th + 6 + (remLines.length ? remLines.length * 15 + 6 : 0) + 26 + (thanks.length - 1) * 14 + 14 + 20;
-    y += 16;
-    if (y + tail > LIM) page(false);
-    R(tx, y, TW, th, '#F3F6F3');
-    let ty = y + 7;
-    m.tot.forEach(function (t) {
-      const kind = t[2], col = kind === 'sp' ? '#6D28D9' : kind === 'pf' ? '#0B7A4B' : kind === 'neg' ? '#C0392B' : '#374151';
-      if (kind === 'pay') {
-        R(tx + 6, ty + 3, TW - 12, 30, '#DCEBE3');
-        T(t[0], tx + 14, ty + 23, F(700, 12.5), GREEN); T(t[1], tx + TW - 14, ty + 23, F(700, 14.5), GREEN, 'right');
-      } else {
-        T(t[0], tx + 14, ty + 15, F(600, 11.5), col); T(t[1], tx + TW - 14, ty + 15, F(700, 11.5), col, 'right');
+    y += 20;
+
+    // ---- under the table: the QR + the amount in words on the left, the totals on the right
+    const lines = m.tot.filter(function (t) { return t[2] !== 'pay'; }), pay = m.tot.filter(function (t) { return t[2] === 'pay'; })[0];
+    let need = MW(pay[0], F(700, 12)) + MW(pay[1], FR(800, 20)) + 56;                                 // the box is as wide as its widest line needs (a very big amount must not run into its own label)
+    lines.forEach(function (t) { need = Math.max(need, MW(t[0], F(600, 11.5)) + MW(t[1], F(700, 11.5)) + 40); });
+    const TW = Math.min(IW, Math.max(250, Math.ceil(need))), tx = PG.W - PG.M - TW, leftW = IW - TW - 16;
+    const th = 12 + lines.length * 21 + (lines.length ? 6 : 0) + 40 + (m.save > 0 ? 34 : 0) + 12;
+    const q = m.upi ? upiQrOf_(m.upi) : null;
+    let qms = 0, qw = 0;
+    if (q) { const n = q.mx.length; qms = Math.max(2.5, Math.floor(104 / n * 2) / 2); qw = n * qms; }   // a big picture (2.5 pt a square or more): it must scan from a phone screen too
+    const stack = leftW < (q ? qw + 39 + 84 : 150), lw = stack ? IW : leftW;                  // the QR box + the amount in words sit left of the totals - under them when there is no room
+    let boxH = 0; const qtext = [];                                                          // the QR box: the picture on the left, the words on the right (its height follows both)
+    if (q) {
+      const tw = lw - 39 - qw, vl = 'UPI ID: ' + m.upi.vpa; let vs = 9;                                  // (the UPI ID in words too: a customer who opens the PDF on his own phone cannot scan it)
+      while (vs > 7 && MW(vl, F(800, vs)) > tw) vs -= 0.5;
+      const add = function (list, font, color, lh) { list.forEach(function (t) { qtext.push([t, font, color, lh]); }); };
+      add(WR(m.upi.fixed ? 'Scan & pay ' + money2_(m.upi.amount) : 'Scan to pay', F(800, 12), tw), F(800, 12), DEEP, 15);
+      add(WR('Any UPI app · Ref ' + m.no, F(500, 9), tw), F(500, 9), SOFT, 12);
+      add(WR(vl, F(800, vs), tw), F(800, vs), INK, vs + 3.5);
+      if (!m.upi.fixed) add(WR('Enter ' + money2_(m.upi.amount) + ' in your UPI app', F(500, 9), tw), F(500, 9), SOFT, 12);
+      qtext.push(['', F(500, 8), LAV, 3]);
+      add(WR('Check the payee name in your UPI app before paying.', F(500, 8), tw), F(500, 8), LAV, 10.5);
+      const textH = qtext.reduce(function (a, t) { return a + t[3]; }, 0);
+      boxH = Math.max(qw + 26, Math.ceil(textH) + 24);
+    }
+    const wl = m.words ? WR(m.words, FI, lw - 2) : [];
+    const leftH = (q ? boxH + 8 : 0) + wl.length * 13;
+    const drawLeft = function (x, y0) {
+      let yy = y0;
+      if (q) {
+        RR(x, yy, lw, boxH, 12, { sc: '#C9C3FF', sw: 1.4, dash: [5, 4] });
+        const qx = Math.round((x + 13) * 2) / 2, qy = Math.round((yy + (boxH - qw) / 2) * 2) / 2, mx = q.mx;
+        R(qx - 4, qy - 4, qw + 8, qw + 8, '#FFFFFF');
+        for (let r = 0; r < mx.length; r++) {
+          let c = 0;
+          while (c < mx.length) { if (!mx[r][c]) { c++; continue; } let e = c; while (e < mx.length && mx[r][e]) e++; R(qx + c * qms, qy + r * qms, (e - c) * qms, qms, '#1A1446'); c = e; }
+        }
+        const qx2 = qx + qw + 16, th0 = qtext.reduce(function (a, t) { return a + t[3]; }, 0); let top = yy + (boxH - th0) / 2;
+        qtext.forEach(function (t) { if (t[0]) T(t[0], qx2, top + t[3] - 3, t[1], t[2]); top += t[3]; });
+        yy += boxH + 8;
       }
-      ty += rowH(t);
+      wl.forEach(function (s) { yy += 11; T(s, x, yy, FI, SOFT); yy += 2; });
+    };
+    const drawTotals = function (x, y0) {
+      RR(x, y0, TW, th, 14, { c: '#FAF9FF', sc: HAIR, sw: 1 });
+      let ty = y0 + 12;
+      lines.forEach(function (t) {
+        const col = t[2] === 'sp' ? '#6D28D9' : t[2] === 'pf' ? '#0B7A4B' : t[2] === 'neg' ? '#C0392B' : '#4B5275';
+        T(t[0], x + 14, ty + 14, F(600, 11.5), col); T(t[1], x + TW - 14, ty + 14, F(700, 11.5), col === '#4B5275' ? INK : col, 'right'); ty += 21;
+      });
+      if (lines.length) ty += 6;
+      RR(x + 8, ty, TW - 16, 40, 11, { g: [[0, '#2B1F8F'], [1, '#5B3FE0']] });
+      T(pay[0], x + 20, ty + 25, F(700, 12), '#FFFFFF'); T(pay[1], x + TW - 20, ty + 27, FR(800, 20), '#FFFFFF', 'right');
+      ty += 40;
+      if (m.save > 0) { ty += 8; RR(x + 8, ty, TW - 16, 26, 9, { c: '#E5F8EE' }); T('You save ' + money2_(m.save), x + TW / 2, ty + 17.5, F(800, 11.5), '#0B7A4B', 'center'); }
+    };
+    const tailMain = stack ? th + 14 + leftH : Math.max(th, leftH);
+    const remL = m.remark ? WR('Remark: ' + m.remark, F(500, 10.5), IW) : [];
+    const lead = 'Please note:', leadW = MW(lead, F(800, 9.5)) + 5;
+    probe.font = F(500, 9.5);
+    const noteL = wrapLead_(probe, m.note, IW - 24 - leadW, IW - 24), noteH = 16 + noteL.length * 13 + 5;
+    const thanksL = WR(m.thanks, FR(700, 14.5), IW - 210), sigH = Math.max(46, thanksL.length * 19 + 22);
+    const tail = tailMain + (remL.length ? remL.length * 14 + 12 : 0) + 16 + noteH + 20 + sigH;
+    if (y + tail > LIM) page(false);                                                                   // totals, note and thank-you stay together on one page
+    const yTop = y;
+    if (stack) { drawTotals(tx, yTop); drawLeft(PG.M, yTop + th + 14); } else { drawLeft(PG.M, yTop); drawTotals(tx, yTop); }
+    y = yTop + tailMain;
+    if (remL.length) { y += 12; remL.forEach(function (s) { y += 14; T(s, PG.M, y, F(500, 10.5), INK); }); }
+    y += 16;
+    RR(PG.M, y, IW, noteH, 12, { c: '#F5F4FF' });
+    T(lead, PG.M + 12, y + 18, F(800, 9.5), DEEP);
+    noteL.forEach(function (s, i) { T(s, i === 0 ? PG.M + 12 + leadW : PG.M + 12, y + 18 + i * 13, F(500, 9.5), SOFT); });
+    y += noteH + 22;
+    thanksL.forEach(function (s, i) { T(s, PG.M, y + 12 + i * 19, FR(700, 14.5), DEEP); });
+    R(PG.W - PG.M - 170, y + 22, 170, 0.9, '#C9C3FF'); T('Authorised signature', PG.W - PG.M - 85, y + 35, F(500, 8.5), LAV, 'center');
+
+    // ---- every page: a thin line, who made it, the page number
+    pages.forEach(function (p, i) {
+      p.push({ k: 'r', x: PG.M, y: PG.H - 40, w: IW, h: 0.8, c: HAIR });
+      p.push({ k: 't', s: 'Prepared with ' + BILL_BRAND, x: PG.M, y: PG.H - 24, f: F(500, 8.5), c: '#9CA3AF', a: 'left' });
+      p.push({ k: 't', s: 'Page ' + (i + 1) + ' of ' + pages.length, x: PG.W - PG.M, y: PG.H - 24, f: F(500, 8.5), c: '#9CA3AF', a: 'right' });
     });
-    y += th + 6;
-    if (remLines.length) { remLines.forEach(function (s) { y += 15; T(s, PG.M, y, F(500, 11), INK); }); y += 6; }
-    y += 26; thanks.forEach(function (s, i) { if (i) y += 14; T(s, PG.W / 2, y, F(600, 11), SOFT, 'center'); });
-    y += 14; T((m.listDate ? 'Price list of ' + m.listDate + '. ' : '') + 'Prices and SP are as per the company price list.', PG.W / 2, y, F(500, 9), '#9CA3AF', 'center');
-    if (pages.length > 1) pages.forEach(function (p, i) { p.push({ k: 't', s: 'Page ' + (i + 1) + ' of ' + pages.length, x: PG.W - PG.M, y: PG.H - 22, f: F(500, 9), c: '#9CA3AF', a: 'right' }); });
     return pages;
   }
   function drawOps_(ctx, ops) {
+    const rrPath = function (x, y, w, h, r) {
+      r = Math.max(0, Math.min(r || 0, w / 2, h / 2));
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    };
     ops.forEach(function (o) {
+      ctx.save();
+      if (o.rot) { ctx.translate(o.rot[1], o.rot[2]); ctx.rotate(o.rot[0]); ctx.translate(-o.rot[1], -o.rot[2]); }
       if (o.k === 'r') { ctx.fillStyle = o.c; ctx.fillRect(o.x, o.y, o.w, o.h); }
-      else { ctx.font = o.f; ctx.fillStyle = o.c; ctx.textAlign = o.a; ctx.textBaseline = 'alphabetic'; ctx.fillText(o.s, o.x, o.y); }
+      else if (o.k === 'rr') {
+        rrPath(o.x, o.y, o.w, o.h, o.r);
+        if (o.g) { const g = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y + o.h); o.g.forEach(function (stop) { g.addColorStop(stop[0], stop[1]); }); ctx.fillStyle = g; ctx.fill(); }
+        else if (o.c) { ctx.fillStyle = o.c; ctx.fill(); }
+        if (o.sc) { ctx.lineWidth = o.sw || 1; ctx.strokeStyle = o.sc; if (o.dash) ctx.setLineDash(o.dash); ctx.stroke(); }
+      } else {
+        ctx.font = o.f; ctx.fillStyle = o.c; ctx.textAlign = o.a; ctx.textBaseline = 'alphabetic';
+        if (o.ls && 'letterSpacing' in ctx) ctx.letterSpacing = o.ls + 'px';
+        ctx.fillText(o.s, o.x, o.y);
+      }
+      ctx.restore();
     });
   }
   function a2b_(s) { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; }
@@ -1907,6 +2437,12 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   async function buildPdf_(s) {
     try {
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+      if (document.fonts && document.fonts.load) {                       // the canvas does not load fonts by itself: ask for every weight and the rupee sign, then wait
+        const jobs = [];
+        ['500', '600', '700', '800', '900'].forEach(function (w) { try { jobs.push(document.fonts.load(w + ' 20px Inter', 'Aa0\u20B9\u2026\u00B7\u00D7')); } catch (e) { /* ignore */ } });
+        ['700', '800'].forEach(function (w) { try { jobs.push(document.fonts.load(w + ' 20px Fraunces', 'Aa0')); } catch (e) { /* ignore */ } });
+        try { await Promise.all(jobs); } catch (e) { /* the PDF is made with whatever font is there */ }
+      }
       const m = modelOf_(s), pages = pdfLayout_(m); if (!pages) return null;
       const SC = 2, cv = document.createElement('canvas'); cv.width = PG.W * SC; cv.height = PG.H * SC;
       const ctx = cv.getContext('2d'); if (!ctx) return null;
@@ -1981,7 +2517,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (!f) { toast_('PDF nahi ban payi — dobara try karo'); return; }
     hideToast_();
     let file = null; try { file = new File([f.blob], f.name, { type: 'application/pdf' }); } catch (e) { file = null; }
-    const title = modelOf_(s).title + ' - Bill ' + s.no;
+    const title = modelOf_(s).title + ' - Estimate ' + s.no;
     if (file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: title }); } catch (e) { /* closed without sending */ }
       return;
@@ -2056,9 +2592,220 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       : 'Ye products abhi price list me nahi hain');
   }
 
+  // ---- the new calculator screen: the customer in one line, voice search, the products used again and again, the SP target, the bottom bar, Hisaab
+  const LS_FREQ = 'mwCalcFreq', LS_SPT = 'mwCalcSpTarget';             // kept on this phone only: how often each product was added; the SP target
+  let FREQ = Object.create(null), SP_TARGET = 0, REC = null;
+
+  // the customer bar: who the estimate is for (tap it to type the details)
+  function fmtMob_(m) { m = String(m || ''); return m.length === 10 ? m.slice(0, 5) + ' ' + m.slice(5) : m; }
+  function renderCustBar_() {
+    const c = BILL.cust, name = c.name.trim(), mob = c.mobile.trim(), has = !!(name || mob);
+    el_('custBar').classList.toggle('has', has);
+    el_('cbName').hidden = !has; el_('cbHint').hidden = has; el_('cbMob').hidden = !(name && mob);
+    el_('cbName').textContent = name || fmtMob_(mob);
+    el_('cbMob').textContent = (name && mob) ? fmtMob_(mob) : '';
+    const ch = name ? (Array.from(name)[0] || '').toUpperCase() : '';
+    el_('cbAvT').textContent = ch; el_('cbAvT').hidden = !ch; el_('cbAvI').toggleAttribute('hidden', !!ch);      // (an svg has no .hidden property: the attribute is set instead)
+  }
+  function toggleCust_(open) {
+    const card = el_('cardCust'), bar = el_('custBar'), want = typeof open === 'boolean' ? open : card.hidden;
+    card.hidden = !want; bar.setAttribute('aria-expanded', want ? 'true' : 'false'); bar.classList.toggle('open', want);
+    el_('cbEdit').textContent = want ? 'Done ✓' : 'Edit ✎';
+    el_('cbHint').textContent = want ? 'Customer details' : 'Customer jodo (optional)';
+    if (want) setTimeout(function () { try { el_('custName').focus(); } catch (e) { /* ignore */ } }, 60);
+    else renderCustBar_();
+  }
+
+  // the products added again and again (a chip adds it with one tap + the quantity)
+  function loadFreq_() {
+    FREQ = Object.create(null);
+    const s = lsJson_(LS_FREQ), c = (s && typeof s === 'object' && s.c && typeof s.c === 'object') ? s.c : null;
+    if (!c) return;
+    Object.keys(c).slice(0, 500).forEach(function (k) {
+      const e = c[k], n = Math.round(Number(Array.isArray(e) ? e[0] : e)), t = Number(Array.isArray(e) ? e[1] : 0);
+      if (k && n >= 1 && n < 1e6) FREQ[k] = [n, isFinite(t) ? t : 0];
+    });
+  }
+  function saveFreq_() { lsSet_(LS_FREQ, JSON.stringify({ v: 1, c: FREQ })); }
+  function bumpFreq_(code) {
+    const e = FREQ[code];
+    FREQ[code] = [e ? Math.min(999999, e[0] + 1) : 1, Date.now()];
+    const keys = Object.keys(FREQ);
+    if (keys.length > 80) { keys.sort(function (a, b) { return FREQ[b][0] - FREQ[a][0] || FREQ[b][1] - FREQ[a][1]; }); keys.slice(60).forEach(function (k) { delete FREQ[k]; }); }
+    saveFreq_(); renderFreq_();
+  }
+  function freqTop_() {                                                // up to 8 products that were added at least twice, the most used first
+    return Object.keys(FREQ).filter(function (c) { return BYCODE[c] && FREQ[c][0] >= 2; })
+      .sort(function (a, b) { return FREQ[b][0] - FREQ[a][0] || FREQ[b][1] - FREQ[a][1]; }).slice(0, 8);
+  }
+  function chipLabels_(codes) {                                        // a short, different name on every chip: the first word, two words when two chips start the same, the code when even that is the same
+    const cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); };
+    const words = codes.map(function (c) { return String(BYCODE[c].name).trim().split(/\s+/); }), seen = Object.create(null);
+    words.forEach(function (w) { const k = w[0].toLowerCase(); seen[k] = (seen[k] || 0) + 1; });
+    let labs = words.map(function (w) { return (seen[w[0].toLowerCase()] > 1 ? w.slice(0, 2) : w.slice(0, 1)).map(cap).join(' '); });
+    const dup = Object.create(null);
+    labs.forEach(function (l) { dup[l] = (dup[l] || 0) + 1; });
+    labs = labs.map(function (l, i) { return dup[l] > 1 ? l + ' #' + codes[i] : l; });
+    return labs.map(function (l) { return l.length > 18 ? l.slice(0, 17) + '…' : l; });
+  }
+  function renderFreq_() {
+    const row = el_('freqRow'); if (!row) return;
+    const codes = PRODUCTS.length ? freqTop_() : [];
+    if (!codes.length) { row.hidden = true; row.innerHTML = ''; return; }
+    const labs = chipLabels_(codes);
+    row.innerHTML = '<span class="fq-l">Baar-baar wale</span>' + codes.map(function (c, i) {
+      return '<button type="button" class="fq-c" data-code="' + escapeHtml(c) + '" aria-label="Add ' + escapeHtml(BYCODE[c].name) + '"><span translate="no">' + escapeHtml(labs[i]) + '</span><i aria-hidden="true">+</i></button>';
+    }).join('');
+    row.hidden = false;
+  }
+
+  // the SP target: how many points this bill should reach (kept on this phone), with a bar and a list of products that close the gap
+  function loadSpt_() { const v = Number(lsGet_(LS_SPT)); SP_TARGET = (isFinite(v) && v > 0) ? Math.min(999999, Math.round(v * 100) / 100) : 0; }
+  function setSpt_(v) {
+    v = Number(v);
+    SP_TARGET = (isFinite(v) && v > 0) ? Math.min(999999, Math.round(v * 100) / 100) : 0;
+    if (SP_TARGET) lsSet_(LS_SPT, String(SP_TARGET)); else { try { localStorage.removeItem(LS_SPT); } catch (e) { /* nothing to remove */ } }
+    el_('sptIn').hidden = true; el_('sptInput').value = '';
+    renderSpt_();
+    if (el_('spSheet').classList.contains('show')) { if (SP_TARGET) renderSpSheet_(); else closeSpSheet_(); }
+  }
+  function renderSpt_(t) {
+    t = t || cartTotals_();
+    const on = SP_TARGET > 0, box = el_('spCard');
+    el_('sptOff').hidden = on; el_('sptOn').hidden = !on; if (on) el_('sptIn').hidden = true;
+    box.classList.toggle('off', !on);
+    if (!on) { box.classList.remove('done'); return; }
+    const need = Math.max(0, r2_(SP_TARGET - t.sp)), done = need <= 0;
+    box.classList.toggle('done', done);
+    el_('sptNums').textContent = trimNum(t.sp) + ' / ' + trimNum(SP_TARGET) + ' SP';
+    el_('sptFill').style.width = Math.min(100, Math.max(0, t.sp / SP_TARGET * 100)).toFixed(1) + '%';
+    el_('sptNeed').textContent = done ? '🎉 Target pura!' : trimNum(need) + ' SP aur chahiye';
+    el_('sptSug').hidden = done;
+  }
+  function onSptClick_(e) {
+    const b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    if (b.hasAttribute('data-spt')) { setSpt_(Number(b.getAttribute('data-spt'))); return; }
+    if (b.id === 'sptCustomBtn') { const w = el_('sptIn'); w.hidden = !w.hidden; if (!w.hidden) setTimeout(function () { try { el_('sptInput').focus(); } catch (x) { /* ignore */ } }, 60); return; }
+    if (b.id === 'sptSet') { sptApplyInput_(); return; }
+    if (b.id === 'sptX') { setSpt_(0); return; }
+    if (b.id === 'sptSug') openSpSheet_();
+  }
+  function sptApplyInput_() {
+    const v = Number(el_('sptInput').value);
+    if (!isFinite(v) || v <= 0) { toast_('SP target 1 se zyada likho'); return; }
+    setSpt_(v);
+  }
+  function sugList_(need) {                                            // one product, enough pieces to reach the target: the least extra SP first, then the cheapest
+    const unit = function (p) { return BTYPE === 'dp' ? p.dp : p.mrp; }, out = [];
+    PRODUCTS.forEach(function (p) {
+      if (!(p.sp > 0)) return;
+      const q = Math.ceil(need / p.sp - 1e-9);
+      if (q < 1 || q > 50) return;
+      out.push({ p: p, q: q, sp: r2_(q * p.sp), over: r2_(q * p.sp - need), cost: q * unit(p) });
+    });
+    out.sort(function (a, b) { return a.over - b.over || a.cost - b.cost || a.q - b.q; });
+    return out.slice(0, 12);
+  }
+  function renderSpSheet_() {
+    const t = cartTotals_(), need = Math.max(0, r2_(SP_TARGET - t.sp)), sub = el_('sxSub'), list = el_('sxList');
+    if (!SP_TARGET || need <= 0) { sub.textContent = ''; list.innerHTML = SP_TARGET ? '<div class="sx-done">🎉 Target pura!</div>' : ''; return; }
+    sub.textContent = trimNum(need) + ' SP aur chahiye';
+    const rows = sugList_(need);
+    list.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="sx-row" data-code="' + escapeHtml(r.p.code) + '" data-q="' + r.q + '"><div class="sx-m" translate="no"><div class="sx-n">' + escapeHtml(r.p.name) + '</div>' +
+        '<div class="sx-s">#' + escapeHtml(r.p.code) + ' · ' + trimNum(r.p.sp) + ' SP × ' + r.q + ' = ' + trimNum(r.sp) + ' SP · ' + money(r.cost) + '</div></div>' +
+        '<button type="button" class="sx-b" data-act="sx-add">Add ' + r.q + '</button></div>';
+    }).join('') : '<div class="sx-empty">Ek product se ye pura nahi hota — products jodte jao.</div>';
+  }
+  function openSpSheet_() { if (!SP_TARGET) return; hideToast_(); renderSpSheet_(); el_('spSheet').classList.add('show'); }
+  function closeSpSheet_() { el_('spSheet').classList.remove('show'); }
+  function onSxClick_(e) {
+    const b = e.target.closest ? e.target.closest('[data-act="sx-add"]') : null; if (!b) return;
+    const row = b.closest('.sx-row'), code = row ? row.getAttribute('data-code') : '', q = row ? Math.round(Number(row.getAttribute('data-q'))) : 0;
+    if (!code || !BYCODE[code] || !(q >= 1)) return;
+    addLine_(code, q, true);                                           // (quiet: the search box and the keyboard are left alone)
+    if (cartTotals_().sp >= SP_TARGET) { closeSpSheet_(); toast_('🎉 SP target pura!'); } else renderSpSheet_();
+  }
+
+  // the bottom bar (what the customer pays + Bill banao) and Hisaab (the four total cards)
+  function syncHasSum_() { document.documentElement.classList.toggle('has-sum', VIEW === 'calc' && !el_('sumBar').hidden); }
+  function renderSumBar_(t) {
+    const bar = el_('sumBar'), n = t.items, show = n > 0;
+    bar.hidden = !show; syncHasSum_();
+    if (!show) return;
+    const dp = BTYPE === 'dp', disc = BTYPE === 'disc';
+    const dsc = disc ? Math.min(Math.max(r2_(BDISC), 0), Math.max(0, t.margin)) : 0, pay = dp ? t.dp : r2_(t.mrp - dsc);
+    el_('sbLab').textContent = (dp ? 'DP total' : disc ? 'After discount' : 'Customer pays') + ' · ' + n + (n === 1 ? ' item' : ' items');
+    el_('sbAmt').textContent = money(pay);
+    el_('sbSp').textContent = trimNum(t.sp) + ' SP';
+    const pf = dp ? t.margin : r2_(pay - t.dp), base = dp ? t.mrp : pay, pct = base > 0 ? Math.round(pf / base * 1000) / 10 : 0;
+    el_('sbPf').textContent = 'Munafa ' + money(pf) + ' · ' + pct + '%';
+    el_('sbDp').textContent = dp ? 'MRP ' + money(t.mrp) : 'DP ' + money(t.dp);
+  }
+  function openHisab_() {
+    const t = cartTotals_();
+    el_('hsSub').textContent = t.items + (t.items === 1 ? ' item' : ' items') + ' · ' + trimNum(t.qty) + ' qty';
+    hideToast_(); el_('hisabModal').classList.add('show');
+  }
+  function closeHisab_() { el_('hisabModal').classList.remove('show'); }
+
+  // voice search (the phone's own speech service; the button is hidden where the browser has none)
+  function micCtor_() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function setMicUi_(on) {
+    const b = el_('micBtn'); if (!b) return;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Stop listening' : 'Voice search');
+  }
+  function micToggle_() {
+    if (REC) { try { REC.stop(); } catch (x) { REC = null; setMicUi_(false); } return; }                // a second tap: stop and use what was heard
+    const SR = micCtor_();
+    if (!SR) { toast_('Is browser me voice nahi chalti — type karke likho'); return; }
+    let got = '', failed = false;
+    try {
+      const r = new SR();
+      r.lang = 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+      r.onstart = function () { setMicUi_(true); };
+      r.onresult = function (ev) {
+        let t = '';
+        for (let i = 0; i < ev.results.length; i++) { const res = ev.results[i]; if (res && res[0]) t += res[0].transcript + ' '; }
+        t = t.trim();
+        if (t) { got = t; const inp = el_('searchInput'); inp.value = t.slice(0, 60); renderSearch_(inp.value); }
+      };
+      r.onerror = function (ev) {
+        const c = ev && ev.error ? String(ev.error) : '';
+        if (c === 'aborted') return;
+        failed = true;
+        toast_(c === 'not-allowed' || c === 'service-not-allowed' ? 'Mic ki permission nahi mili — settings me Microphone allow karo'
+             : c === 'no-speech' ? 'Kuch sunai nahi diya — dobara bolo'
+             : c === 'audio-capture' ? 'Mic nahi mila — phone ka mic check karo'
+             : c === 'network' ? 'Voice ke liye internet chahiye'
+             : 'Voice me dikkat aayi — type karke likho');
+      };
+      r.onend = function () {
+        REC = null; setMicUi_(false);
+        if (got) { if (SEARCH_MATCHES.length === 1) askQty_(SEARCH_MATCHES[0].code); }                 // one product matches: straight to "how many?"
+        else if (!failed) toast_('Kuch sunai nahi diya — dobara bolo');
+      };
+      REC = r; r.start();
+    } catch (e) { REC = null; setMicUi_(false); toast_('Mic shuru nahi ho paya — dobara try karo'); }
+  }
+
+  // the optional UPI QR: the switch, the UPI ID box and the line that tells what is missing
+  function syncUpiUi_() {
+    const sl = BILL.seller, on = !!sl.upiOn, vpa = String(sl.upi || '').trim(), hint = el_('upiHint');
+    el_('bUpiOn').checked = on; el_('upiField').hidden = !on;
+    let txt, cls = '';
+    if (!on) txt = 'Customer ke estimate par aapka UPI QR chhap jayega. UPI ID sirf aapke phone me rehti hai.';
+    else if (BTYPE === 'dp') txt = 'DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).';
+    else if (!vpa) txt = 'Apna UPI ID likho (jaise name@bank).';
+    else if (!vpaOk_(vpa)) { txt = 'UPI ID sahi nahi lag raha (jaise name@bank).'; cls = 'bad'; }
+    else if (!sl.name.trim()) txt = 'QR ke liye upar Shop / business name likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.';
+    else { txt = '✓ QR taiyaar. Bhejne se pehle UPI app me naam check kar lo.'; cls = 'ok'; }
+    hint.textContent = txt; hint.className = 'hint upi-hint' + (cls ? ' ' + cls : '');
+  }
+
   // ---- start
   function boot_() {
-    loadState_(); loadHist_(); loadBill_();
+    loadState_(); loadHist_(); loadBill_(); loadFreq_(); loadSpt_();
     if (BILL.cur && !histById_(BILL.cur)) BILL.cur = null;              // the bill being edited was deleted meanwhile
     syncCustUi_(); renderHistBadge_();
     const c = lsJson_(LS_PRODUCTS), list = (c && c.v === 1 && isFinite(Number(c.t))) ? cleanList_(c.items) : [];
@@ -2076,12 +2823,19 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     pl.addEventListener('click', onPlClick_); pl.addEventListener('input', onPlInput_); pl.addEventListener('change', onPlChange_); pl.addEventListener('keydown', onPlKey_);
     pl.addEventListener('focusin', function (e) { const t = e.target; if (t && t.classList && t.classList.contains('qty-input')) { try { t.select(); } catch (x) {} } });
     el_('histList').addEventListener('click', onHistClick_);
+    el_('freqRow').addEventListener('click', function (e) { const b = e.target.closest ? e.target.closest('.fq-c') : null; if (b) askQty_(b.getAttribute('data-code')); });
+    el_('spCard').addEventListener('click', onSptClick_);
+    el_('sptInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sptApplyInput_(); } });
+    el_('sxList').addEventListener('click', onSxClick_);
+    if (!micCtor_()) el_('micBtn').hidden = true;                      // no speech service in this browser: no microphone button
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (el_('addQtyModal').classList.contains('show')) closeAddQty_();
       else if (el_('shareChooser').classList.contains('show')) closeShareChooser_();
       else if (el_('prevModal').classList.contains('show')) closePreview_();
       else if (el_('billModal').classList.contains('show')) closeBill_();
+      else if (el_('spSheet').classList.contains('show')) closeSpSheet_();
+      else if (el_('hisabModal').classList.contains('show')) closeHisab_();
     });
     window.addEventListener('online', function () { renderListStatus_(); refreshProducts_(false); });
     window.addEventListener('offline', renderListStatus_);
@@ -2181,7 +2935,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 <script id="mwBackPage">
 (function () {
   // the popup that was opened last closes first (its own close function, so whatever it cleans up still happens)
-  var CLOSE = { addQtyModal: 'closeAddQty_', shareChooser: 'closeShareChooser_', prevModal: 'closePreview_', billModal: 'closeBill_' };
+  var CLOSE = { addQtyModal: 'closeAddQty_', shareChooser: 'closeShareChooser_', prevModal: 'closePreview_', billModal: 'closeBill_', hisabModal: 'closeHisab_', spSheet: 'closeSpSheet_' };
   window.MW_BACK = function () {
     var open = Array.prototype.slice.call(document.querySelectorAll('.qty-modal-overlay.show, .modal-overlay.show'));
     if (!open.length) return false;
