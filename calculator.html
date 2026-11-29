@@ -447,7 +447,7 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
 </style>
 <style id="mwEst2Css">
   /* ---- Estimate bill + the new calculator screen (customer bar, voice search, frequent chips, SP target, product cards, bottom total bar) ---- */
-  /* the page header keeps only the title row: the two big buttons moved down (Clear = the bin next to the customer, Download = "Bill banao" in the bottom bar) */
+  /* the page header keeps only the title row: the two big buttons moved down (Clear List = a red text button on the list's status line, Download = "Bill banao" in the bottom bar) */
   html.embed .stick{display:none;}
 
   /* the customer, in one line */
@@ -459,13 +459,17 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .cb-main{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; font-size:15px; font-weight:800; line-height:1.25; color:var(--green-900);}
   #cbName, .cb-hint{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .cb-mob{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .cb-row:has(.cb-clear.armed) .cb-edit{display:none;}
   .cb-hint{font-weight:700; color:var(--ink-soft);}
   .cb-edit{flex:none; font-size:13px; font-weight:800; color:var(--green-800); white-space:nowrap;}
   .cbar:not(.open):not(.has) .cb-edit{display:none;}
-  .cb-clear{flex:none; height:50px; min-width:50px; padding:0 13px; border:2px solid var(--line); border-radius:18px; background:#fff; color:var(--danger); display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit; font-size:12.5px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.06);}
-  .cb-clear.armed{background:var(--danger); border-color:var(--danger); color:#fff;}
-  .cb-clear .cb-t:empty{display:none;}
+  /* the list's status line: what the list is (left) and Clear List (right) - a plain red text button, no icon. Armed (first tap) it takes the whole line: "Tap again: sab saaf" */
+  .st-row{display:flex; align-items:center; gap:10px; margin:0 0 10px; min-height:36px;}
+  .st-row .status{flex:1; min-width:0; margin:0 2px;}
+  .cl-btn{flex:none; min-height:36px; padding:0 16px; border:2px solid #F0B7B0; border-radius:999px; background:#fff; color:var(--danger); font-family:inherit; font-size:13.5px; font-weight:800; line-height:1.2; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .cl-btn:active{transform:scale(.97);}
+  html[lang="hi"] .cl-btn{font-size:14px;}
+  .st-row.armed .status{display:none;}
+  .st-row.armed .cl-btn{flex:1; background:var(--danger); border-color:var(--danger); color:#fff;}
   #cardCust{margin-top:-2px;}
 
   /* voice search */
@@ -532,18 +536,21 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   /* the bottom bar: the three main totals (MRP, DP, Retail Profit) big and coloured, what the customer pays in small, and Bill banao in the middle (it sits just above the floating tabs) */
   .sumbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(80px + env(safe-area-inset-bottom, 0px)); width:calc(100% - 16px); max-width:500px; z-index:44; padding:10px 12px 12px; background:#fff; border:2px solid var(--line); border-radius:24px; box-shadow:0 10px 28px rgba(60,50,150,.28);}
   html.kb-open .sumbar{display:none;}
-  .sb-cap{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 10px; margin:0 4px 8px; font-size:12px; font-weight:700; color:var(--ink-faint);}
+  .sb-cap{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 10px; margin:0 4px 7px; font-size:12px; font-weight:700; color:var(--ink-faint);}
   html[lang="hi"] .sb-cap{font-size:12.5px;}
-  .sb-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
-  .sb-t{min-width:0; margin:0; padding:9px 12px 10px; border:2px solid; border-radius:16px; text-align:left; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  /* first row: Total MRP | Total DP | Total SP - the same tile, the same type size (SP is as easy to find as the prices); then Retail Profit across the full width */
+  .sb-grid{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,1fr); gap:7px;}
+  .sb-t{min-width:0; margin:0; padding:8px 9px 9px; border:2px solid; border-radius:15px; text-align:left; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .sb-t:active{transform:scale(.985);}
-  .sb-t small{display:block; font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; line-height:1.25;}
-  html[lang="hi"] .sb-t small{font-size:12.5px;}
+  .sb-t small{display:block; font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; line-height:1.25; white-space:nowrap;}
+  html[lang="hi"] .sb-t small{font-size:12px; letter-spacing:0;}
   .sb-t small em{font-style:normal; font-weight:700; letter-spacing:.2px; text-transform:none;}
-  .sb-t b{display:block; margin-top:3px; font-family:'Fraunces','Inter',serif; font-size:clamp(20px,6vw,25px); font-weight:800; line-height:1.1; white-space:nowrap;}
-  .sumbar.l10 .sb-t b{font-size:clamp(15px,4.4vw,18px);}
+  .sb-t b{display:block; margin-top:3px; font-family:'Fraunces','Inter',serif; font-size:var(--sb-fs, clamp(15px,5vw,21px)); font-weight:800; line-height:1.1; white-space:nowrap;}   /* --sb-fs = the size the page measured for the three amounts */
+  .sb-t.pf b{font-size:var(--sb-fs-pf, clamp(20px,6vw,25px));}
+  .sumbar.sbw .sb-t b{white-space:normal; overflow-wrap:anywhere;}                     /* an amount far beyond real use wraps instead of being cut */
   .sb-t.mrp{background:linear-gradient(135deg,#F3F0FF,#E4DEFF); border-color:#CFC6FF; color:#2B1F8F;} .sb-t.mrp small{color:#5B4FD8;}
   .sb-t.dp{background:linear-gradient(135deg,#FFF6E8,#FFE7C4); border-color:#FFD29A; color:#8A3F00;} .sb-t.dp small{color:#B45309;}
+  .sb-t.sp{background:linear-gradient(135deg,#FFF1F7,#FFDBEA); border-color:#F5A9CB; color:#9D174D;} .sb-t.sp small{color:#BE185D;}
   .sb-t.pf{grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg,#EAFAF1,#D3F4E3); border-color:#A9E8C6; color:#07613B;} .sb-t.pf small{color:#0B7A4B;}
   .pf-l{min-width:0;}
   .sb-t.pf i{flex:none; padding:6px 12px; border-radius:999px; background:#0B9B62; color:#fff; font-style:normal; font-size:clamp(15px,4.4vw,18px); font-weight:800; white-space:nowrap;}
@@ -551,27 +558,42 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .sb-go:active{transform:translateY(2px); box-shadow:0 1px 0 #C98A00;}
   html.has-sum main{padding-bottom:calc(var(--sb-h, 230px) + 104px);}                 /* --sb-h = the real height of the bar (set by the page) */
   html.has-sum #shareToast{bottom:calc(var(--sb-h, 230px) + 96px);}
-  @media (max-height:719px){                                                          /* a short screen: the three totals in one row, a slimmer bar */
-    .sumbar{padding:8px 10px 10px;}
-    .sb-cap{margin-bottom:6px;}
-    .sb-grid{grid-template-columns:1fr 1fr 1.28fr; gap:6px;}
-    .sb-t{padding:7px 9px 8px; border-radius:14px;}
-    .sb-t small{font-size:10px; letter-spacing:.5px;}
-    html[lang="hi"] .sb-t small{font-size:11.5px;}
-    .sb-t b{margin-top:2px; font-size:clamp(14px,4.2vw,18px);}
-    .sumbar.l8 .sb-t b{font-size:clamp(12px,3.6vw,15px);}
-    .sumbar.l10 .sb-t b{font-size:12px; white-space:normal; overflow-wrap:anywhere;}
-    .sb-t.pf{grid-column:auto; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:3px;}
-    .sb-t.pf small em{display:none;}
-    .sb-t.pf i{padding:2px 8px; font-size:12.5px;}
-    .sb-go{margin-top:8px; padding:8px 18px; font-size:13.5px; width:min(70%,240px);}
-  }
-  @media (max-height:719px) and (max-width:345px){                                    /* a short AND narrow phone: keep 'TOTAL MRP' on one line */
-    .sb-grid{gap:5px;}
+  @media (max-width:345px){                                                           /* a narrow phone: the three small tiles get a little less padding */
     .sb-t{padding:7px 7px 8px;}
-    .sb-t small{letter-spacing:.15px;}
+    .sb-t small{font-size:10px; letter-spacing:.3px;}
+    html[lang="hi"] .sb-t small{font-size:11.5px;}
   }
-  @media (max-height:480px){ .sb-cap{display:none;} .sb-go{margin-top:6px; padding:7px 18px; font-size:14px;} .sb-t{padding:5px 8px 6px;} .sb-t b{font-size:15px;} }
+  @media (max-height:719px){                                                          /* a short screen: a slimmer bar, Retail Profit on one line */
+    .sumbar{padding:7px 9px 9px;}
+    .sb-cap{margin-bottom:5px;}
+    .sb-grid{gap:6px;}
+    .sb-t{padding:6px 8px 7px; border-radius:13px;}
+    .sb-t small{font-size:10px; letter-spacing:.3px;}
+    html[lang="hi"] .sb-t small{font-size:11.5px;}
+    .sb-t b{margin-top:2px; font-size:var(--sb-fs, clamp(15px,4.8vw,18px));}
+    .sb-t.pf{padding:5px 10px 6px;}
+    .sb-t.pf .pf-l{display:flex; align-items:baseline; gap:8px;}
+    .sb-t.pf b{margin-top:0; font-size:var(--sb-fs-pf, 18px);}
+    .sb-t.pf small em{display:none;}
+    .sb-t.pf i{padding:2px 9px; font-size:13px;}
+    .sb-go{margin-top:7px; padding:8px 18px; font-size:13.5px; width:min(70%,240px);}
+  }
+  @media (max-height:719px) and (max-width:345px){                                    /* a short AND narrow phone */
+    .sb-grid{gap:5px;}
+    .sb-t{padding:6px 6px 7px;}
+    .sb-t small{letter-spacing:.1px;}
+  }
+  @media (max-height:480px){                                                          /* landscape: the four totals in one row, no caption */
+    .sb-cap{display:none;}
+    .sb-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .sb-t{padding:5px 8px 6px;}
+    .sb-t b{font-size:var(--sb-fs, 15px);}
+    .sb-t.pf{grid-column:auto; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:1px;}
+    .sb-t.pf .pf-l{display:block;}
+    .sb-t.pf b{font-size:var(--sb-fs-pf, 15px);}
+    .sb-t.pf i{padding:1px 8px; font-size:12px;}
+    .sb-go{margin-top:6px; padding:7px 18px; font-size:14px;}
+  }
 
   /* the small pop-ups: Hisaab (the four totals) and the SP target suggestions */
   .hs-sheet .tot-grid{margin:0 0 6px;}
@@ -1140,7 +1162,10 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   <main id="mainArea">
     <!-- 1. Calculator -->
     <section class="view" id="viewCalc" role="tabpanel" aria-labelledby="tabCalc">
-      <p class="status" id="listStatus" role="status">Loading the product list…</p>
+      <div class="st-row" id="stRow">
+        <p class="status" id="listStatus" role="status">Loading the product list…</p>
+        <button type="button" class="cl-btn" id="btnClear" onclick="clearAll_()"><span class="cl-t">Clear List</span></button>
+      </div>
       <div class="box warn stale" id="staleBox"></div>
 
       <div class="cb-row">
@@ -1149,7 +1174,6 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
           <span class="cb-main"><span id="cbName" translate="no" hidden></span><span class="cb-mob" id="cbMob" translate="no" hidden></span><span class="cb-hint" id="cbHint">Customer jodo (optional)</span></span>
           <span class="cb-edit" id="cbEdit">Edit ✎</span>
         </button>
-        <button type="button" class="cb-clear" id="btnClear" aria-label="Clear List" onclick="clearAll_()"><svg class="i"><use href="#i-trash"/></svg><span class="cb-t"></span></button>
       </div>
       <div class="card" id="cardCust" hidden>
         <p class="card-t"><span class="ic-box"><svg class="i"><use href="#i-user"/></svg></span>Customer details</p>
@@ -1213,14 +1237,15 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 
       <div id="cardCart" hidden><div id="cartBody"></div></div>
 
-      <!-- the bottom bar: the three main totals (MRP, DP, Retail Profit), what the customer pays in small, and Bill banao in the middle (a tap on a total opens Hisaab) -->
+      <!-- the bottom bar: the four main totals (MRP, DP, SP, Retail Profit), the item count in small, and Bill banao in the middle (a tap on a total opens Hisaab) -->
       <div class="sumbar" id="sumBar" hidden>
         <div class="sb-cap" onclick="openHisab_()">
-          <span class="sb-meta"><span id="sbN">0 items</span> · <span id="sbSp" translate="no">0 SP</span></span>
+          <span class="sb-meta"><span id="sbN">0 items</span></span>
         </div>
         <div class="sb-grid">
           <button type="button" class="sb-t mrp" onclick="openHisab_()"><small>Total MRP</small><b id="sbMrp" translate="no">₹0</b></button>
           <button type="button" class="sb-t dp" onclick="openHisab_()"><small>Total DP</small><b id="sbDp" translate="no">₹0</b></button>
+          <button type="button" class="sb-t sp" onclick="openHisab_()"><small>Total SP</small><b id="sbSp" translate="no">0</b></button>
           <button type="button" class="sb-t pf" onclick="openHisab_()"><span class="pf-l"><small>Retail Profit</small><b id="sbPf" translate="no">₹0</b></span><i id="sbPct" translate="no">0%</i></button>
         </div>
         <button type="button" class="sb-go" id="btnBill" onclick="openBill_()">Bill banao ›</button>
@@ -1305,6 +1330,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   }
   function money(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
   function trimNum(n) { n = Number(n) || 0; return n % 1 === 0 ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''); }
+  function spNum_(n) { return (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }          // SP the way the prices are written: 1,250.5
   function r2_(n) { const v = Math.round((Number(n) || 0) * 100) / 100; return v === 0 ? 0 : v; }          // two decimals, never "-0"
   function num2_(n) { return (Number(n) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function money2_(n) { return '₹' + num2_(n); }
@@ -2161,15 +2187,16 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     else if (act === 'del') deleteBill_(id);
   }
 
-  // ---- Clear List: two taps, no pop-up (the first one asks, the second one clears the list AND the customer and starts the next bill)
+  // ---- Clear List (the red text button on the status line): two taps, no pop-up (the first one asks, the second one clears the list AND the customer and starts the next bill)
   function disarmClear_() {
     CLEAR_ARMED = false; clearTimeout(CLEAR_TIMER);
-    const b = el_('btnClear'); if (b) { const t = b.querySelector('.cb-t'); if (t) t.textContent = ''; b.classList.remove('armed'); }
+    const b = el_('btnClear'), r = el_('stRow'); if (b) { const t = b.querySelector('.cl-t'); if (t) t.textContent = 'Clear List'; b.classList.remove('armed'); }
+    if (r) r.classList.remove('armed');
   }
   function clearAll_() {
     if (!CART.length && !anyCust_() && !BILL.cur) { toast_('List pehle se khali hai'); return; }
     if (!CLEAR_ARMED) {
-      CLEAR_ARMED = true; const b = el_('btnClear'); b.querySelector('.cb-t').textContent = 'Tap again: sab saaf'; b.classList.add('armed');
+      CLEAR_ARMED = true; const b = el_('btnClear'); b.querySelector('.cl-t').textContent = 'Tap again: sab saaf'; b.classList.add('armed'); el_('stRow').classList.add('armed');
       clearTimeout(CLEAR_TIMER); CLEAR_TIMER = setTimeout(disarmClear_, 3000); return;
     }
     disarmClear_();
@@ -2807,14 +2834,29 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     bar.hidden = !show; syncHasSum_();
     if (!show) return;
     el_('sbN').textContent = n + (n === 1 ? ' item' : ' items');
-    el_('sbSp').textContent = trimNum(t.sp) + ' SP';
-    // the three main totals: Total MRP, Total DP, Retail Profit (MRP - DP) and its percentage of the MRP. They are the same for every bill type: the type (DP / MRP / discount) is chosen in Billing Options and only matters there
+    // the main totals: Total MRP, Total DP, Total SP and Retail Profit (MRP - DP) with its percentage of the MRP. They are the same for every bill type: the type (DP / MRP / discount) is chosen in Billing Options and only matters there
     const pf = r2_(t.margin), pct = t.mrp > 0 ? Math.round(pf / t.mrp * 1000) / 10 : 0;
-    const vals = [money(t.mrp), money(t.dp), money(pf)];
-    el_('sbMrp').textContent = vals[0]; el_('sbDp').textContent = vals[1]; el_('sbPf').textContent = vals[2];
+    el_('sbMrp').textContent = money(t.mrp); el_('sbDp').textContent = money(t.dp); el_('sbSp').textContent = spNum_(t.sp); el_('sbPf').textContent = money(pf);
     el_('sbPct').textContent = pct + '%';
-    const mx = Math.max(vals[0].length, vals[1].length, vals[2].length);
-    bar.classList.toggle('l8', mx >= 8); bar.classList.toggle('l10', mx >= 10);                    // long amounts get a smaller type so nothing is cut
+    sbFit_();
+  }
+  // Total MRP | Total DP | Total SP share ONE type size: the biggest one that lets the longest amount fit its tile (Retail Profit fits on its own). It is measured on the real screen,
+  // so a long amount, a narrow phone or another font never cuts a number; the bar's height is measured again afterwards.
+  function sbFit_() {
+    const bar = el_('sumBar'); if (!bar || bar.hidden || !bar.getClientRects().length) return;                   // (hidden: the list is empty or the keyboard is open - it is fitted again when the bar comes back)
+    const over = function (e) { return e.scrollWidth > e.clientWidth + 0.5; };
+    const fit = function (ids, prop, min) {
+      const els = ids.map(el_); bar.style.removeProperty(prop);                                                // start from the size the style sheet gives
+      let fs = parseFloat(getComputedStyle(els[0]).fontSize) || 16, ratio = 1;
+      els.forEach(function (e) { if (over(e) && e.scrollWidth > 0) ratio = Math.min(ratio, e.clientWidth / e.scrollWidth); });
+      if (ratio >= 1) return false;
+      fs = Math.max(min, Math.floor(fs * ratio * 2 - 1) / 2); bar.style.setProperty(prop, fs + 'px');
+      for (let i = 0; i < 8 && fs > min && els.some(over); i++) { fs = Math.max(min, fs - 0.5); bar.style.setProperty(prop, fs + 'px'); }
+      return els.some(over);                                                                                   // still too long at the smallest size
+    };
+    bar.classList.remove('sbw');
+    const w1 = fit(['sbMrp', 'sbDp', 'sbSp'], '--sb-fs', 10), w2 = fit(['sbPf'], '--sb-fs-pf', 14);
+    if (w1 || w2) bar.classList.add('sbw');                                                                    // an amount far beyond real use wraps instead of being cut
     sbMeasure_();
   }
   function openHisab_() {
@@ -2902,7 +2944,9 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     el_('sxList').addEventListener('click', onSxClick_);
     if (!micCtor_()) el_('micBtn').hidden = true;                      // no speech service in this browser: no microphone button
     if (typeof ResizeObserver === 'function') { try { new ResizeObserver(sbMeasure_).observe(el_('sumBar')); } catch (e) { /* the page keeps its fixed padding */ } }
-    window.addEventListener('resize', sbMeasure_);
+    window.addEventListener('resize', sbFit_);
+    try { new MutationObserver(function () { if (!document.documentElement.classList.contains('kb-open')) sbFit_(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* only the keyboard closing is missed */ }   // the keyboard closing brings the bar back: fit it again
+    try { if (document.fonts) { document.fonts.ready.then(sbFit_); document.fonts.addEventListener('loadingdone', sbFit_); } } catch (e) { /* the amounts keep the size they have */ }   // the Fraunces font arriving changes the widths
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (el_('addQtyModal').classList.contains('show')) closeAddQty_();
