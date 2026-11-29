@@ -502,22 +502,29 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
 
   /* the chosen products: one card each */
   #cartBody{display:block;}
-  .cl{display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px 10px; margin:0 0 10px; padding:12px 14px; scroll-margin-bottom:calc(var(--sb-h, 230px) + 92px); background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:20px; box-shadow:0 4px 14px rgba(60,50,150,.08);}
-  .cl-main{min-width:0;}
+  .cl{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:6px 10px; margin:0 0 10px; padding:12px 14px; scroll-margin-bottom:calc(var(--sb-h, 230px) + 92px); background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:20px; box-shadow:0 4px 14px rgba(60,50,150,.08);}
+  .cl-main{grid-column:1; grid-row:1; min-width:0;}
   .cl .cart-name{font-size:14.5px; font-weight:800; line-height:1.22; text-transform:uppercase; letter-spacing:.1px; overflow-wrap:anywhere; color:var(--green-900);}
-  .cl-sub{margin-top:4px; font-size:12.5px; font-weight:600; color:var(--ink-faint);}
-  .cl .qty-ctrl{gap:3px;}
+  .cl .pinfo{grid-column:1 / -1; grid-row:2; margin-top:0;}
+  .cl .qty-ctrl{grid-column:1 / -1; grid-row:3; justify-self:start; gap:3px;}
+  /* the numbers of ONE piece under a product name (cart card, Product List, search, the "how many?" window): MRP (lists only), DP, Retail Profit (MRP - DP) with its percentage of the MRP, and the SP in small */
+  .pinfo{display:flex; flex-wrap:wrap; align-items:center; gap:3px 12px; margin-top:4px; font-size:12px; font-weight:700; line-height:1.4; color:var(--ink-faint);}
+  .pinfo .pi-mrp, .pinfo .pi-dp, .pinfo .pi-sp, .pinfo .pi-l, .pinfo .pi-pf b, .pinfo .pi-pf em{white-space:nowrap;}
+  .pinfo .pi b{font-weight:800;}
+  .pinfo .pi-mrp b{color:#1D4ED8;}
+  .pinfo .pi-dp b{color:#B45309;}
+  .pinfo .pi-pf{color:#0B7A4B;} .pinfo .pi-pf b{color:#07613B;}
+  .pinfo .pi-pf em{display:inline-block; margin-left:2px; padding:0 7px; border-radius:999px; background:#0B9B62; color:#fff; font-style:normal; font-size:11.5px; font-weight:800; line-height:1.55;}
+  .pinfo .pi-pf.neg, .pinfo .pi-pf.neg b{color:#C0392B;} .pinfo .pi-pf.neg em{background:#C0392B;}
+  .pinfo .pi-sp{font-size:11px; font-weight:700;} .pinfo .pi-sp b{color:#6D28D9; font-weight:800;}
+  html[lang="hi"] .pinfo{font-size:12.5px;} html[lang="hi"] .pinfo .pi-sp{font-size:11.5px;}
   .cl .qty-btn{width:36px; height:36px; border-radius:12px; font-size:18px; line-height:1;}
   html .cl .qty-input{width:38px; height:36px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; font-size:17px; font-weight:800; color:var(--green-900);}
   html .cl .qty-input:focus{border:0; box-shadow:none; background:var(--green-100);}
   .cl-amt{min-width:62px; text-align:right; font-size:16px; font-weight:800; color:#1F2937; overflow-wrap:anywhere;}
   .cl.flash{animation:clFlash 1.1s ease-out;}
   @keyframes clFlash{0%{background:var(--gold-100);} 100%{background:#fff;}}
-  @media (max-width:350px){
-    .cl{grid-template-columns:minmax(0,1fr) auto;}
-    .cl-amt{grid-column:2; grid-row:1; align-self:start;}
-    .cl .qty-ctrl{grid-column:1 / -1; justify-self:start;}
-  }
+  .cl-amt{grid-column:2; grid-row:1; align-self:start;}
 
   /* the bottom bar: the three main totals (MRP, DP, Retail Profit) big and coloured, what the customer pays in small, and Bill banao in the middle (it sits just above the floating tabs) */
   .sumbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(80px + env(safe-area-inset-bottom, 0px)); width:calc(100% - 16px); max-width:500px; z-index:44; padding:10px 12px 12px; background:#fff; border:2px solid var(--line); border-radius:24px; box-shadow:0 10px 28px rgba(60,50,150,.28);}
@@ -1069,7 +1076,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   <div class="qty-modal-overlay" id="addQtyModal" onclick="if(event.target===this)closeAddQty_()">
     <div class="qty-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="addQtyName">
       <h2 id="addQtyName" translate="no"></h2>
-      <p class="hint" id="addQtyMeta" translate="no" style="margin:2px 0 14px;"></p>
+      <div class="hint" id="addQtyMeta" style="margin:2px 0 14px;"></div>
       <div class="field" style="margin-bottom:16px;">
         <label for="addQtyField">Quantity</label>
         <input type="number" id="addQtyField" min="1" max="99999" step="1" inputmode="numeric" placeholder="Enter qty" autocomplete="off" oninput="el_('addQtyErr').classList.remove('show')" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddQty_();}">
@@ -1489,7 +1496,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const p = BYCODE[code]; if (!p) return;
     ASK_CODE = code;
     el_('addQtyName').textContent = p.name;
-    el_('addQtyMeta').textContent = '#' + p.code + ' · MRP ' + money(p.mrp) + ' · DP ' + money(p.dp) + ' · SP ' + trimNum(p.sp);
+    el_('addQtyMeta').innerHTML = pinfo_(p, true);
     const inp = el_('addQtyField'); inp.value = '';
     el_('addQtyErr').classList.remove('show');
     el_('addQtyModal').classList.add('show');
@@ -1541,8 +1548,8 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const shown = hits.slice(0, 20);
     box.innerHTML = shown.map(function (p) {
       return '<div class="search-row" role="option" data-code="' + escapeHtml(p.code) + '"><div class="sg-main"><div class="search-name">' + escapeHtml(p.name) + '</div>' +
-        '<div class="search-meta">#' + escapeHtml(p.code) + ' · MRP ' + money(p.mrp) + ' · DP ' + money(p.dp) + '</div></div>' +
-        '<span class="sg-sp">SP ' + trimNum(p.sp) + '</span><span class="sg-add">+ Add</span></div>';
+        pinfo_(p, true) + '</div>' +
+        '<span class="sg-add">+ Add</span></div>';
     }).join('') + (hits.length > shown.length ? '<div class="more-hint">Showing the first ' + shown.length + ' of ' + hits.length + ' — type more to narrow down.</div>' : '');
     SEARCH_MATCHES = shown;
     setSearchActive_(0);
@@ -1567,16 +1574,27 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   }
 
   // ---- the chosen products (one card each: name, code + SP, quantity - / +, amount)
+  // the numbers of ONE piece under a product name: DP, Retail Profit (MRP - DP) and its percentage of the MRP, the SP in small (withMrp: the MRP too, in the lists)
+  function pctOfMrp_(p) { return p.mrp > 0 ? Math.round((p.mrp - p.dp) / p.mrp * 1000) / 10 : 0; }
+  function pinfo_(p, withMrp) {
+    const pf = r2_(p.mrp - p.dp), neg = pf < 0, pc = pctOfMrp_(p);
+    const mrp = '<span class="pi pi-mrp" translate="no">MRP <b>' + money(p.mrp) + '</b></span>',
+          dp = '<span class="pi pi-dp" translate="no">DP <b>' + money(p.dp) + '</b></span>',
+          pr = '<span class="pi pi-pf' + (neg ? ' neg' : '') + '"><span class="pi-l">Retail Profit</span> <b translate="no">' + (neg ? '−' : '') + money(Math.abs(pf)) + '</b> <em translate="no">' + (neg && pc !== 0 ? '−' : '') + Math.abs(pc) + '%</em></span>',
+          sp = '<span class="pi pi-sp" translate="no"><b>' + trimNum(p.sp) + '</b> SP</span>';
+    return '<div class="pinfo">' + (withMrp ? mrp + dp + pr + sp : sp + dp + pr) + '</div>';      // the lists: MRP · DP · Retail Profit · SP;  the cart card: SP (small) · DP · Retail Profit
+  }
   function lineAmt_(l, p) { return money(l.qty * (BTYPE === 'dp' ? p.dp : p.mrp)); }               // a DP estimate adds up the DP, the other two the MRP
   function rowHtml_(ln) {
     const p = BYCODE[ln.code];
     return '<div class="cl" data-code="' + escapeHtml(p.code) + '">' +
-      '<div class="cl-main" translate="no"><div class="cart-name">' + escapeHtml(p.name) + '</div><div class="cl-sub">#' + escapeHtml(p.code) + ' · ' + trimNum(p.sp) + ' SP' + (BTYPE === 'dp' ? ' · DP ' + money(p.dp) : '') + '</div></div>' +
+      '<div class="cl-main"><div class="cart-name" translate="no">' + escapeHtml(p.name) + '</div></div>' +
+      '<div class="cl-amt" translate="no">' + lineAmt_(ln, p) + '</div>' +
+      pinfo_(p, false) +
       '<div class="qty-ctrl">' +
         '<button type="button" class="qty-btn" data-act="dec" aria-label="Decrease quantity">−</button>' +
         '<input type="number" class="qty-input" inputmode="numeric" min="0" step="1" value="' + ln.qty + '" aria-label="Quantity of ' + escapeHtml(p.name) + '">' +
-        '<button type="button" class="qty-btn" data-act="inc" aria-label="Increase quantity">+</button></div>' +
-      '<div class="cl-amt" translate="no">' + lineAmt_(ln, p) + '</div></div>';
+        '<button type="button" class="qty-btn" data-act="inc" aria-label="Increase quantity">+</button></div></div>';
   }
   function rowEl_(code) { return Array.prototype.filter.call(document.querySelectorAll('#cartBody .cl'), function (r) { return r.getAttribute('data-code') === code; })[0] || null; }
   function renderCart_(flashCode) {
@@ -1665,8 +1683,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   }
   function plRowHtml_(p, qty) {
     return '<div class="pl-row" data-code="' + escapeHtml(p.code) + '">' +
-      '<div class="pl-main"><div class="pl-name">' + escapeHtml(p.name) + '</div><div class="pl-meta">#' + escapeHtml(p.code) + '</div>' +
-      '<div class="pl-prices"><span class="pl-p mrp">MRP <b>' + money(p.mrp) + '</b></span><span class="pl-p dp">DP <b>' + money(p.dp) + '</b></span><span class="pl-p sp">SP <b>' + trimNum(p.sp) + '</b></span></div></div>' +
+      '<div class="pl-main"><div class="pl-name">' + escapeHtml(p.name) + '</div>' + pinfo_(p, true) + '</div>' +
       '<div class="pl-ctl">' + plCtlHtml_(p, qty) + '</div></div>';
   }
   function renderPl_() {
@@ -2741,7 +2758,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const rows = sugList_(need);
     list.innerHTML = rows.length ? rows.map(function (r) {
       return '<div class="sx-row" data-code="' + escapeHtml(r.p.code) + '" data-q="' + r.q + '"><div class="sx-m" translate="no"><div class="sx-n">' + escapeHtml(r.p.name) + '</div>' +
-        '<div class="sx-s">#' + escapeHtml(r.p.code) + ' · ' + trimNum(r.p.sp) + ' SP × ' + r.q + ' = ' + trimNum(r.sp) + ' SP · ' + money(r.cost) + '</div></div>' +
+        '<div class="sx-s">' + trimNum(r.p.sp) + ' SP × ' + r.q + ' = ' + trimNum(r.sp) + ' SP · ' + money(r.cost) + '</div></div>' +
         '<button type="button" class="sx-b" data-act="sx-add">Add ' + r.q + '</button></div>';
     }).join('') : '<div class="sx-empty">Ek product se ye pura nahi hota — products jodte jao.</div>';
   }
