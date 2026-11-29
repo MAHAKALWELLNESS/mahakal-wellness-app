@@ -237,23 +237,34 @@ self.addEventListener('fetch', function (event) {
 self.addEventListener('push', function (event) {
   let data = { title: 'Mahakal Wellness', body: 'You have a new update.' };
   try { data = event.data.json(); } catch (e) {}
-  event.waitUntil(
-    self.registration.showNotification(data.title || 'Mahakal Wellness', {
-      body: data.body || '',
-      icon: new URL('icon-192.png', self.registration.scope).href,
-      badge: new URL('badge-96.png', self.registration.scope).href
-    })
-  );
+  if (!data || typeof data !== 'object') data = { title: 'Mahakal Wellness', body: 'You have a new update.' };
+  const options = {
+    body: data.body || '',
+    icon: new URL('icon-192.png', self.registration.scope).href,
+    badge: new URL('badge-96.png', self.registration.scope).href
+  };
+  // A PERSONAL notification (a payment reminder, a birthday wish, a message for ONE customer) also carries a "tag" (the same message sent twice
+  // replaces itself instead of showing twice) and a "url" (the page a tap on it opens). The COMMON ones carry neither and behave as always.
+  if (data.tag) options.tag = String(data.tag);
+  if (data.url) options.data = { url: String(data.url) };
+  event.waitUntil(self.registration.showNotification(data.title || 'Mahakal Wellness', options));
 });
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
+  const info = event.notification.data;
+  let target = '';                                                   // a personal notification carries the page it opens - only a page of this app is ever opened
+  try { if (info && info.url) { const u = new URL(info.url, self.registration.scope); if (u.origin === new URL(self.registration.scope).origin) target = u.href; } } catch (e) { target = ''; }
   event.waitUntil(
     clients.matchAll({ type: 'window' }).then(function (clientList) {
       for (const client of clientList) {
-        if ('focus' in client) return client.focus();
+        if ('focus' in client) {
+          // a personal notification: the open window goes to the page that shows it (the customer's notification list), then comes to the front
+          if (target && 'navigate' in client) return client.navigate(target).then(function (c) { return (c || client).focus(); }).catch(function () { return client.focus(); });
+          return client.focus();
+        }
       }
-      if (clients.openWindow) return clients.openWindow(new URL('order.html', self.registration.scope).href);
+      if (clients.openWindow) return clients.openWindow(target || new URL('order.html', self.registration.scope).href);
     })
   );
 });

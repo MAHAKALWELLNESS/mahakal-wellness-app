@@ -308,6 +308,23 @@ html.nl .success-icon{background:linear-gradient(180deg,#5BE3A5,#12A85A); color:
 .field input.pw-in{padding-right:62px;}
 #acctToast{position:fixed; left:50%; bottom:90px; transform:translateX(-50%) translateY(12px); max-width:88vw; background:var(--green-900); color:#fff; padding:10px 18px; border-radius:12px; font-size:13px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:90; text-align:center;}
 #acctToast.show{opacity:1; transform:translateX(-50%) translateY(0);} #acctToast.bad{background:var(--danger);}
+.a-bell{position:relative; flex:none; margin-left:auto; width:44px; height:44px; padding:0; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit;}
+.a-bell-n{position:absolute; top:-5px; right:-5px; min-width:19px; height:19px; line-height:19px; padding:0 5px; border-radius:10px; background:var(--danger); color:#fff; font-size:11px; font-weight:800; text-align:center; box-sizing:border-box; font-family:inherit;}
+.a-bell-n:empty{display:none;}
+.n-bar{display:flex; align-items:center; gap:8px; margin-bottom:12px;} .n-bar h2{flex:1; min-width:0; margin:0;}
+.n-x{width:32px; height:32px; border-radius:50%; border:1.5px solid var(--line); background:var(--bg); color:var(--ink-soft); font-size:14px; cursor:pointer; flex:none; padding:0;}
+.n-row{border:1.5px solid var(--line); border-radius:12px; padding:12px 13px; margin-bottom:8px; background:#fff; text-align:left;}
+.n-row.n-new{border-left:4px solid var(--gold-500); background:var(--gold-100);} .n-row.n-old{opacity:.78;}
+.n-top{display:flex; justify-content:space-between; gap:8px; align-items:flex-start;} .n-top b{font-size:14px; color:var(--green-800); word-break:break-word;}
+.n-tags{display:flex; gap:4px; flex:none;} .n-tag{font-size:9px; font-weight:800; padding:2px 6px; border-radius:8px; background:var(--green-100); color:var(--green-800);} .n-tag.n-nw{background:var(--gold-500); color:var(--green-900);}
+.n-text{font-size:13px; color:#333; margin:5px 0 4px; white-space:pre-wrap; word-break:break-word; line-height:1.45;} .n-date{font-size:11.5px; color:var(--ink-faint);}
+.n-sec{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--ink-faint); margin:14px 0 8px;}
+@media screen{
+  html.nl .a-bell{border:2px solid #DAD6FF; background:linear-gradient(180deg,#fff,#EFEBFF); box-shadow:0 3px 0 #D3CDFF;}
+  html.nl .n-row{border:2px solid #DAD6FF; border-radius:16px;} html.nl .n-row.n-new{border-color:#FFD98A; border-left-width:5px; background:linear-gradient(180deg,#FFF8E1,#FFEFC2);}
+  html.nl .n-tag{background:#EEEAFF; color:#3D2FB5;} html.nl .n-tag.n-nw{background:linear-gradient(180deg,#FFD66B,#FFA62B); color:#4A2B00;} html.nl .n-top b{color:#2B1F8F;}
+  html.nl .n-x{border:2px solid #DAD6FF; background:#fff; color:#4B3FD0;}
+}
 @media screen{
   html.nl .a-tab{border:none; border-radius:14px; background:linear-gradient(180deg,#fff,#EFEBFF); color:#4B3FD0; font-weight:800; box-shadow:0 4px 0 #D3CDFF, 0 8px 14px rgba(82,64,230,.12);}
   html.nl .a-tab:active{transform:translateY(3px); box-shadow:0 1px 0 #D3CDFF;}
@@ -383,7 +400,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 (function () {
   'use strict';
   var W = window, D = document, root = D.documentElement, KEY = 'mwLang', SVGNS = 'http://www.w3.org/2000/svg';
-  var RAW = {"Aapka account verify ho gaya":"आपका अकाउंट वेरिफाई हो गया","Aapka login band ho gaya":"आपका लॉगिन बंद हो गया","Aapka payment baaki hai":"आपका पेमेंट बाकी है","Aapka registration hamari team ke paas":"आपका रजिस्ट्रेशन हमारी टीम के पास","Aapki details approve ho gayi":"आपकी जानकारी अप्रूव हो गई","Aapki request hamari team ko bhej di gayi. Team aapko":"आपकी रिक्वेस्ट हमारी टीम को भेज दी गई है। टीम आपको","Aapne record ki details badli hain":"आपने रिकॉर्ड की जानकारी बदली है","Abhi poori karo":"अभी पूरी करें","Abhi tak koi bill nahi. Pehla order dene ke liye":"अभी तक कोई बिल नहीं। पहला ऑर्डर देने के लिए","Account":"अकाउंट","Achieved":"पूरा हुआ","Add":"जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","All time":"अब तक","Amount":"राशि","Apna password badal lo":"अपना पासवर्ड बदल लें","Approve ho gaya":"अप्रूव हो गया","At least 6 characters":"कम से कम 6 अक्षर","Baad me":"बाद में","Back":"वापस","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill no. or amount":"बिल नंबर या राशि","Bills":"बिल","Bills updated":"बिल अपडेट हो गए","Book Hall":"हॉल बुक करें","Cancel":"रद्द करें","Cancelled":"रद्द","Cancelled / declined":"रद्द / नामंजूर","Cash":"कैश","Change password":"पासवर्ड बदलें","Change profile photo":"प्रोफ़ाइल फोटो बदलें","City":"शहर","Clear":"साफ करें","Close":"बंद करें","Code":"कोड","Confirm new password":"नया पासवर्ड दोबारा डालें","Confirm password":"पासवर्ड की पुष्टि करें","Continue":"आगे बढ़ें","Custom":"अपनी रेंज","Customer":"ग्राहक","Customer Registration":"ग्राहक रजिस्ट्रेशन","Date":"तारीख","Date of birth":"जन्म तिथि","Date of birth add karo":"जन्म तिथि जोड़ें","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delivered":"डिलीवर हो गया","Delivery pending":"डिलीवरी बाकी","Delivery pending ({0#})":"डिलीवरी बाकी ({0})","Details":"विवरण","Distributor":"डिस्ट्रीब्यूटर","Done":"हो गया","Due":"बाकी","Due bills dekho":"बाकी बिल देखें","Edit":"बदलें","Email":"ईमेल","Ended · not achieved":"खत्म · पूरा नहीं हुआ","Enter Admin Link Code":"एडमिन लिंक कोड डालें","Forgot password":"पासवर्ड भूल गए","From":"से","Hall Admin Login":"हॉल एडमिन लॉगिन","Happy Birthday":"हैप्पी बर्थडे","Happy Birthday, {0}":"हैप्पी बर्थडे, {0}","Hide":"छुपाएं","Home":"होम","In approval":"अप्रूवल में","Kripya jaldi clear kar do. Dhanyavaad":"कृपया जल्दी क्लियर कर दें। धन्यवाद","Live status":"लाइव स्टेटस","Live status · {0}":"लाइव स्टेटस · {0}","Loading":"लोड हो रहा है","Login":"लॉगिन","Login karo":"लॉगिन करें","Logout":"लॉगआउट","Logout from this phone":"इस फोन से लॉगआउट करें","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Mahakal Wellness me aapke {0#} bill ka payment baaki hai.":"महाकाल वेलनेस में आपके {0} बिल का पेमेंट बाकी है।","Mahakal Wellness me aapke {0#} bills ka payment baaki hai.":"महाकाल वेलनेस में आपके {0} बिल का पेमेंट बाकी है।","Mahakal Wellness · Customer login":"महाकाल वेलनेस · ग्राहक लॉगिन","Mera WhatsApp number wahi hai jo mobile number hai":"मेरा WhatsApp नंबर वही है जो मोबाइल नंबर है","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Mobile number daalte hi aapki details hamare record se apne aap aa jayengi":"मोबाइल नंबर डालते ही आपकी जानकारी हमारे रिकॉर्ड से अपने-आप आ जाएगी","My Account":"मेरा अकाउंट","My Account — Mahakal Wellness":"मेरा अकाउंट — महाकाल वेलनेस","My Bills":"मेरे बिल","My details":"मेरी जानकारी","Name":"नाम","Naye ho":"नए हैं","New password":"नया पासवर्ड","Newest first":"नया पहले","Next":"आगे","No":"नहीं","OK":"ठीक है","Offers":"ऑफर","Old password":"पुराना पासवर्ड","Oldest first":"पुराना पहले","Online":"ऑनलाइन","Optional":"वैकल्पिक","Order":"ऑर्डर","Order declined":"ऑर्डर नामंजूर","Order dene ke baad":"ऑर्डर देने के बाद","Order form kholo":"ऑर्डर फॉर्म खोलें","Order request · waiting for approval":"ऑर्डर रिक्वेस्ट · अप्रूवल का इंतज़ार","Paid":"भुगतान हो गया","Partly paid · Due {0}":"आंशिक भुगतान · बाकी {0}","Password":"पासवर्ड","Password changed":"पासवर्ड बदल गया","Payment reminder":"पेमेंट रिमाइंडर","Pehle Register karo":"पहले रजिस्टर करें","Pehle se account hai":"पहले से अकाउंट है","Photo removed":"फोटो हटा दी गई","Please wait":"कृपया रुकें","Previous month":"पिछला महीना","Previous week":"पिछला हफ्ता","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Products":"प्रोडक्ट्स","Profile":"प्रोफ़ाइल","Profile photo":"प्रोफ़ाइल फोटो","Profile photo updated":"प्रोफ़ाइल फोटो अपडेट हो गई","Profile poori karo":"प्रोफ़ाइल पूरी करें","Profile save ho gayi":"प्रोफ़ाइल सेव हो गई","Progress after verification":"वेरिफिकेशन के बाद प्रोग्रेस दिखेगी","Purchase Product":"प्रोडक्ट खरीदें","Quantity":"मात्रा","Quick range":"जल्दी चुनें","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Register":"रजिस्टर","Register & Login":"रजिस्टर और लॉगिन","Register karne par ye hamari team ke paas":"रजिस्टर करने पर यह हमारी टीम के पास","Register karo":"रजिस्टर करें","Remove":"हटाएं","Remove photo":"फोटो हटाएं","Request {0#}":"रिक्वेस्ट {0}","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Send request to our team":"हमारी टीम को रिक्वेस्ट भेजें","Set your password":"अपना पासवर्ड सेट करें","Show":"दिखाएं","Show more ({0#})":"और दिखाएं ({0})","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Submit":"सबमिट करें","Summary of the bills shown (follows your filters":"दिखाए गए बिलों का सारांश (आपके फ़िल्टर के अनुसार","Target {0}":"लक्ष्य {0}","Thank you":"धन्यवाद","This month":"इस महीने","This week":"इस हफ्ते","Time":"समय","To":"तक","Today":"आज","Too many wrong attempts. Please try again after {0#} minutes, or use Forgot password.":"बहुत ज़्यादा गलत कोशिशें हो गईं। कृपया {0} मिनट बाद दोबारा कोशिश करें, या पासवर्ड भूल गए का इस्तेमाल करें।","Total":"कुल","Total SP":"कुल SP","Total due (all time":"कुल बाकी (अब तक","Try again":"दोबारा कोशिश करें","Type it again":"दोबारा लिखें","Type your password to confirm":"पक्का करने के लिए अपना पासवर्ड लिखें","Under review by our team":"हमारी टीम चेक कर रही है","Unpaid · Due {0}":"बिना भुगतान · बाकी {0}","Upline":"अपलाइन","Upline mobile":"अपलाइन का मोबाइल","Upline name":"अपलाइन का नाम","Verification pending":"वेरिफिकेशन बाकी","Verified":"वेरिफाई हो गया","WELCOME":"स्वागत है","Wahi jo mera mobile number hai":"वही जो मेरा मोबाइल नंबर है","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp number":"WhatsApp नंबर","WhatsApp number & date of birth":"WhatsApp नंबर और जन्म तिथि","WhatsApp number add karo":"WhatsApp नंबर जोड़ें","Ye wapas nahi hoga. Aapka":"यह वापस नहीं होगा। आपका","Yes":"हां","Yesterday":"कल","Your DS ID":"आपका DS ID","Your city":"आपका शहर","Your details":"आपकी जानकारी","Your latest order":"आपका आखिरी ऑर्डर","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your progress":"आपकी प्रोग्रेस","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","approval ke liye":"अप्रूवल के लिए","check ke liye":"चेक के लिए","login, password, profile photo, date of birth aur WhatsApp number":"लॉगिन, पासवर्ड, प्रोफ़ाइल फोटो, जन्म तिथि और WhatsApp नंबर","naya password WhatsApp par":"नया पासवर्ड WhatsApp पर","optional":"वैकल्पिक","{0#} bill · approved bills only":"{0} बिल · सिर्फ अप्रूव्ड बिल","{0#} bills · approved bills only":"{0} बिल · सिर्फ अप्रूव्ड बिल","{0#} day left":"{0} दिन बाकी","{0#} days left":"{0} दिन बाकी","{0#} item":"{0} आइटम","{0#} items":"{0} आइटम","{0} more needed":"{0} और चाहिए","~- galat ho to mita kar sahi likh do.":"- गलत हो तो मिटाकर सही लिखें।","~10-digit WhatsApp number":"10 अंकों का WhatsApp नंबर","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Aapka account abhi verify ho raha hai. Verify hone ke baad aapke purane bills yahan dikhenge. Jaldi chahiye to hamari team ko call karo.":"आपका अकाउंट अभी वेरिफाई हो रहा है। वेरिफाई होने के बाद आपके पुराने बिल यहां दिखेंगे। जल्दी चाहिए तो हमारी टीम को कॉल करें।","~Aapka account delete ho gaya: login, photo, date of birth aur WhatsApp number hata diye gaye hain.":"आपका अकाउंट डिलीट हो गया: लॉगिन, फोटो, जन्म तिथि और WhatsApp नंबर हटा दिए गए हैं।","~Aapka login band ho gaya hai - phir se login karo.":"आपका लॉगिन बंद हो गया है - फिर से लॉगिन करें।","~Aapka login khatam ho gaya — phir se login karo.":"आपका लॉगिन खत्म हो गया — फिर से लॉगिन करें।","~Aapki kuch details hamare record se alag hain. Hamari team check karke sahi details approve karegi. Aapke bills dikhte rahenge.":"आपकी कुछ जानकारी हमारे रिकॉर्ड से अलग है। हमारी टीम चेक करके सही जानकारी अप्रूव करेगी। आपके बिल दिखते रहेंगे।","~Aapki profile me Date of birth aur WhatsApp number baaki hain. Birthday par hamari team aapko wish karegi 🎂, aur bill / updates isi WhatsApp number par aayenge.":"आपकी प्रोफ़ाइल में जन्म तिथि और WhatsApp नंबर बाकी हैं। बर्थडे पर हमारी टीम आपको विश करेगी 🎂, और बिल / अपडेट इसी WhatsApp नंबर पर आएंगे।","~Aapne temporary password se login kiya hai.":"आपने टेम्पररी पासवर्ड से लॉगिन किया है।","~Abhi koi offer nahi chal raha. Naye offers yahin dikhenge.":"अभी कोई ऑफर नहीं चल रहा। नए ऑफर यहीं दिखेंगे।","~Account ban gaya. Hamari team aapko jaldi verify karegi.":"अकाउंट बन गया। हमारी टीम आपको जल्दी वेरिफाई करेगी।","~Apna login, photo, date of birth aur WhatsApp number hamesha ke liye hatao. Bills aur payments ka record hamare accounts me rehta hai.":"अपना लॉगिन, फोटो, जन्म तिथि और WhatsApp नंबर हमेशा के लिए हटाएं। बिल और पेमेंट का रिकॉर्ड हमारे अकाउंट्स में रहता है।","~Apna mobile number daalo. Hamari team ko aapki request mil jayegi aur wo aapko naya password WhatsApp par bhej degi.":"अपना मोबाइल नंबर डालें। हमारी टीम को आपकी रिक्वेस्ट मिल जाएगी और वह आपको नया पासवर्ड WhatsApp पर भेज देगी।","~Birthday par hamari team aapko wish karegi 🎂. Apni date of birth daalo.":"बर्थडे पर हमारी टीम आपको विश करेगी 🎂। अपनी जन्म तिथि डालें।","~Could not change the password.":"पासवर्ड नहीं बदल पाया।","~Could not delete the account. Please try again.":"अकाउंट डिलीट नहीं हो पाया। कृपया दोबारा कोशिश करें।","~Could not load offers. Please try again.":"ऑफर लोड नहीं हो पाए। कृपया दोबारा कोशिश करें।","~Could not load your bills. Please try again.":"आपके बिल लोड नहीं हो पाए। कृपया दोबारा कोशिश करें।","~Could not register. Please try again.":"रजिस्टर नहीं हो पाया। कृपया दोबारा कोशिश करें।","~Could not use this photo. Please try another one.":"यह फोटो इस्तेमाल नहीं हो पाई। कृपया दूसरी फोटो चुनें।","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~DS ID":"DS ID","~DS ID No.":"DS ID नंबर","~Ek baar register karo, phir apne bills, offers aur order ek jagah dekho.":"एक बार रजिस्टर करें, फिर अपने बिल, ऑफर और ऑर्डर एक जगह देखें।","~Enter a WhatsApp number or a date of birth first.":"पहले WhatsApp नंबर या जन्म तिथि डालें।","~Enter a valid 10-digit Upline mobile number (or leave it empty).":"अपलाइन का सही 10 अंकों का मोबाइल नंबर डालें (या खाली छोड़ दें)।","~Enter a valid 10-digit WhatsApp number.":"सही 10 अंकों का WhatsApp नंबर डालें।","~Enter a valid 10-digit mobile number.":"सही 10 अंकों का मोबाइल नंबर डालें।","~Enter the code.":"कोड डालें।","~Enter your 10-digit mobile number.":"अपना 10 अंकों का मोबाइल नंबर डालें।","~Enter your old password.":"अपना पुराना पासवर्ड डालें।","~Enter your password.":"अपना पासवर्ड डालें।","~Hamari team isi WhatsApp number par aapko bill aur updates bhejegi (calling number se alag ho to yahi number do). Birthday par hamari team aapko wish karegi 🎂.":"हमारी टीम इसी WhatsApp नंबर पर आपको बिल और अपडेट भेजेगी (कॉलिंग नंबर से अलग हो तो यही नंबर दें)। बर्थडे पर हमारी टीम आपको विश करेगी 🎂।","~Hamari team isi number par aapko bill aur updates WhatsApp par bhejegi.":"हमारी टीम इसी नंबर पर आपको बिल और अपडेट WhatsApp पर भेजेगी।","~Hamari team isi number par aapko bill aur updates WhatsApp par bhejegi. Calling aur WhatsApp number alag hain to WhatsApp wala number do.":"हमारी टीम इसी नंबर पर आपको बिल और अपडेट WhatsApp पर भेजेगी। कॉलिंग और WhatsApp नंबर अलग हैं तो WhatsApp वाला नंबर दें।","~Hamari team ne aapka account verify kar diya hai. Ab aap apne purane bills aur offer progress dekh sakte ho.":"हमारी टीम ने आपका अकाउंट वेरिफाई कर दिया है। अब आप अपने पुराने बिल और ऑफर प्रोग्रेस देख सकते हैं।","~Hamari team ne aapki details check karke approve kar di hain. Ab aap apne purane bills aur offer progress dekh sakte ho.":"हमारी टीम ने आपकी जानकारी चेक करके अप्रूव कर दी है। अब आप अपने पुराने बिल और ऑफर प्रोग्रेस देख सकते हैं।","~Hamari team ne aapki details check karke approve kar di hain. Ab ye aapki profile, bills aur order form me update ho gayi hain.":"हमारी टीम ने आपकी जानकारी चेक करके अप्रूव कर दी है। अब यह आपकी प्रोफ़ाइल, बिल और ऑर्डर फॉर्म में अपडेट हो गई है।","~Har registration hamari team approve karti hai. Approve hote hi aapko yahin popup aa jayega.":"हर रजिस्ट्रेशन हमारी टीम अप्रूव करती है। अप्रूव होते ही आपको यहीं पॉपअप आ जाएगा।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Is mobile number se koi account nahi mila.":"इस मोबाइल नंबर से कोई अकाउंट नहीं मिला।","~Kuch bharo (ya \"Baad me\" dabao).":"कुछ भरें (या \"बाद में\" दबाएं)।","~Kuch galat ho to hamari team se kehkar badalwa lo.":"कुछ गलत हो तो हमारी टीम से कहकर बदलवा लें।","~MRP":"MRP","~Mobile number or password is wrong.":"मोबाइल नंबर या पासवर्ड गलत है।","~Network nahi mila. Aapka login safe hai - internet chalu karke dobara koshish karo.":"नेटवर्क नहीं मिला। आपका लॉगिन सुरक्षित है - इंटरनेट चालू करके दोबारा कोशिश करें।","~No bills match these filters.":"इन फ़िल्टर से कोई बिल नहीं मिला।","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~No network. Please try again.":"नेटवर्क नहीं है। कृपया दोबारा कोशिश करें।","~Not logged in.":"लॉगिन नहीं है।","~Password reset hua ho ya registration approve na hua ho sakta hai. Naya password WhatsApp par mila ho to usse login karo, warna hamari team se baat karo.":"हो सकता है पासवर्ड रीसेट हुआ हो या रजिस्ट्रेशन अप्रूव न हुआ हो। नया पासवर्ड WhatsApp पर मिला हो तो उससे लॉगिन करें, वरना हमारी टीम से बात करें।","~Please choose a photo.":"कृपया कोई फोटो चुनें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Please enter a valid date of birth.":"कृपया सही जन्म तिथि डालें।","~Please enter your DS ID No.":"कृपया अपना DS ID नंबर डालें।","~Please enter your Upline name.":"कृपया अपलाइन का नाम डालें।","~Please enter your city.":"कृपया अपना शहर डालें।","~Please enter your name.":"कृपया अपना नाम डालें।","~Registration ho gaya. Hamari team approve karegi.":"रजिस्ट्रेशन हो गया। हमारी टीम अप्रूव करेगी।","~SP":"SP","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The new password must have at least 6 characters.":"नया पासवर्ड कम से कम 6 अक्षर का होना चाहिए।","~The old password is wrong.":"पुराना पासवर्ड गलत है।","~The password is too long (60 characters at most).":"पासवर्ड बहुत लंबा है (ज़्यादा से ज़्यादा 60 अक्षर)।","~The password must have at least 6 characters.":"पासवर्ड कम से कम 6 अक्षर का होना चाहिए।","~The picture is too big.":"फोटो बहुत बड़ी है।","~The picture must be a JPEG photo.":"फोटो JPEG होनी चाहिए।","~The two new passwords are not the same.":"दोनों नए पासवर्ड एक जैसे नहीं हैं।","~The two passwords are not the same.":"दोनों पासवर्ड एक जैसे नहीं हैं।","~This mobile number is already registered. Please login, or use Forgot password.":"यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया लॉगिन करें, या पासवर्ड भूल गए का इस्तेमाल करें।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Too many registrations right now. Please try again after a few minutes.":"अभी बहुत ज़्यादा रजिस्ट्रेशन हो रहे हैं। कृपया कुछ मिनट बाद दोबारा कोशिश करें।","~Too many requests right now. Please try again after a while, or call us.":"अभी बहुत ज़्यादा रिक्वेस्ट आ रही हैं। कृपया कुछ देर बाद दोबारा कोशिश करें, या हमें कॉल करें।","~Too many wrong attempts. Please try again after a while.":"बहुत ज़्यादा गलत कोशिशें हो गईं। कृपया कुछ देर बाद दोबारा कोशिश करें।","~Type your password to confirm.":"पक्का करने के लिए अपना पासवर्ड लिखें।","~Wahi order form, wahi process: products chuno, payment karo, bill WhatsApp par bhejo. Aapki details (naam, mobile, city, DS ID, upline) pehle se bhari hongi.":"वही ऑर्डर फॉर्म, वही प्रोसेस: प्रोडक्ट चुनें, पेमेंट करें, बिल WhatsApp पर भेजें। आपकी जानकारी (नाम, मोबाइल, शहर, DS ID, अपलाइन) पहले से भरी होगी।","~Welcome! Aapka account ban gaya.":"स्वागत है! आपका अकाउंट बन गया।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~Ye mobile number hamare record me nahi mila - apni details khud bharo.":"यह मोबाइल नंबर हमारे रिकॉर्ड में नहीं मिला - अपनी जानकारी खुद भरें।","~bhej degi - thoda intezaar karo.":"भेज देगी - थोड़ा इंतज़ार करें।","~hai. Approve hote hi yahin popup aa jayega. Tab tak aap order de sakte ho; purane bills aur offer progress approve hone ke baad dikhenge.":"है। अप्रूव होते ही यहीं पॉपअप आ जाएगा। तब तक आप ऑर्डर दे सकते हैं; पुराने बिल और ऑफर प्रोग्रेस अप्रूव होने के बाद दिखेंगे।","~hamesha ke liye hat jayega aur aap logout ho jaoge. Bills, payments aur orders ka record hamare accounts me rehta hai (kanoon ke hisaab se).":"हमेशा के लिए हट जाएगा और आप लॉगआउट हो जाएंगे। बिल, पेमेंट और ऑर्डर का रिकॉर्ड हमारे अकाउंट्स में रहता है (कानून के हिसाब से)।","~jayengi.":"जाएगी।","~me uska live status link milta hai.":"में उसका लाइव स्टेटस लिंक मिलता है।","~tab kholo.":"टैब खोलें।","~✓ Aapki details hamare record se aa gayi hain. Kuch galat ho to ✕ dabakar use mita do aur sahi likh do - badli hui details hamari team ke paas check ke liye jayengi.":"✓ आपकी जानकारी हमारे रिकॉर्ड से आ गई है। कुछ गलत हो तो ✕ दबाकर उसे मिटाएं और सही लिखें - बदली हुई जानकारी हमारी टीम के पास चेक के लिए जाएगी।","~✓ Details hamare record se match karti hain.":"✓ जानकारी हमारे रिकॉर्ड से मेल खाती है।","~🎂 Birthday par hamari team aapko wish karegi.":"🎂 बर्थडे पर हमारी टीम आपको विश करेगी।","~📝 Aapki profile adhoori hai.":"📝 आपकी प्रोफ़ाइल अधूरी है।","~📝 Aapki profile adhoori hai: Date of birth aur WhatsApp number hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: जन्म तिथि और WhatsApp नंबर हमारे पास नहीं है।","~📝 Aapki profile adhoori hai: Date of birth hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: जन्म तिथि हमारे पास नहीं है।","~📝 Aapki profile adhoori hai: WhatsApp number hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: WhatsApp नंबर हमारे पास नहीं है।","💰 Baaki (due): {0} · {1#} bill ›":"💰 बाकी: {0} · {1} बिल ›","💰 Baaki (due): {0} · {1#} bills ›":"💰 बाकी: {0} · {1} बिल ›","🗓 Starts {0}":"🗓 {0} से शुरू"};
+  var RAW = {"Aapka account verify ho gaya":"आपका अकाउंट वेरिफाई हो गया","Aapka login band ho gaya":"आपका लॉगिन बंद हो गया","Aapka payment baaki hai":"आपका पेमेंट बाकी है","Aapka registration hamari team ke paas":"आपका रजिस्ट्रेशन हमारी टीम के पास","Aapke liye":"आपके लिए","Aapke liye naya notification aaya hai":"आपके लिए नया नोटिफिकेशन आया है","Aapki details approve ho gayi":"आपकी जानकारी अप्रूव हो गई","Aapki request hamari team ko bhej di gayi. Team aapko":"आपकी रिक्वेस्ट हमारी टीम को भेज दी गई है। टीम आपको","Aapne record ki details badli hain":"आपने रिकॉर्ड की जानकारी बदली है","Abhi poori karo":"अभी पूरी करें","Abhi tak koi bill nahi. Pehla order dene ke liye":"अभी तक कोई बिल नहीं। पहला ऑर्डर देने के लिए","Account":"अकाउंट","Achieved":"पूरा हुआ","Add":"जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","All time":"अब तक","Amount":"राशि","Apna password badal lo":"अपना पासवर्ड बदल लें","Approve ho gaya":"अप्रूव हो गया","At least 6 characters":"कम से कम 6 अक्षर","Baad me":"बाद में","Back":"वापस","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill no. or amount":"बिल नंबर या राशि","Bills":"बिल","Bills updated":"बिल अपडेट हो गए","Book Hall":"हॉल बुक करें","Cancel":"रद्द करें","Cancelled":"रद्द","Cancelled / declined":"रद्द / नामंजूर","Cash":"कैश","Chalu karo":"चालू करें","Change password":"पासवर्ड बदलें","Change profile photo":"प्रोफ़ाइल फोटो बदलें","City":"शहर","Clear":"साफ करें","Close":"बंद करें","Code":"कोड","Confirm new password":"नया पासवर्ड दोबारा डालें","Confirm password":"पासवर्ड की पुष्टि करें","Continue":"आगे बढ़ें","Custom":"अपनी रेंज","Customer":"ग्राहक","Customer Registration":"ग्राहक रजिस्ट्रेशन","Date":"तारीख","Date of birth":"जन्म तिथि","Date of birth add karo":"जन्म तिथि जोड़ें","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delivered":"डिलीवर हो गया","Delivery pending":"डिलीवरी बाकी","Delivery pending ({0#})":"डिलीवरी बाकी ({0})","Details":"विवरण","Distributor":"डिस्ट्रीब्यूटर","Dobara jodo":"फिर से जोड़ें","Done":"हो गया","Due":"बाकी","Due bills dekho":"बाकी बिल देखें","Earlier":"पहले के","Edit":"बदलें","Email":"ईमेल","Ended · not achieved":"खत्म · पूरा नहीं हुआ","Enter Admin Link Code":"एडमिन लिंक कोड डालें","Forgot password":"पासवर्ड भूल गए","From":"से","Hall Admin Login":"हॉल एडमिन लॉगिन","Happy Birthday":"हैप्पी बर्थडे","Happy Birthday, {0}":"हैप्पी बर्थडे, {0}","Hide":"छुपाएं","Home":"होम","In approval":"अप्रूवल में","Kripya jaldi clear kar do. Dhanyavaad":"कृपया जल्दी क्लियर कर दें। धन्यवाद","Live status":"लाइव स्टेटस","Live status · {0}":"लाइव स्टेटस · {0}","Loading":"लोड हो रहा है","Login":"लॉगिन","Login karo":"लॉगिन करें","Logout":"लॉगआउट","Logout from this phone":"इस फोन से लॉगआउट करें","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Mahakal Wellness me aapke {0#} bill ka payment baaki hai.":"महाकाल वेलनेस में आपके {0} बिल का पेमेंट बाकी है।","Mahakal Wellness me aapke {0#} bills ka payment baaki hai.":"महाकाल वेलनेस में आपके {0} बिल का पेमेंट बाकी है।","Mahakal Wellness · Customer login":"महाकाल वेलनेस · ग्राहक लॉगिन","Mera WhatsApp number wahi hai jo mobile number hai":"मेरा WhatsApp नंबर वही है जो मोबाइल नंबर है","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Mobile number daalte hi aapki details hamare record se apne aap aa jayengi":"मोबाइल नंबर डालते ही आपकी जानकारी हमारे रिकॉर्ड से अपने-आप आ जाएगी","My Account":"मेरा अकाउंट","My Account — Mahakal Wellness":"मेरा अकाउंट — महाकाल वेलनेस","My Bills":"मेरे बिल","My details":"मेरी जानकारी","NEW":"नया","Name":"नाम","Naye ho":"नए हैं","New password":"नया पासवर्ड","Newest first":"नया पहले","Next":"आगे","No":"नहीं","Notifications":"नोटिफिकेशन","OK":"ठीक है","Offers":"ऑफर","Old password":"पुराना पासवर्ड","Oldest first":"पुराना पहले","Online":"ऑनलाइन","Optional":"वैकल्पिक","Order":"ऑर्डर","Order declined":"ऑर्डर नामंजूर","Order dene ke baad":"ऑर्डर देने के बाद","Order form kholo":"ऑर्डर फॉर्म खोलें","Order request · waiting for approval":"ऑर्डर रिक्वेस्ट · अप्रूवल का इंतज़ार","Paid":"भुगतान हो गया","Partly paid · Due {0}":"आंशिक भुगतान · बाकी {0}","Password":"पासवर्ड","Password changed":"पासवर्ड बदल गया","Payment reminder":"पेमेंट रिमाइंडर","Pehle Register karo":"पहले रजिस्टर करें","Pehle se account hai":"पहले से अकाउंट है","Phone notification chalu ho gayi":"फ़ोन नोटिफिकेशन चालू हो गई","Phone notification chalu karo":"फ़ोन नोटिफिकेशन चालू करें","Phone notifications":"फ़ोन नोटिफिकेशन","Photo removed":"फोटो हटा दी गई","Please wait":"कृपया रुकें","Previous month":"पिछला महीना","Previous week":"पिछला हफ्ता","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Products":"प्रोडक्ट्स","Profile":"प्रोफ़ाइल","Profile photo":"प्रोफ़ाइल फोटो","Profile photo updated":"प्रोफ़ाइल फोटो अपडेट हो गई","Profile poori karo":"प्रोफ़ाइल पूरी करें","Profile save ho gayi":"प्रोफ़ाइल सेव हो गई","Progress after verification":"वेरिफिकेशन के बाद प्रोग्रेस दिखेगी","Purchase Product":"प्रोडक्ट खरीदें","Quantity":"मात्रा","Quick range":"जल्दी चुनें","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Register":"रजिस्टर","Register & Login":"रजिस्टर और लॉगिन","Register karne par ye hamari team ke paas":"रजिस्टर करने पर यह हमारी टीम के पास","Register karo":"रजिस्टर करें","Remove":"हटाएं","Remove photo":"फोटो हटाएं","Request {0#}":"रिक्वेस्ट {0}","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Send request to our team":"हमारी टीम को रिक्वेस्ट भेजें","Set your password":"अपना पासवर्ड सेट करें","Show":"दिखाएं","Show more ({0#})":"और दिखाएं ({0})","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Submit":"सबमिट करें","Summary of the bills shown (follows your filters":"दिखाए गए बिलों का सारांश (आपके फ़िल्टर के अनुसार","Target {0}":"लक्ष्य {0}","Thank you":"धन्यवाद","This month":"इस महीने","This week":"इस हफ्ते","Time":"समय","To":"तक","Today":"आज","Too many wrong attempts. Please try again after {0#} minutes, or use Forgot password.":"बहुत ज़्यादा गलत कोशिशें हो गईं। कृपया {0} मिनट बाद दोबारा कोशिश करें, या पासवर्ड भूल गए का इस्तेमाल करें।","Total":"कुल","Total SP":"कुल SP","Total due (all time":"कुल बाकी (अब तक","Try again":"दोबारा कोशिश करें","Type it again":"दोबारा लिखें","Type your password to confirm":"पक्का करने के लिए अपना पासवर्ड लिखें","Under review by our team":"हमारी टीम चेक कर रही है","Unpaid · Due {0}":"बिना भुगतान · बाकी {0}","Upline":"अपलाइन","Upline mobile":"अपलाइन का मोबाइल","Upline name":"अपलाइन का नाम","Verification pending":"वेरिफिकेशन बाकी","Verified":"वेरिफाई हो गया","WELCOME":"स्वागत है","Wahi jo mera mobile number hai":"वही जो मेरा मोबाइल नंबर है","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp number":"WhatsApp नंबर","WhatsApp number & date of birth":"WhatsApp नंबर और जन्म तिथि","WhatsApp number add karo":"WhatsApp नंबर जोड़ें","Ye wapas nahi hoga. Aapka":"यह वापस नहीं होगा। आपका","Yes":"हां","Yesterday":"कल","Your DS ID":"आपका DS ID","Your city":"आपका शहर","Your details":"आपकी जानकारी","Your latest order":"आपका आखिरी ऑर्डर","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your progress":"आपकी प्रोग्रेस","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","approval ke liye":"अप्रूवल के लिए","check ke liye":"चेक के लिए","login, password, profile photo, date of birth aur WhatsApp number":"लॉगिन, पासवर्ड, प्रोफ़ाइल फोटो, जन्म तिथि और WhatsApp नंबर","naya password WhatsApp par":"नया पासवर्ड WhatsApp पर","optional":"वैकल्पिक","{0#} bill · approved bills only":"{0} बिल · सिर्फ अप्रूव्ड बिल","{0#} bills · approved bills only":"{0} बिल · सिर्फ अप्रूव्ड बिल","{0#} day left":"{0} दिन बाकी","{0#} days left":"{0} दिन बाकी","{0#} item":"{0} आइटम","{0#} items":"{0} आइटम","{0} more needed":"{0} और चाहिए","~- galat ho to mita kar sahi likh do.":"- गलत हो तो मिटाकर सही लिखें।","~10-digit WhatsApp number":"10 अंकों का WhatsApp नंबर","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Aapka account abhi verify ho raha hai. Verify hone ke baad aapke purane bills yahan dikhenge. Jaldi chahiye to hamari team ko call karo.":"आपका अकाउंट अभी वेरिफाई हो रहा है। वेरिफाई होने के बाद आपके पुराने बिल यहां दिखेंगे। जल्दी चाहिए तो हमारी टीम को कॉल करें।","~Aapka account delete ho gaya: login, photo, date of birth aur WhatsApp number hata diye gaye hain.":"आपका अकाउंट डिलीट हो गया: लॉगिन, फोटो, जन्म तिथि और WhatsApp नंबर हटा दिए गए हैं।","~Aapka login band ho gaya hai - phir se login karo.":"आपका लॉगिन बंद हो गया है - फिर से लॉगिन करें।","~Aapka login khatam ho gaya — phir se login karo.":"आपका लॉगिन खत्म हो गया — फिर से लॉगिन करें।","~Aapki kuch details hamare record se alag hain. Hamari team check karke sahi details approve karegi. Aapke bills dikhte rahenge.":"आपकी कुछ जानकारी हमारे रिकॉर्ड से अलग है। हमारी टीम चेक करके सही जानकारी अप्रूव करेगी। आपके बिल दिखते रहेंगे।","~Aapki profile me Date of birth aur WhatsApp number baaki hain. Birthday par hamari team aapko wish karegi 🎂, aur bill / updates isi WhatsApp number par aayenge.":"आपकी प्रोफ़ाइल में जन्म तिथि और WhatsApp नंबर बाकी हैं। बर्थडे पर हमारी टीम आपको विश करेगी 🎂, और बिल / अपडेट इसी WhatsApp नंबर पर आएंगे।","~Aapne temporary password se login kiya hai.":"आपने टेम्पररी पासवर्ड से लॉगिन किया है।","~Abhi chalu nahi ho payi. Internet check karke dobara koshish karo.":"अभी चालू नहीं हो पाई। इंटरनेट चेक करके दोबारा कोशिश करें।","~Abhi koi notification nahi hai.":"अभी कोई नोटिफिकेशन नहीं है।","~Abhi koi offer nahi chal raha. Naye offers yahin dikhenge.":"अभी कोई ऑफर नहीं चल रहा। नए ऑफर यहीं दिखेंगे।","~Account ban gaya. Hamari team aapko jaldi verify karegi.":"अकाउंट बन गया। हमारी टीम आपको जल्दी वेरिफाई करेगी।","~Apna login, photo, date of birth aur WhatsApp number hamesha ke liye hatao. Bills aur payments ka record hamare accounts me rehta hai.":"अपना लॉगिन, फोटो, जन्म तिथि और WhatsApp नंबर हमेशा के लिए हटाएं। बिल और पेमेंट का रिकॉर्ड हमारे अकाउंट्स में रहता है।","~Apna mobile number daalo. Hamari team ko aapki request mil jayegi aur wo aapko naya password WhatsApp par bhej degi.":"अपना मोबाइल नंबर डालें। हमारी टीम को आपकी रिक्वेस्ट मिल जाएगी और वह आपको नया पासवर्ड WhatsApp पर भेज देगी।","~Birthday par hamari team aapko wish karegi 🎂. Apni date of birth daalo.":"बर्थडे पर हमारी टीम आपको विश करेगी 🎂। अपनी जन्म तिथि डालें।","~Chalu ho gayi, par login se jud nahi payi. Internet check karke dobara koshish karo.":"चालू हो गई, पर लॉगिन से जुड़ नहीं पाई। इंटरनेट चेक करके दोबारा कोशिश करें।","~Chalu karoge to payment reminder, birthday wish aur hamari team ke message phone ki notification me bhi aayenge. Ek baar Allow dabana hoga.":"चालू करने पर पेमेंट रिमाइंडर, बर्थडे विश और हमारी टीम के मैसेज फ़ोन की नोटिफिकेशन में भी आएंगे। एक बार Allow दबाना होगा।","~Could not change the password.":"पासवर्ड नहीं बदल पाया।","~Could not delete the account. Please try again.":"अकाउंट डिलीट नहीं हो पाया। कृपया दोबारा कोशिश करें।","~Could not load offers. Please try again.":"ऑफर लोड नहीं हो पाए। कृपया दोबारा कोशिश करें।","~Could not load your bills. Please try again.":"आपके बिल लोड नहीं हो पाए। कृपया दोबारा कोशिश करें।","~Could not register. Please try again.":"रजिस्टर नहीं हो पाया। कृपया दोबारा कोशिश करें।","~Could not use this photo. Please try another one.":"यह फोटो इस्तेमाल नहीं हो पाई। कृपया दूसरी फोटो चुनें।","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~DS ID":"DS ID","~DS ID No.":"DS ID नंबर","~Ek baar register karo, phir apne bills, offers aur order ek jagah dekho.":"एक बार रजिस्टर करें, फिर अपने बिल, ऑफर और ऑर्डर एक जगह देखें।","~Enter a WhatsApp number or a date of birth first.":"पहले WhatsApp नंबर या जन्म तिथि डालें।","~Enter a valid 10-digit Upline mobile number (or leave it empty).":"अपलाइन का सही 10 अंकों का मोबाइल नंबर डालें (या खाली छोड़ दें)।","~Enter a valid 10-digit WhatsApp number.":"सही 10 अंकों का WhatsApp नंबर डालें।","~Enter a valid 10-digit mobile number.":"सही 10 अंकों का मोबाइल नंबर डालें।","~Enter the code.":"कोड डालें।","~Enter your 10-digit mobile number.":"अपना 10 अंकों का मोबाइल नंबर डालें।","~Enter your old password.":"अपना पुराना पासवर्ड डालें।","~Enter your password.":"अपना पासवर्ड डालें।","~Hamari team isi WhatsApp number par aapko bill aur updates bhejegi (calling number se alag ho to yahi number do). Birthday par hamari team aapko wish karegi 🎂.":"हमारी टीम इसी WhatsApp नंबर पर आपको बिल और अपडेट भेजेगी (कॉलिंग नंबर से अलग हो तो यही नंबर दें)। बर्थडे पर हमारी टीम आपको विश करेगी 🎂।","~Hamari team isi number par aapko bill aur updates WhatsApp par bhejegi.":"हमारी टीम इसी नंबर पर आपको बिल और अपडेट WhatsApp पर भेजेगी।","~Hamari team isi number par aapko bill aur updates WhatsApp par bhejegi. Calling aur WhatsApp number alag hain to WhatsApp wala number do.":"हमारी टीम इसी नंबर पर आपको बिल और अपडेट WhatsApp पर भेजेगी। कॉलिंग और WhatsApp नंबर अलग हैं तो WhatsApp वाला नंबर दें।","~Hamari team ne aapka account verify kar diya hai. Ab aap apne purane bills aur offer progress dekh sakte ho.":"हमारी टीम ने आपका अकाउंट वेरिफाई कर दिया है। अब आप अपने पुराने बिल और ऑफर प्रोग्रेस देख सकते हैं।","~Hamari team ne aapki details check karke approve kar di hain. Ab aap apne purane bills aur offer progress dekh sakte ho.":"हमारी टीम ने आपकी जानकारी चेक करके अप्रूव कर दी है। अब आप अपने पुराने बिल और ऑफर प्रोग्रेस देख सकते हैं।","~Hamari team ne aapki details check karke approve kar di hain. Ab ye aapki profile, bills aur order form me update ho gayi hain.":"हमारी टीम ने आपकी जानकारी चेक करके अप्रूव कर दी है। अब यह आपकी प्रोफ़ाइल, बिल और ऑर्डर फॉर्म में अपडेट हो गई है।","~Har registration hamari team approve karti hai. Approve hote hi aapko yahin popup aa jayega.":"हर रजिस्ट्रेशन हमारी टीम अप्रूव करती है। अप्रूव होते ही आपको यहीं पॉपअप आ जाएगा।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Is mobile number se koi account nahi mila.":"इस मोबाइल नंबर से कोई अकाउंट नहीं मिला।","~Is phone / browser me notification support nahi hai. iPhone par pehle is app ko Home Screen par add karo.":"इस फ़ोन / ब्राउज़र में नोटिफिकेशन सपोर्ट नहीं है। iPhone पर पहले इस ऐप को होम स्क्रीन पर जोड़ें।","~Kuch bharo (ya \"Baad me\" dabao).":"कुछ भरें (या \"बाद में\" दबाएं)।","~Kuch galat ho to hamari team se kehkar badalwa lo.":"कुछ गलत हो तो हमारी टीम से कहकर बदलवा लें।","~MRP":"MRP","~Mobile number or password is wrong.":"मोबाइल नंबर या पासवर्ड गलत है।","~Network nahi mila. Aapka login safe hai - internet chalu karke dobara koshish karo.":"नेटवर्क नहीं मिला। आपका लॉगिन सुरक्षित है - इंटरनेट चालू करके दोबारा कोशिश करें।","~No bills match these filters.":"इन फ़िल्टर से कोई बिल नहीं मिला।","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~No network. Please try again.":"नेटवर्क नहीं है। कृपया दोबारा कोशिश करें।","~Not logged in.":"लॉगिन नहीं है।","~Notification allow hai, par ye phone abhi aapke login se juda nahi. Internet chalu karke dobara koshish karo.":"नोटिफिकेशन allow है, पर यह फ़ोन अभी आपके लॉगिन से जुड़ा नहीं है। इंटरनेट चालू करके दोबारा कोशिश करें।","~Notification band hai. Chalu karne ke liye phone ki Settings me Mahakal Wellness ki Notifications ON karo, phir yahan wapas aao.":"नोटिफिकेशन बंद है। चालू करने के लिए फ़ोन की सेटिंग्स में Mahakal Wellness की नोटिफिकेशन ON करें, फिर यहाँ वापस आएं।","~Password reset hua ho ya registration approve na hua ho sakta hai. Naya password WhatsApp par mila ho to usse login karo, warna hamari team se baat karo.":"हो सकता है पासवर्ड रीसेट हुआ हो या रजिस्ट्रेशन अप्रूव न हुआ हो। नया पासवर्ड WhatsApp पर मिला हो तो उससे लॉगिन करें, वरना हमारी टीम से बात करें।","~Payment reminder aur birthday wish aapke phone ki notification me bhi aayenge.":"पेमेंट रिमाइंडर और बर्थडे विश आपके फ़ोन की नोटिफिकेशन में भी आएंगे।","~Phone ki notification abhi chalu nahi hai - chalu karoge to ye sab phone par bhi aayenge.":"फ़ोन की नोटिफिकेशन अभी चालू नहीं है - चालू करने पर ये सब फ़ोन पर भी आएंगे।","~Please choose a photo.":"कृपया कोई फोटो चुनें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Please enter a valid date of birth.":"कृपया सही जन्म तिथि डालें।","~Please enter your DS ID No.":"कृपया अपना DS ID नंबर डालें।","~Please enter your Upline name.":"कृपया अपलाइन का नाम डालें।","~Please enter your city.":"कृपया अपना शहर डालें।","~Please enter your name.":"कृपया अपना नाम डालें।","~Registration ho gaya. Hamari team approve karegi.":"रजिस्ट्रेशन हो गया। हमारी टीम अप्रूव करेगी।","~SP":"SP","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The new password must have at least 6 characters.":"नया पासवर्ड कम से कम 6 अक्षर का होना चाहिए।","~The old password is wrong.":"पुराना पासवर्ड गलत है।","~The password is too long (60 characters at most).":"पासवर्ड बहुत लंबा है (ज़्यादा से ज़्यादा 60 अक्षर)।","~The password must have at least 6 characters.":"पासवर्ड कम से कम 6 अक्षर का होना चाहिए।","~The picture is too big.":"फोटो बहुत बड़ी है।","~The picture must be a JPEG photo.":"फोटो JPEG होनी चाहिए।","~The two new passwords are not the same.":"दोनों नए पासवर्ड एक जैसे नहीं हैं।","~The two passwords are not the same.":"दोनों पासवर्ड एक जैसे नहीं हैं।","~This mobile number is already registered. Please login, or use Forgot password.":"यह मोबाइल नंबर पहले से रजिस्टर्ड है। कृपया लॉगिन करें, या पासवर्ड भूल गए का इस्तेमाल करें।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Too many registrations right now. Please try again after a few minutes.":"अभी बहुत ज़्यादा रजिस्ट्रेशन हो रहे हैं। कृपया कुछ मिनट बाद दोबारा कोशिश करें।","~Too many requests right now. Please try again after a while, or call us.":"अभी बहुत ज़्यादा रिक्वेस्ट आ रही हैं। कृपया कुछ देर बाद दोबारा कोशिश करें, या हमें कॉल करें।","~Too many wrong attempts. Please try again after a while.":"बहुत ज़्यादा गलत कोशिशें हो गईं। कृपया कुछ देर बाद दोबारा कोशिश करें।","~Type your password to confirm.":"पक्का करने के लिए अपना पासवर्ड लिखें।","~Wahi order form, wahi process: products chuno, payment karo, bill WhatsApp par bhejo. Aapki details (naam, mobile, city, DS ID, upline) pehle se bhari hongi.":"वही ऑर्डर फॉर्म, वही प्रोसेस: प्रोडक्ट चुनें, पेमेंट करें, बिल WhatsApp पर भेजें। आपकी जानकारी (नाम, मोबाइल, शहर, DS ID, अपलाइन) पहले से भरी होगी।","~Welcome! Aapka account ban gaya.":"स्वागत है! आपका अकाउंट बन गया।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~Ye mobile number hamare record me nahi mila - apni details khud bharo.":"यह मोबाइल नंबर हमारे रिकॉर्ड में नहीं मिला - अपनी जानकारी खुद भरें।","~bhej degi - thoda intezaar karo.":"भेज देगी - थोड़ा इंतज़ार करें।","~hai. Approve hote hi yahin popup aa jayega. Tab tak aap order de sakte ho; purane bills aur offer progress approve hone ke baad dikhenge.":"है। अप्रूव होते ही यहीं पॉपअप आ जाएगा। तब तक आप ऑर्डर दे सकते हैं; पुराने बिल और ऑफर प्रोग्रेस अप्रूव होने के बाद दिखेंगे।","~hamesha ke liye hat jayega aur aap logout ho jaoge. Bills, payments aur orders ka record hamare accounts me rehta hai (kanoon ke hisaab se).":"हमेशा के लिए हट जाएगा और आप लॉगआउट हो जाएंगे। बिल, पेमेंट और ऑर्डर का रिकॉर्ड हमारे अकाउंट्स में रहता है (कानून के हिसाब से)।","~jayengi.":"जाएगी।","~me uska live status link milta hai.":"में उसका लाइव स्टेटस लिंक मिलता है।","~tab kholo.":"टैब खोलें।","~✓ Aapki details hamare record se aa gayi hain. Kuch galat ho to ✕ dabakar use mita do aur sahi likh do - badli hui details hamari team ke paas check ke liye jayengi.":"✓ आपकी जानकारी हमारे रिकॉर्ड से आ गई है। कुछ गलत हो तो ✕ दबाकर उसे मिटाएं और सही लिखें - बदली हुई जानकारी हमारी टीम के पास चेक के लिए जाएगी।","~✓ Chalu hai. Aapke payment reminder, birthday wish aur hamari team ke message is phone ki notification me bhi aayenge.":"✓ चालू है। आपके पेमेंट रिमाइंडर, बर्थडे विश और हमारी टीम के मैसेज इस फ़ोन की नोटिफिकेशन में भी आएंगे।","~✓ Details hamare record se match karti hain.":"✓ जानकारी हमारे रिकॉर्ड से मेल खाती है।","~🎂 Birthday par hamari team aapko wish karegi.":"🎂 बर्थडे पर हमारी टीम आपको विश करेगी।","~📝 Aapki profile adhoori hai.":"📝 आपकी प्रोफ़ाइल अधूरी है।","~📝 Aapki profile adhoori hai: Date of birth aur WhatsApp number hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: जन्म तिथि और WhatsApp नंबर हमारे पास नहीं है।","~📝 Aapki profile adhoori hai: Date of birth hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: जन्म तिथि हमारे पास नहीं है।","~📝 Aapki profile adhoori hai: WhatsApp number hamare paas nahi hai.":"📝 आपकी प्रोफ़ाइल अधूरी है: WhatsApp नंबर हमारे पास नहीं है।","💰 Baaki (due): {0} · {1#} bill ›":"💰 बाकी: {0} · {1} बिल ›","💰 Baaki (due): {0} · {1#} bills ›":"💰 बाकी: {0} · {1} बिल ›","🗓 Starts {0}":"🗓 {0} से शुरू"};
   var lang = 'en', started = false, running = false, patched = false, domReady = D.readyState !== 'loading', waitT = 0;
   var origLang = root.getAttribute('lang');
   var FULL, CORE, PATS, REV = null, compiled = false;
@@ -724,6 +741,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       </div>
       <div class="box warn" id="tempBanner" style="display:none;margin:0 0 14px;">Aapne temporary password se login kiya hai. <button class="a-link" type="button" onclick="setTab_('profile')">Apna password badal lo</button></div>
       <div class="box warn" id="reviewBanner" style="display:none;margin:0 0 14px;"></div>
+      <div class="box warn" id="pushBanner" style="display:none;margin:0 0 14px;"><span>🔔 Payment reminder aur birthday wish aapke phone ki notification me bhi aayenge.</span> <button class="a-link" id="pushBannerOn" type="button" onclick="enablePush_()">Chalu karo</button> <button class="a-link" id="pushBannerLater" type="button" onclick="snoozePush_()">Baad me</button></div>
       <div class="box warn" id="waBanner" style="display:none;margin:0 0 14px;"><span id="waBannerText">📝 Aapki profile adhoori hai.</span> <button class="a-link" id="waBannerBtn" type="button" onclick="showWaPopup_()">Abhi poori karo</button></div>
       <div class="a-tabs" id="homeTabs">
         <button class="a-tab on" data-tab="order" type="button" onclick="setTab_('order')">🛒 Order</button>
@@ -778,6 +796,10 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
           <div class="field"><label for="waInput">WhatsApp number</label><input type="tel" id="waInput" inputmode="numeric" maxlength="15" placeholder="10-digit WhatsApp number" onkeydown="if(event.key==='Enter')saveProfile_('card')"></div>
           <div class="field"><label for="dobInput">Date of birth</label><input type="date" id="dobInput"></div>
           <p class="error-msg" id="waError"></p><button class="btn btn-gold" id="waSaveBtn" type="button" onclick="saveProfile_('card')">Save</button></div>
+        <div class="card" id="pushCard"><p class="section-label">Phone notifications</p>
+          <p class="hint" id="pushText" style="margin-bottom:10px;line-height:1.5;"></p>
+          <button class="btn btn-gold" id="pushBtn" type="button" style="display:none;" onclick="enablePush_()">🔔 Phone notification chalu karo</button>
+          <p class="error-msg" id="pushError"></p></div>
         <div class="card"><p class="section-label">My details</p><div id="profileKv"></div><p class="hint" style="margin-top:10px;">Kuch galat ho to hamari team se kehkar badalwa lo.</p></div>
         <div class="card">
           <p class="section-label">Change password</p>
@@ -840,8 +862,122 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     <div id="newsDetails" style="text-align:left;margin-top:8px;"></div>
     <div class="qty-modal-actions" style="margin-top:14px;"><button class="btn btn-outline" id="newsOk" type="button" onclick="closeNews_()">OK</button><button class="btn btn-gold" id="newsBills" type="button" onclick="newsGoBills_()">🧾 My Bills</button></div>
   </div></div>
+  <div class="qty-modal-overlay" id="notifModal"><div class="qty-modal-sheet" style="overflow-y:auto;">
+    <div class="n-bar"><h2>🔔 Notifications</h2><button class="n-x" id="notifClose" type="button" aria-label="Close" onclick="closeNotifs_()">✕</button></div>
+    <div class="box warn" id="notifPushBox" style="display:none;margin:0 0 12px;">Phone ki notification abhi chalu nahi hai - chalu karoge to ye sab phone par bhi aayenge. <button class="a-link" id="notifPushOn" type="button" onclick="enablePush_()">Chalu karo</button></div>
+    <div id="notifBody"><div class="empty">Loading…</div></div>
+  </div></div>
   <div id="acctToast" role="status"></div>
 
+<!-- MW-PUSH-START (the phone's push address <-> the customer's login, and the customer's own notification list: the same block in index, order and account) -->
+<script id="mwPushJs">
+(function () {
+  var W = window, TOK = 'mwCustToken', MOB = 'mwCustMobile', NOTE = 'mwPushNote', HOUR = 3600000;
+  var VAPID = 'BF8D3xu3flEF0NiA6DEQhOtYSe19SwHnlUBNI4wjgA9-kZn9PeUyfl8iFvMEBwVyJLUhedzyqBQ4xW1g_dCiLFQ';     // the public key (it is meant to be public)
+  function ls_(k) { try { return W.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function put_(k, v) { try { W.localStorage.setItem(k, v); } catch (e) { /* no storage */ } }
+  function del_(k) { try { W.localStorage.removeItem(k); } catch (e) { /* nothing to remove */ } }
+  function can_() { try { return ('Notification' in W) && ('PushManager' in W) && ('serviceWorker' in W.navigator); } catch (e) { return false; } }
+  function db_() { try { return (typeof sb !== 'undefined' && sb && typeof sb.rpc === 'function') ? sb : null; } catch (e) { return null; } }
+  function stamp_(endpoint, token) { return String(endpoint).slice(-30) + '|' + String(token).slice(-12); }
+  function noted_(endpoint, token) {
+    try { var n = JSON.parse(ls_(NOTE) || 'null'); return !!n && n.k === stamp_(endpoint, token) && Date.now() >= n.t && Date.now() - n.t < 6 * HOUR; } catch (e) { return false; }
+  }
+  function note_(endpoint, token) { put_(NOTE, JSON.stringify({ k: stamp_(endpoint, token), t: Date.now() })); }
+  function keyOf_(b64) {
+    var pad = '='.repeat((4 - b64.length % 4) % 4), raw = W.atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/')), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function ready_() { return Promise.race([W.navigator.serviceWorker.ready, new Promise(function (res) { setTimeout(function () { res(null); }, 8000); })]); }
+
+  /* Saves this phone's push address. With a customer login it is linked to HIS login (so his personal notifications - payment reminder, birthday wish,
+     a message from the team - come to this phone); without a login it is a common address (only the notifications for everybody come). */
+  W.mwPushSave_ = async function (subscription) {
+    var s = db_(), json = subscription.toJSON(), t = ls_(TOK), r;
+    if (t) {
+      r = await s.rpc('customer_push_link', { p_token: t, p_endpoint: json.endpoint, p_p256dh_key: json.keys.p256dh, p_auth_key: json.keys.auth });
+      if (!r.error) { if (r.data && r.data.linked) note_(json.endpoint, t); return r; }
+    }
+    return s.rpc('save_push_subscription', { p_endpoint: json.endpoint, p_p256dh_key: json.keys.p256dh, p_auth_key: json.keys.auth });
+  };
+
+  /* The phone has the notifications on ("Allow") and a customer is logged in: the push address is linked to the login by itself - nothing is asked.
+     Runs when a page opens and right after a login (force = true); at most every 6 hours otherwise. Returns true when the phone is linked. */
+  W.mwPushSync_ = async function (force) {
+    try {
+      var s = db_(), t = ls_(TOK);
+      if (!s || !t || !can_() || W.Notification.permission !== 'granted') return false;
+      var reg = await ready_();
+      if (!reg || !reg.pushManager) return false;
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub) return false;
+      var json = sub.toJSON();
+      if (!json || !json.endpoint || !json.keys) return false;
+      if (!force && noted_(json.endpoint, t)) return true;
+      var r = await s.rpc('customer_push_link', { p_token: t, p_endpoint: json.endpoint, p_p256dh_key: json.keys.p256dh, p_auth_key: json.keys.auth });
+      if (r.error || !r.data || r.data.linked !== true) return false;
+      note_(json.endpoint, t);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  /* Turns the phone notifications on. ask = true (only from a tap): when the phone has not been asked yet, its own "Allow notifications?" question is shown.
+     ask = false: only does something when it is already "Allow" (makes the push address if it is missing). Answers: 'on', 'denied', 'default', 'unsupported', 'error'. */
+  W.mwPushEnable_ = async function (ask) {
+    try {
+      if (!can_() || !db_()) return 'unsupported';
+      var perm = W.Notification.permission;
+      if (perm === 'denied') return 'denied';
+      if (perm !== 'granted') {
+        if (!ask) return 'default';
+        perm = await W.Notification.requestPermission();
+        if (perm === 'denied') return 'denied';
+        if (perm !== 'granted') return 'default';
+      }
+      var reg = await ready_();
+      if (!reg || !reg.pushManager) return 'error';
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyOf_(VAPID) });
+      await W.mwPushSave_(sub);
+      return 'on';
+    } catch (e) { return 'error'; }
+  };
+
+  /* The logged-in customer's own notifications (newest first): { items: [{ id, kind, title, body, createdAt, readAt }], unread, error, ended, saved }.
+     No login = an empty list. No answer in time = the last list kept on this phone for the same mobile number. */
+  W.mwPersonalNotifs_ = async function () {
+    var s = db_(), t = ls_(TOK), m = ls_(MOB), r = null;
+    if (!s || !t) return { items: [], unread: 0, error: null };
+    try {
+      r = await (W.mwNet ? W.mwNet.read(function () { return sb.rpc('customer_get_notifications', { p_token: t, p_limit: 40 }); }, 12000) : s.rpc('customer_get_notifications', { p_token: t, p_limit: 40 }));
+    } catch (e) { r = { data: null, error: e || new Error('no answer') }; }
+    if (r && !r.error && r.data && Array.isArray(r.data.items)) {
+      if (W.mwNet) W.mwNet.save('pnotifs', { m: m, d: r.data });
+      return { items: r.data.items, unread: Number(r.data.unread) || 0, error: null };
+    }
+    if (r && r.error && /SESSION_EXPIRED/.test(String(r.error.message || ''))) return { items: [], unread: 0, error: null, ended: true };
+    var seen = W.mwNet ? W.mwNet.saved('pnotifs') : null;
+    if (seen && seen.d && seen.d.m === m && seen.d.d && Array.isArray(seen.d.d.items)) {
+      var left = seen.d.d.items.filter(function (x) { return !x.readAt; }).length;
+      return { items: seen.d.d.items, unread: left, error: null, saved: true };
+    }
+    return { items: [], unread: 0, error: (r && r.error) || new Error('no list') };
+  };
+
+  /* marks his notifications as read on the server (ids = a list of ids; no ids at all = all of them) */
+  W.mwPersonalRead_ = async function (ids) {
+    var s = db_(), t = ls_(TOK);
+    if (!s || !t) return false;
+    if (ids && !ids.length) return true;
+    try { var r = await s.rpc('customer_mark_notifications_read', { p_token: t, p_ids: ids || null }); return !r.error; } catch (e) { return false; }
+  };
+
+  /* after a Logout / a ended login: nothing of his is kept on this phone */
+  W.mwPushForget_ = function () { del_(NOTE); del_('mwNet.pnotifs'); };
+})();
+</script>
+<!-- MW-PUSH-END -->
 <script>
   const SUPABASE_URL = 'https://lrrqdmmugvizkbjfwneb.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_3zfx8Ne9j2cX7-UmwjY4yg_FRE2xxrP';
@@ -884,7 +1020,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   // ---------------- signed out: login / register / forgot password ----------------
   let ME = null, authTab_ = 'login', homeTab_ = 'order';
   function showAuth_(tab, note) {
-    stopLive_(); closeStatus_(); waAsked_ = false; dueAsked_ = false; document.getElementById('dueModal').classList.remove('show'); document.getElementById('bdayModal').classList.remove('show'); document.getElementById('delModal').classList.remove('show'); closeWaPopup_();
+    stopLive_(); closeStatus_(); notifReset_(); waAsked_ = false; dueAsked_ = false; document.getElementById('dueModal').classList.remove('show'); document.getElementById('bdayModal').classList.remove('show'); document.getElementById('delModal').classList.remove('show'); closeWaPopup_();
     authTab_ = tab;
     show_('acctLoading', false); show_('homeView', false); show_('authView', true);
     show_('viewLogin', tab === 'login'); show_('viewRegister', tab === 'register'); show_('viewForgot', tab === 'forgot');
@@ -1022,12 +1158,12 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     show_('acctLoading', false); show_('authView', false); show_('homeView', true);
     renderHead_(); show_('tempBanner', !!ME.mustChange); showReview_();
     const want = (location.hash || '').replace('#', ''); setTab_(['order', 'bills', 'offers', 'profile'].indexOf(want) >= 0 ? want : 'order');
-    startLive_(); newsOnEnter_(); waPrompt_(); nextPrompt_();
+    startLive_(); newsOnEnter_(); waPrompt_(); nextPrompt_(); notifsOnEnter_(want);
     if (fresh) toast_(ME.pendingCorrection ? 'Registration ho gaya. Hamari team approve karegi.' : (ME.verified ? 'Welcome! Aapka account ban gaya.' : 'Account ban gaya. Hamari team aapko jaldi verify karegi.'));
   }
   function renderHead_() {
     document.getElementById('homeHead').innerHTML = avatarHtml_(false) + '<div style="min-width:0;"><h2>' + escapeHtml(ME.name || 'Customer') + '</h2><p class="a-sub">' + escapeHtml(ME.mobile) + (ME.dsId ? ' · DS ID ' + escapeHtml(ME.dsId) : '') + '</p>' +
-      (ME.verified ? '' : '<span class="badge warn" style="margin-top:6px;">⏳ Verification pending</span>') + dueBadgeHtml_() + '</div>';
+      (ME.verified ? '' : '<span class="badge warn" style="margin-top:6px;">⏳ Verification pending</span>') + dueBadgeHtml_() + '</div>' + bellHtml_();
   }
   // the details he typed differ from our record: the team checks and approves (until then he sees and orders with what he typed)
   function showReview_() {
@@ -1258,7 +1394,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const d = dueAmt_(), n = Number(ME && ME.dueBills) || 0;
     return d > 0.005 ? '<button class="due-badge" id="dueBadge" type="button" onclick="showDueBills_()">💰 Baaki (due): ' + money(d) + ' · ' + n + ' bill' + (n === 1 ? '' : 's') + ' ›</button>' : '';
   }
-  function popupOpen_() { return ['newsModal', 'waModal', 'dueModal', 'bdayModal', 'delModal'].some(function (id) { return document.getElementById(id).classList.contains('show'); }); }
+  function popupOpen_() { return ['newsModal', 'waModal', 'dueModal', 'bdayModal', 'delModal', 'notifModal'].some(function (id) { return document.getElementById(id).classList.contains('show'); }); }
   function nextPrompt_() {
     if (!ME || popupOpen_()) return;
     const due = dueAmt_();
@@ -1360,10 +1496,11 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function startLive_() {
     if (liveTimer_) return;
     liveTimer_ = setInterval(function () { if (document.visibilityState === 'visible') liveCheck_(); }, window.__acctPollMs || 15000);
+    notifTimer_ = setInterval(function () { if (document.visibilityState === 'visible') loadNotifs_(); }, window.__notifPollMs || 60000);       // his notifications: renewed every minute while the page is in front
   }
-  function stopLive_() { if (liveTimer_) { clearInterval(liveTimer_); liveTimer_ = null; } }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && ME) liveCheck_(); });
-  window.addEventListener('focus', function () { if (ME) liveCheck_(); });
+  function stopLive_() { if (liveTimer_) { clearInterval(liveTimer_); liveTimer_ = null; } if (notifTimer_) { clearInterval(notifTimer_); notifTimer_ = null; } }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && ME) { liveCheck_(); loadNotifs_(); } });
+  window.addEventListener('focus', function () { if (ME) { liveCheck_(); loadNotifs_(); } });
   async function liveCheck_() {
     if (!ME || liveBusy_) return; const t = lsGet_(LS_.token); if (!t) return; liveBusy_ = true;
     try {
@@ -1401,6 +1538,149 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function closeNews_() { document.getElementById('newsModal').classList.remove('show'); waPrompt_(); nextPrompt_(); }
   function newsGoBills_() { closeNews_(); setTab_('bills'); }
 
+  // ---------------- notifications: the bell in his header ----------------
+  // HIS OWN notifications (a payment reminder, a birthday wish, an approval, a message from our team: "Aapke liye") come from the database; the common ones (sent to
+  // everybody who has the app) are the same list as on the main page. Opening the bell = he has seen them: they count as read (the NEW tag stays while the list is open).
+  // The phone's own notification (the tray) needs the phone to allow notifications: when it does, this phone is linked to his login by itself - nothing to switch on here.
+  let notifUnread_ = 0, notifList_ = [], notifKnown_ = false, notifBusy_ = false, notifMineUnread_ = 0, notifNewKeys_ = {}, notifTimer_ = null, pushLinked_ = false;
+  const notifSeen_ = {};                                    // his own ones shown on this screen: read at once, before the database has been told
+  function bellHtml_() {
+    return '<button class="a-bell" id="acctBell" type="button" onclick="openNotifs_()" aria-label="Notifications">🔔<span class="a-bell-n" id="acctBellN">' + (notifUnread_ > 0 ? (notifUnread_ > 99 ? '99+' : String(notifUnread_)) : '') + '</span></button>';
+  }
+  function setBell_(n) {
+    notifUnread_ = n; const el = document.getElementById('acctBellN');
+    if (el) el.textContent = n > 0 ? (n > 99 ? '99+' : String(n)) : '';
+  }
+  function commonReadMap_() { try { return JSON.parse(lsGet_('mwReadNotifs') || '{}'); } catch (e) { return {}; } }
+  function markCommonRead_(id) { const m = commonReadMap_(); if (!m[id]) { m[id] = Date.now(); lsSet_('mwReadNotifs', JSON.stringify(m)); } }
+  async function fetchMine_() {
+    try { const p = await mwPersonalNotifs_(); return p && Array.isArray(p.items) ? p : { items: [], unread: 0 }; } catch (e) { return { items: [], unread: 0 }; }
+  }
+  async function fetchCommon_() {
+    let r = null;
+    try { r = await (window.mwNet ? mwNet.read(function () { return sb.rpc('get_recent_notifications', { p_limit: 20 }); }, 12000) : sb.rpc('get_recent_notifications', { p_limit: 20 })); }
+    catch (e) { r = { data: null, error: e || new Error('no answer') }; }
+    if (!r.error && Array.isArray(r.data)) { if (window.mwNet) mwNet.save('notifs', r.data); return r.data; }
+    const seen = window.mwNet ? mwNet.saved('notifs') : null;          // no answer (slow / no internet): the last list kept on this phone
+    return seen && Array.isArray(seen.d) ? seen.d.slice(0, 20) : [];
+  }
+  function notifRows_(mine, common) {
+    const rm = commonReadMap_(), now = Date.now(), DAY = 24 * 60 * 60 * 1000, rows = [];
+    mine.items.forEach(function (x) {
+      const readAt = x.readAt ? (new Date(x.readAt).getTime() || 1) : (notifSeen_[x.id] || 0);
+      rows.push({ key: 'p' + x.id, pid: x.id, mine: true, title: String(x.title || ''), body: String(x.body || ''), at: new Date(x.createdAt).getTime() || 0, readAt: readAt });
+    });
+    common.forEach(function (n) {
+      const readAt = rm[n.id] || 0;
+      if (readAt && now - readAt >= DAY) return;                       // a common one read more than a day ago quietly drops out (as on the main page)
+      rows.push({ key: 'c' + n.id, cid: n.id, mine: false, title: String(n.title || ''), body: String(n.body || ''), at: new Date(n.sent_at).getTime() || 0, readAt: readAt });
+    });
+    return rows;
+  }
+  function isNotifsOpen_() { return document.getElementById('notifModal').classList.contains('show'); }
+  async function loadNotifs_() {
+    if (!ME || notifBusy_) return;
+    notifBusy_ = true;
+    try {
+      const got = await Promise.all([fetchMine_(), fetchCommon_()]);
+      if (!ME) return;                                                // he logged out while it was loading
+      notifList_ = notifRows_(got[0], got[1]);
+      const mineUnread = notifList_.filter(function (r) { return r.mine && !r.readAt; }).length;
+      if (notifKnown_ && mineUnread > notifMineUnread_ && !isNotifsOpen_()) toast_('🔔 Aapke liye naya notification aaya hai');      // one of his own arrived while the page is open
+      notifMineUnread_ = mineUnread; notifKnown_ = true;
+      setBell_(notifList_.filter(function (r) { return !r.readAt; }).length);
+      if (isNotifsOpen_()) drawNotifs_();
+    } catch (e) { /* the next try renews it */ }
+    finally { notifBusy_ = false; }
+  }
+  function markSeen_() {                                              // what is on the screen now has been seen
+    const mine = [], now = Date.now();
+    notifList_.forEach(function (r) {
+      if (r.readAt) return;
+      notifNewKeys_[r.key] = true; r.readAt = now;
+      if (r.mine) { notifSeen_[r.pid] = now; mine.push(r.pid); } else markCommonRead_(r.cid);
+    });
+    notifMineUnread_ = 0; setBell_(0);
+    if (mine.length && window.mwPersonalRead_) mwPersonalRead_(mine);
+  }
+  function notifRowHtml_(r, isNew) {
+    const when = r.at ? new Date(r.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) : '';
+    return '<div class="n-row ' + (isNew ? 'n-new' : 'n-old') + '" data-nid="' + escapeHtml(r.key) + '"><div class="n-top"><b>' + escapeHtml(r.title) + '</b><span class="n-tags">' +
+      (r.mine ? '<span class="n-tag">Aapke liye</span>' : '') + (isNew ? '<span class="n-tag n-nw">NEW</span>' : '') + '</span></div>' +
+      '<div class="n-text">' + escapeHtml(r.body) + '</div><div class="n-date">' + escapeHtml(when) + '</div></div>';
+  }
+  function drawNotifs_() {
+    const box = document.getElementById('notifBody');
+    if (!notifKnown_) { box.innerHTML = '<div class="empty">Loading…</div>'; return; }
+    markSeen_();
+    if (!notifList_.length) { box.innerHTML = '<div class="empty">Abhi koi notification nahi hai.</div>'; return; }
+    const sorted = notifList_.slice().sort(function (a, b) { return b.at - a.at; });
+    const fresh = sorted.filter(function (r) { return notifNewKeys_[r.key]; }), old = sorted.filter(function (r) { return !notifNewKeys_[r.key]; });
+    box.innerHTML = fresh.map(function (r) { return notifRowHtml_(r, true); }).join('') +
+      (old.length ? (fresh.length ? '<p class="n-sec">Earlier</p>' : '') + old.map(function (r) { return notifRowHtml_(r, false); }).join('') : '');
+  }
+  function openNotifs_() {
+    notifNewKeys_ = {};
+    document.getElementById('notifModal').classList.add('show');
+    drawNotifs_(); renderPush_(); loadNotifs_();
+  }
+  function closeNotifs_() { document.getElementById('notifModal').classList.remove('show'); nextPrompt_(); }
+  function notifReset_() {                                            // logged out / the login ended: nothing of his stays on the screen or on this phone
+    notifList_ = []; notifUnread_ = 0; notifKnown_ = false; notifMineUnread_ = 0; notifNewKeys_ = {}; pushLinked_ = false;
+    Object.keys(notifSeen_).forEach(function (k) { delete notifSeen_[k]; });
+    const m = document.getElementById('notifModal'); if (m) m.classList.remove('show');
+    if (window.mwPushForget_) mwPushForget_();
+  }
+  function clearHash_() { try { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* the address stays as it is */ } }
+  // he is inside: his notifications are fetched, a phone that already allows notifications is linked to his login by itself, the login is asked to be kept on this phone for good
+  function notifsOnEnter_(want) {
+    loadNotifs_(); renderPush_(); autoPush_();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* the browser decides */ }
+    if (want === 'notifs') { clearHash_(); if (!popupOpen_()) openNotifs_(); }                    // a tap on the phone's notification opens this page with #notifs
+  }
+  window.addEventListener('hashchange', function () { if (ME && location.hash === '#notifs') { clearHash_(); if (!popupOpen_()) openNotifs_(); } });
+
+  // ---------------- the phone's own notifications (the tray): allowed on the phone = linked to his login ----------------
+  function pushSupported_() { try { return ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator); } catch (e) { return false; } }
+  function pushPerm_() { try { return pushSupported_() ? Notification.permission : 'unsupported'; } catch (e) { return 'unsupported'; } }
+  function pushSnoozed_() { return Date.now() < (Number(lsGet_('mwPushSnooze')) || 0); }
+  function renderPush_() {
+    const p = pushPerm_(), txt = document.getElementById('pushText'), btn = document.getElementById('pushBtn');
+    let t = '', label = '🔔 Phone notification chalu karo', showBtn = false;
+    if (p === 'unsupported') t = 'Is phone / browser me notification support nahi hai. iPhone par pehle is app ko Home Screen par add karo.';
+    else if (p === 'denied') t = 'Notification band hai. Chalu karne ke liye phone ki Settings me Mahakal Wellness ki Notifications ON karo, phir yahan wapas aao.';
+    else if (p === 'granted' && pushLinked_) t = '✓ Chalu hai. Aapke payment reminder, birthday wish aur hamari team ke message is phone ki notification me bhi aayenge.';
+    else if (p === 'granted') { t = 'Notification allow hai, par ye phone abhi aapke login se juda nahi. Internet chalu karke dobara koshish karo.'; label = '🔄 Dobara jodo'; showBtn = true; }
+    else { t = 'Chalu karoge to payment reminder, birthday wish aur hamari team ke message phone ki notification me bhi aayenge. Ek baar Allow dabana hoga.'; showBtn = true; }
+    if (txt) txt.textContent = t;
+    if (btn) { btn.textContent = label; btn.style.display = showBtn ? 'block' : 'none'; }
+    show_('pushBanner', !!ME && p === 'default' && !pushSnoozed_());
+    show_('notifPushBox', !!ME && p === 'default');
+  }
+  async function autoPush_() {
+    try {
+      if (!window.mwPushSync_ || !window.mwPushEnable_ || !pushSupported_()) return;
+      if (Notification.permission !== 'granted') { renderPush_(); return; }
+      pushLinked_ = await mwPushSync_(true);                          // already a push address on this phone: linked to his login
+      if (!pushLinked_) pushLinked_ = (await mwPushEnable_(false)) === 'on' && (await mwPushSync_(false));       // none yet (storage was cleared): a new one is made and linked - the phone asks nothing
+    } catch (e) { pushLinked_ = false; }
+    renderPush_();
+  }
+  async function enablePush_() {
+    const btn = document.getElementById('pushBtn'), err = document.getElementById('pushError'); err.textContent = '';
+    if (!window.mwPushEnable_) return;
+    if (btn) btn.disabled = true;
+    try {
+      const r = await mwPushEnable_(true);                            // the phone's own "Allow notifications?" question comes now (only when it has not been asked yet)
+      if (r === 'on') {
+        pushLinked_ = await mwPushSync_(false);                       // the push address was just linked by mwPushEnable_ (noted on the phone): no second question to the database unless that one failed
+        if (pushLinked_) toast_('Phone notification chalu ho gayi'); else err.textContent = 'Chalu ho gayi, par login se jud nahi payi. Internet check karke dobara koshish karo.';
+      } else if (r === 'error') err.textContent = 'Abhi chalu nahi ho payi. Internet check karke dobara koshish karo.';
+    } catch (e) { err.textContent = 'Abhi chalu nahi ho payi. Internet check karke dobara koshish karo.'; }
+    finally { if (btn) btn.disabled = false; renderPush_(); }
+  }
+  function snoozePush_() { lsSet_('mwPushSnooze', String(Date.now() + 14 * 24 * 60 * 60 * 1000)); renderPush_(); }
+
   // ---------------- start: a login that is still valid goes straight in (no login again and again) ----------------
   async function boot_() {
     const t = lsGet_(LS_.token);
@@ -1409,7 +1689,8 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       const { data, error } = await (window.mwNet ? mwNet.read(function () { return sb.rpc('customer_me', { p_token: t }); }, 12000) : sb.rpc('customer_me', { p_token: t }));      // no answer within 12 s = the "Network nahi mila" card below
       if (error) throw error;
       if (data && data.valid) { ME = data.profile; lsSet_(LS_.name, ME.name || ''); lsSet_(LS_.mobile, ME.mobile || ''); enterHome_(false); }
-      else sessionEnded_('Aapka login khatam ho gaya — phir se login karo.');
+      else if (data && data.valid === false) sessionEnded_('Aapka login khatam ho gaya — phir se login karo.');      // only the database saying "this login has ended" ends it
+      else throw new Error('no answer');                                                                           // an empty answer is no answer: his login stays (the "Network nahi mila" card below)
     } catch (e) {
       show_('acctLoading', false);
       document.getElementById('acct').insertAdjacentHTML('beforeend', '<div class="card" id="acctOffline"><p class="hint" style="margin-bottom:12px;">Network nahi mila. Aapka login safe hai - internet chalu karke dobara koshish karo.</p><button class="btn btn-gold" type="button" onclick="document.getElementById(\'acctOffline\').remove(); show_(\'acctLoading\', true); boot_();">Try again</button></div>');

@@ -1,10 +1,10 @@
 // Supabase Edge Function: send-push
-// Sends a web push notification to every subscribed device.
-// Deploy via Supabase Dashboard → Edge Functions → Create a new function
-// named "send-push" → paste this file's content → Deploy.
-// Also set two secrets first (Edge Functions → Manage secrets):
-//   VAPID_PUBLIC_KEY  = BF8D3xu3flEF0NiA6DEQhOtYSe19SwHnlUBNI4wjgA9-kZn9PeUyfl8iFvMEBwVyJLUhedzyqBQ4xW1g_dCiLFQ
-//   VAPID_PRIVATE_KEY = YrQVEeBRQEfwtqybAC4YefH5uQL-Y3HPMl5DTHzcg8o
+// Sends the COMMON web push notification (the admin's "Send Push Notification") to every subscribed device.
+// (Personal notifications for one customer go through the separate "push-outbox" function.)
+// Deploy via Supabase Dashboard -> Edge Functions -> "send-push" -> paste this file's content -> Deploy
+// (keep "Verify JWT" ON for this one).
+// Two secrets must exist first (Edge Functions -> Manage secrets): VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY.
+// The keys themselves are NOT written in this file on purpose.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3";
@@ -14,7 +14,8 @@ const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const VAPID_PUBLIC_KEY = Deno.env.get("VAPID_PUBLIC_KEY")!;
 const VAPID_PRIVATE_KEY = Deno.env.get("VAPID_PRIVATE_KEY")!;
 
-webpush.setVapidDetails("mailto:contact@mahakalwellness.example", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+// The "subject" must be a real https: or mailto: address (the old ".example" one is refused by Apple's push service).
+webpush.setVapidDetails("https://www.awplmahakalwellness.com", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
 Deno.serve(async (req) => {
   const corsHeaders = {
@@ -33,6 +34,8 @@ Deno.serve(async (req) => {
     const { data: subs, error } = await supabase.from("push_subscriptions").select("*");
     if (error) throw error;
 
+    await supabase.from("sent_notifications").insert({ title, body });
+
     const payload = JSON.stringify({ title, body });
     let sent = 0, failed = 0;
 
@@ -42,7 +45,9 @@ Deno.serve(async (req) => {
         keys: { p256dh: sub.p256dh_key, auth: sub.auth_key },
       };
       try {
-        await webpush.sendNotification(pushSubscription, payload);
+        // "high" urgency + one day to live: the phone shows it at once even when it is asleep, and a phone that is
+        // switched off still gets it when it comes back within a day.
+        await webpush.sendNotification(pushSubscription, payload, { TTL: 86400, urgency: "high", timeout: 15000 });
         sent++;
       } catch (err) {
         failed++;
