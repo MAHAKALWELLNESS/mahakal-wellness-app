@@ -429,7 +429,10 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
     html.nl .fn:not(.on) .bdg{background:#5B3FE0;} html.nl .fn.on .bdg{color:#3A2BB0;}
     html.nl .pl-add{border:2px solid #C9C3FF; border-radius:12px; color:#4B3FD0; background:linear-gradient(180deg,#FFFFFF,#F1EFFF); box-shadow:0 3px 0 #D6D1FF; font-weight:800;}
     html.nl .pl-row{border-bottom:1px dashed #D8D3FF;}
-    html.nl details.fold{border:2px solid #DAD6FF; border-radius:16px; background:#FBFAFF;}
+    html.nl details.fold, html.nl .bo-sec{border:2px solid #DAD6FF; border-radius:16px; background:#FBFAFF;}
+    html.nl .bo-sec-h b{color:#2B1F8F;} html.nl .bo-tag{background:#EEEAFF;} html.nl .bo-sum{border:2px solid #CFC6FF; border-radius:16px; background:#F3F0FF;}
+    html.nl .bo-sum-r span{color:#4B3FD0;} html.nl .bo-sum-r b{color:#2B1F8F;} html.nl .bo-sum-r + .bo-sum-r span{color:#0B7A4B;} html.nl .bo-sum-r + .bo-sum-r b{color:#07613B;}
+    html.nl .bo-sum-r + .bo-sum-r{border-top-color:#D3CCFF;} html.nl .bo-foot{background:linear-gradient(180deg,rgba(248,246,255,0) 0,#F8F6FF 12px);} html.nl.kb-open .bo-foot{background:none;}
     html.nl details.fold > summary{color:#4B3FD0;} html.nl details.fold[open] > summary{border-bottom-color:#DAD6FF;}
     html.nl .hc{box-shadow:0 10px 24px rgba(82,64,230,.14);}
     html.nl .hc-b{color:#4B3FD0;} html.nl .hc-b.del{color:var(--danger);} html.nl .hc-b.armed{color:#fff;}
@@ -530,10 +533,7 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .sumbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(80px + env(safe-area-inset-bottom, 0px)); width:calc(100% - 16px); max-width:500px; z-index:44; padding:10px 12px 12px; background:#fff; border:2px solid var(--line); border-radius:24px; box-shadow:0 10px 28px rgba(60,50,150,.28);}
   html.kb-open .sumbar{display:none;}
   .sb-cap{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 10px; margin:0 4px 8px; font-size:12px; font-weight:700; color:var(--ink-faint);}
-  .sb-pay{white-space:nowrap;}
-  .sb-pay span{font-size:10.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;}
-  .sb-pay b{margin-left:5px; font-size:14px; font-weight:800; color:var(--green-900);}
-  html[lang="hi"] .sb-cap{font-size:12.5px;} html[lang="hi"] .sb-pay span{font-size:12px;}
+  html[lang="hi"] .sb-cap{font-size:12.5px;}
   .sb-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
   .sb-t{min-width:0; margin:0; padding:9px 12px 10px; border:2px solid; border-radius:16px; text-align:left; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .sb-t:active{transform:scale(.985);}
@@ -589,18 +589,29 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .sx-empty{padding:18px 4px; text-align:center; font-size:13px; font-weight:600; color:var(--ink-soft);}
   .sx-done{margin:0 0 8px; padding:10px 12px; border-radius:12px; background:#E5F8EE; color:#0B7A4B; font-size:13.5px; font-weight:800; text-align:center;}
 
-  /* Billing Options: the optional UPI QR */
-  .upi-box{margin:2px 0 12px; padding:10px 12px 11px; border:1.5px dashed var(--line); border-radius:12px; background:rgba(255,255,255,.6);}
-  .sw{position:relative; display:flex; align-items:center; gap:10px; margin:0; font-size:13.5px; font-weight:800; color:var(--green-900); cursor:pointer;}
-  .sw input{position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none;}
-  .sw-ui{flex:none; position:relative; width:46px; height:26px; border-radius:999px; background:#C9CFCB; transition:background .15s;}
-  .sw-ui::after{content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform .15s;}
-  .sw input:checked + .sw-ui{background:#0F9D6B;}
-  .sw input:checked + .sw-ui::after{transform:translateX(20px);}
-  .sw input:focus-visible + .sw-ui{outline:3px solid rgba(91,63,224,.35); outline-offset:2px;}
-  .upi-box .field{margin:10px 0 0;}
-  .upi-hint{margin:8px 0 0 !important; font-size:12px; line-height:1.4;}
+  /* Billing Options: what this bill type comes to, the optional details (shop / leader name, mobile, estimate no.), the optional payment QR, and the always-visible Download / Share bar */
+  .bo-sum{margin:2px 0 12px; padding:10px 14px; border:1.5px solid #D6E3FF; border-radius:14px; background:#F3F7FF;}
+  .bo-sum-r{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+  .bo-sum-r + .bo-sum-r{margin-top:4px; padding-top:5px; border-top:1px dashed #C9D8F7;}
+  .bo-sum-r span{font-size:11.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#1D4ED8;}
+  .bo-sum-r span em{font-style:normal; font-weight:700; letter-spacing:.2px; text-transform:none;}
+  .bo-sum-r b{font-size:17px; font-weight:800; color:#1E3A8A; white-space:nowrap;}
+  .bo-sum-r + .bo-sum-r span{color:#0B7A4B;} .bo-sum-r + .bo-sum-r b{font-size:14.5px; color:#07613B;}
+  .bo-sec{margin:0 0 12px; padding:12px 12px 4px; border:1.5px solid var(--line); border-radius:14px; background:#fff;}
+  .bo-sec-h{display:flex; align-items:center; gap:8px; margin:0 0 4px;}
+  .bo-sec-h b{font-size:14px; font-weight:800; color:var(--green-900);}
+  .bo-tag{padding:2px 9px; border-radius:999px; background:#EEF2FF; color:#4B3FD0; font-size:10.5px; font-weight:800; letter-spacing:.4px; text-transform:uppercase;}
+  .bo-sec-d{margin:0 0 10px !important; font-size:12px; line-height:1.4;}
+  .bo-sec .field{margin-bottom:11px;}
+  .bo-sec .field label{font-size:12px; font-weight:800; letter-spacing:.2px; color:var(--ink-soft);}
+  .fh{margin:5px 0 0 !important; font-size:11.5px; line-height:1.4;}
+  .upi-hint{margin:-3px 0 10px !important; font-size:12px; line-height:1.4;}
   .upi-hint.ok{color:#0B7A4B;} .upi-hint.bad{color:var(--danger);}
+  #upiBox{margin-bottom:6px;}
+  .bo-foot{position:sticky; bottom:0; z-index:3; margin:0 -16px; padding:12px 16px 10px; background:linear-gradient(180deg,rgba(255,255,255,0) 0,#fff 12px);}
+  .bo-foot .bo-acts{margin:0;}
+  html.kb-open .bo-foot{position:static; margin:0; padding:2px 0 10px; background:none;}
+  @media (max-width:359px){ .bo-sec .row2{grid-template-columns:1fr;} }
 
   /* the digital estimate (what the preview shows first) */
   .iv2{background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 4px 18px rgba(61,47,181,.14); font-family:'Inter',sans-serif; color:#1F2937;}
@@ -671,7 +682,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 (function () {
   'use strict';
   var W = window, D = document, root = D.documentElement, KEY = 'mwLang', SVGNS = 'http://www.w3.org/2000/svg';
-  var RAW = {"Enter qty":"मात्रा लिखें","Quantity likho (1 ya zyada)":"मात्रा लिखें (1 या ज़्यादा)","Aapka bill abhi khali hai":"आपका बिल अभी खाली है","Aapki list taiyaar ho rahi hai":"आपकी लिस्ट तैयार हो रही है","Abhi ki list replace ho jayegi — Edit dobara dabao":"अभी की लिस्ट रिप्लेस हो जाएगी — बदलें दोबारा दबाएं","Abhi koi bill nahi hai":"अभी कोई बिल नहीं है","Action":"एक्शन","Add":"जोड़ें","Add the product to the list":"प्रोडक्ट को लिस्ट में जोड़ें","Add {0}":"{0} जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Back / Edit":"वापस / बदलें","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill Preview":"बिल प्रीव्यू","Bill bahut lambi hai — PDF se bhej rahe hain":"बिल बहुत लंबा है — PDF से भेज रहे हैं","Bill edit ke liye khul gayi":"बिल बदलने के लिए खुल गया","Bill edit ke liye khul gayi — {0#} item ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill edit ke liye khul gayi — {0#} items ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill hata di":"बिल हटा दिया","Bill ka type chuno aur PDF preview dekho":"बिल का टाइप चुनें और PDF प्रीव्यू देखें","Bill seedha {0#} ko jayegi. Jo app aapke phone me hai wahi chuno.":"बिल सीधे {0} को जाएगा। जो ऐप आपके फोन में है वही चुनें।","Bill type":"बिल का टाइप","Bill view":"बिल व्यू","Billing Options":"बिलिंग ऑप्शन","Book Hall":"हॉल बुक करें","Business wala app":"बिज़नेस वाला ऐप","Calculator":"कैलकुलेटर","Calculator, product list and history":"कैलकुलेटर, प्रोडक्ट लिस्ट और हिस्ट्री","Cancel":"रद्द करें","Cash":"कैश","Chune hue products ({0#})":"चुने हुए प्रोडक्ट्स ({0})","Clear":"साफ करें","Clear List":"लिस्ट साफ करें","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not update":"अपडेट नहीं हो पाया","Customer details":"कस्टमर की जानकारी","Customer ka naam likho":"कस्टमर का नाम लिखें","DISCOUNT":"डिस्काउंट","DISCOUNT BILL":"डिस्काउंट बिल","DP BILL":"DP बिल","DP Price Bill (Distributor":"DP प्राइस बिल (डिस्ट्रीब्यूटर","DS / customer ID":"DS / कस्टमर ID","Date":"तारीख","Decrease quantity":"मात्रा घटाएं","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delete this bill":"यह बिल हटाएं","Digital Invoice":"डिजिटल इनवॉइस","Discount amount (₹ mein":"डिस्काउंट की राशि (₹ में","Done":"हो गया","Download Bill":"बिल डाउनलोड करें","Download PDF":"PDF डाउनलोड करें","Download this bill":"यह बिल डाउनलोड करें","Edit":"बदलें","Edit this bill":"यह बिल बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","GRAND TOTAL":"कुल राशि","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","History":"हिस्ट्री","History save nahi ho payi — phone me jagah kam hai":"हिस्ट्री सेव नहीं हो पाई — फोन में जगह कम है","History, {0#} bill":"हिस्ट्री, {0} बिल","History, {0#} bills":"हिस्ट्री, {0} बिल","Home":"होम","ID number":"ID नंबर","ID number aur remark (optional":"ID नंबर और रिमार्क (ज़रूरी नहीं","Increase quantity":"मात्रा बढ़ाएं","Is phone me seedha share nahi ho sakta — PDF download ho gayi":"इस फोन में सीधे शेयर नहीं हो सकता — PDF डाउनलोड हो गई","Items Count":"आइटम","Kaun sa WhatsApp":"कौन सा WhatsApp","List nahi aayi — internet check karo":"लिस्ट नहीं आई — इंटरनेट चेक करें","List pehle se khali hai":"लिस्ट पहले से खाली है","Live billing":"लाइव बिलिंग","Loading":"लोड हो रहा है","Loading the product list":"प्रोडक्ट लिस्ट लोड हो रही है","MRP BILL":"MRP बिल","MRP Price Bill (Customer":"MRP प्राइस बिल (कस्टमर","MRP with Custom Discount":"MRP के साथ अपना डिस्काउंट","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Matching products":"मिलते-जुलते प्रोडक्ट्स","Maximum amount: {0}":"ज़्यादा से ज़्यादा राशि: {0}","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Naam ya code":"नाम या कोड","Name":"नाम","Name / naam":"नाम","Nayi bill ready":"नया बिल तैयार","Next":"आगे","No":"नहीं","No products found for \"{0}\".":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला।","Normal WhatsApp":"नॉर्मल WhatsApp","OK":"ठीक है","Offline":"ऑफलाइन","Online":"ऑनलाइन","PDF File View":"PDF फाइल व्यू","PDF ban rahi hai":"PDF बन रही है","PDF bhejo / doosre app se (Share":"PDF भेजें / दूसरे ऐप से (शेयर","PDF download ho gayi · {0}":"PDF डाउनलोड हो गई · {0}","PDF nahi ban payi — dobara try karo":"PDF नहीं बन पाई — दोबारा कोशिश करें","Password":"पासवर्ड","Pehle preview dekho":"पहले प्रीव्यू देखें","Pehle product ka naam ya code likho":"पहले प्रोडक्ट का नाम या कोड लिखें","Pehle products jodo":"पहले प्रोडक्ट्स जोड़ें","Pehle products jodo, phir bill banao":"पहले प्रोडक्ट्स जोड़ें, फिर बिल बनाएं","Please wait":"कृपया रुकें","Points":"पॉइंट्स","Price list update ho gayi":"प्राइस लिस्ट अपडेट हो गई","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product Calculator — Mahakal Wellness":"प्रोडक्ट कैलकुलेटर — महाकाल वेलनेस","Product List":"प्रोडक्ट लिस्ट","Product list":"प्रोडक्ट लिस्ट","Product list ({0#} of {1#})":"प्रोडक्ट लिस्ट ({1} में से {0})","Product list ({0#})":"प्रोडक्ट लिस्ट ({0})","Product name":"प्रोडक्ट का नाम","Products":"प्रोडक्ट्स","Purane bills":"पुराने बिल","Purchase Product":"प्रोडक्ट खरीदें","Qty":"मात्रा","Quantity":"मात्रा","Quantity of {0}":"{0} की मात्रा","Quantity to add":"जोड़ने की मात्रा","RETAIL":"रिटेल","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Remark":"रिमार्क","Remove":"हटाएं","Remove {0}":"{0} हटाएं","Replace":"रिप्लेस करें","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search by name or code":"नाम या कोड से खोजें","Search products by code or name":"कोड या नाम से प्रोडक्ट खोजें","Search the product list":"प्रोडक्ट लिस्ट में खोजें","Seedha share karo":"सीधे शेयर करें","Share":"शेयर","Share this bill":"यह बिल शेयर करें","Shop / business name":"शॉप / बिज़नेस का नाम","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Showing the first {0#} of {1#} — type more to narrow down.":"{1} में से पहले {0} दिख रहे हैं — और टाइप करके छांटें।","Submit":"सबमिट करें","Tap again: sab saaf":"दोबारा टैप करें: सब साफ","These prices were saved {0#} days ago and may have changed. Connect to the internet once to get the latest prices.":"ये प्राइस {0} दिन पहले सेव हुए थे और बदल गए हो सकते हैं। नए प्राइस पाने के लिए एक बार इंटरनेट से कनेक्ट करें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total DP price":"कुल DP प्राइस","Total MRP price":"कुल MRP प्राइस","Total SP":"कुल SP","Total points (SP":"कुल पॉइंट्स (SP","Try again":"दोबारा कोशिश करें","Update nahi ho paya — saved list chal rahi hai":"अपडेट नहीं हो पाया — सेव की हुई लिस्ट चल रही है","View this bill":"यह बिल देखें","WELCOME":"स्वागत है","Walk-in Customer":"वॉक-इन कस्टमर","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp / Share":"WhatsApp / शेयर","WhatsApp par seedha share karo":"WhatsApp पर सीधे शेयर करें","Ye products abhi price list me nahi hain":"ये प्रोडक्ट्स अभी प्राइस लिस्ट में नहीं हैं","Yes":"हां","Your details":"आपकी जानकारी","Your mobile":"आपका मोबाइल","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","e.g. delivery on Friday":"जैसे: शुक्रवार को डिलीवरी","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} bill":"{0} बिल","{0#} bills":"{0} बिल","{0#} item":"{0} आइटम","{0#} item hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} items":"{0} आइटम","{0#} items hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} product price list me nahi mile":"{0} प्रोडक्ट प्राइस लिस्ट में नहीं मिला","{0#} products":"{0} प्रोडक्ट्स","{0#} products price list me nahi mile":"{0} प्रोडक्ट्स प्राइस लिस्ट में नहीं मिले","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Bill download ya share karte hi wo yahan save ho jayegi (sirf is phone me).":"बिल डाउनलोड या शेयर करते ही वह यहां सेव हो जाएगा (सिर्फ इसी फोन में)।","~Bill no.":"बिल नंबर","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Jo app aapke phone me hai wahi chuno. Dono hain to jisse bhejna ho.":"जो ऐप आपके फोन में है वही चुनें। दोनों हों तो जिससे भेजना हो उसे चुनें।","~MRP":"MRP","~Mobile / मोबाइल":"मोबाइल","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~PDF nahi ban payi. Digital Invoice dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल इनवॉइस देखें या दोबारा कोशिश करें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Price list load hote hi list yahan dikhegi.":"प्राइस लिस्ट लोड होते ही लिस्ट यहां दिखेगी।","~SP":"SP","~SP, Total SP, MRP aur DP price ki poori jaankari.":"SP, कुल SP, MRP और DP प्राइस की पूरी जानकारी।","~Shop naam, mobile aur bill no.":"शॉप का नाम, मोबाइल और बिल नंबर","~Sirf MRP rate par based retail bill.":"सिर्फ MRP रेट पर बना रिटेल बिल।","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The product list could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट लिस्ट लोड नहीं हो पाई। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~The product list is not loaded yet.":"प्रोडक्ट लिस्ट अभी लोड नहीं हुई है।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Upar search bar se product jodo.":"ऊपर सर्च बार से प्रोडक्ट जोड़ें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no price list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्राइस लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से कनेक्ट करें।","✓ {0#} product Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट लिस्ट में जुड़ गया","✓ {0#} products Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट्स लिस्ट में जुड़ गए","Customer jodo (optional":"कस्टमर जोड़ें (ज़रूरी नहीं","Voice search":"बोलकर खोजें","Stop listening":"सुनना बंद करें","Baar-baar wale":"बार-बार वाले","SP target set karo":"SP टारगेट सेट करें","SP target":"SP टारगेट","Custom":"अपना","Kitne SP":"कितने SP","Set":"सेट करें","Remove SP target":"SP टारगेट हटाएं","Products suggest karo":"प्रोडक्ट्स सुझाएं","{0#} SP aur chahiye":"{0} SP और चाहिए","Target pura":"टारगेट पूरा","SP target pura":"SP टारगेट पूरा","SP target 1 se zyada likho":"SP टारगेट 1 से ज़्यादा लिखें","Hisaab":"हिसाब","SP target ke liye products":"SP टारगेट के लिए प्रोडक्ट्स","~Ek product se ye pura nahi hota — products jodte jao.":"एक प्रोडक्ट से यह पूरा नहीं होता — प्रोडक्ट्स जोड़ते जाएं।","Customer pays":"कस्टमर देगा","Total MRP":"कुल MRP","Retail Profit":"रिटेल प्रॉफिट","Total Retail Profit":"कुल रिटेल प्रॉफिट","~Retail Profit = Total MRP − Total DP. Percentage Total MRP par nikala gaya hai.":"रिटेल प्रॉफिट = कुल MRP − कुल DP। प्रतिशत कुल MRP पर निकाला गया है।","~Retail Profit se kam discount dene ke liye.":"रिटेल प्रॉफिट से कम डिस्काउंट देने के लिए।","Is bill me discount nahi de sakte (Retail Profit ₹0 hai":"इस बिल में डिस्काउंट नहीं दे सकते (रिटेल प्रॉफिट ₹0 है","Discount Retail Profit ({0}) se zyada nahi ho sakta":"डिस्काउंट रिटेल प्रॉफिट ({0}) से ज़्यादा नहीं हो सकता","After discount":"डिस्काउंट के बाद","DP total":"DP कुल","{0#} qty":"{0} नग","Bill banao":"बिल बनाओ","Estimate ka type chuno aur PDF preview dekho":"अनुमान (Estimate) का टाइप चुनें और PDF प्रीव्यू देखें","DP Estimate (Distributor":"DP अनुमान (डिस्ट्रीब्यूटर","MRP Estimate (Customer":"MRP अनुमान (कस्टमर","~Sirf MRP rate par based retail estimate.":"सिर्फ MRP रेट पर बना रिटेल अनुमान।","~Shop naam, mobile, estimate no. aur UPI":"शॉप का नाम, मोबाइल, अनुमान नंबर और UPI","~Estimate no.":"अनुमान नंबर","UPI QR lagao (optional":"UPI QR लगाएं (ज़रूरी नहीं","Your UPI ID":"आपका UPI ID","~Customer ke estimate par aapka UPI QR chhap jayega. UPI ID sirf aapke phone me rehti hai.":"कस्टमर के अनुमान पर आपका UPI QR छप जाएगा। UPI ID सिर्फ आपके फोन में रहती है।","~DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).":"DP अनुमान में QR नहीं लगता (वह आपका अंदर का हिसाब है)।","~Apna UPI ID likho (jaise name@bank).":"अपना UPI ID लिखें (जैसे name@bank)।","~UPI ID sahi nahi lag raha (jaise name@bank).":"UPI ID सही नहीं लग रहा (जैसे name@bank)।","~QR ke liye upar Shop / business name likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.":"QR के लिए ऊपर शॉप / बिज़नेस का नाम लिखें — कस्टमर को दिखना चाहिए कि वह किसे पे कर रहा है।","~✓ QR taiyaar. Bhejne se pehle UPI app me naam check kar lo.":"✓ QR तैयार। भेजने से पहले UPI ऐप में नाम चेक कर लें।","Estimate Preview":"अनुमान प्रीव्यू","Digital Estimate":"डिजिटल अनुमान","DP ESTIMATE":"DP अनुमान","MRP ESTIMATE":"MRP अनुमान","DISCOUNT ESTIMATE":"डिस्काउंट अनुमान","~PDF nahi ban payi. Digital Estimate dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल अनुमान देखें या दोबारा कोशिश करें।","ESTIMATED TOTAL":"अनुमानित कुल","Is browser me voice nahi chalti — type karke likho":"इस ब्राउज़र में वॉइस नहीं चलती — टाइप करके लिखें","Mic ki permission nahi mili — settings me Microphone allow karo":"माइक की अनुमति नहीं मिली — सेटिंग्स में माइक्रोफोन की अनुमति दें","Kuch sunai nahi diya — dobara bolo":"कुछ सुनाई नहीं दिया — दोबारा बोलें","Mic nahi mila — phone ka mic check karo":"माइक नहीं मिला — फोन का माइक चेक करें","Voice ke liye internet chahiye":"वॉइस के लिए इंटरनेट चाहिए","Voice me dikkat aayi — type karke likho":"वॉइस में दिक्कत आई — टाइप करके लिखें","Mic shuru nahi ho paya — dobara try karo":"माइक शुरू नहीं हो पाया — दोबारा कोशिश करें"};
+  var RAW = {"Enter qty":"मात्रा लिखें","Quantity likho (1 ya zyada)":"मात्रा लिखें (1 या ज़्यादा)","Aapka bill abhi khali hai":"आपका बिल अभी खाली है","Aapki list taiyaar ho rahi hai":"आपकी लिस्ट तैयार हो रही है","Abhi ki list replace ho jayegi — Edit dobara dabao":"अभी की लिस्ट रिप्लेस हो जाएगी — बदलें दोबारा दबाएं","Abhi koi bill nahi hai":"अभी कोई बिल नहीं है","Action":"एक्शन","Add":"जोड़ें","Add the product to the list":"प्रोडक्ट को लिस्ट में जोड़ें","Add {0}":"{0} जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Back / Edit":"वापस / बदलें","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Bill Preview":"बिल प्रीव्यू","Bill bahut lambi hai — PDF se bhej rahe hain":"बिल बहुत लंबा है — PDF से भेज रहे हैं","Bill edit ke liye khul gayi":"बिल बदलने के लिए खुल गया","Bill edit ke liye khul gayi — {0#} item ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill edit ke liye khul gayi — {0#} items ab price list me nahi hain":"बिल बदलने के लिए खुल गया — {0} आइटम अब प्राइस लिस्ट में नहीं हैं","Bill hata di":"बिल हटा दिया","Bill ka type chuno aur PDF preview dekho":"बिल का टाइप चुनें और PDF प्रीव्यू देखें","Bill seedha {0#} ko jayegi. Jo app aapke phone me hai wahi chuno.":"बिल सीधे {0} को जाएगा। जो ऐप आपके फोन में है वही चुनें।","Bill type":"बिल का टाइप","Bill view":"बिल व्यू","Billing Options":"बिलिंग ऑप्शन","Book Hall":"हॉल बुक करें","Business wala app":"बिज़नेस वाला ऐप","Calculator":"कैलकुलेटर","Calculator, product list and history":"कैलकुलेटर, प्रोडक्ट लिस्ट और हिस्ट्री","Cancel":"रद्द करें","Cash":"कैश","Chune hue products ({0#})":"चुने हुए प्रोडक्ट्स ({0})","Clear":"साफ करें","Clear List":"लिस्ट साफ करें","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not update":"अपडेट नहीं हो पाया","Customer details":"कस्टमर की जानकारी","Customer ka naam likho":"कस्टमर का नाम लिखें","DISCOUNT":"डिस्काउंट","DISCOUNT BILL":"डिस्काउंट बिल","DP BILL":"DP बिल","DP Price Bill (Distributor":"DP प्राइस बिल (डिस्ट्रीब्यूटर","DS / customer ID":"DS / कस्टमर ID","Date":"तारीख","Decrease quantity":"मात्रा घटाएं","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Delete this bill":"यह बिल हटाएं","Digital Invoice":"डिजिटल इनवॉइस","Discount amount (₹ mein":"डिस्काउंट की राशि (₹ में","Done":"हो गया","Download Bill":"बिल डाउनलोड करें","Download PDF":"PDF डाउनलोड करें","Download this bill":"यह बिल डाउनलोड करें","Edit":"बदलें","Edit this bill":"यह बिल बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","GRAND TOTAL":"कुल राशि","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","History":"हिस्ट्री","History save nahi ho payi — phone me jagah kam hai":"हिस्ट्री सेव नहीं हो पाई — फोन में जगह कम है","History, {0#} bill":"हिस्ट्री, {0} बिल","History, {0#} bills":"हिस्ट्री, {0} बिल","Home":"होम","ID number":"ID नंबर","ID number aur remark (optional":"ID नंबर और रिमार्क (ज़रूरी नहीं","Increase quantity":"मात्रा बढ़ाएं","Is phone me seedha share nahi ho sakta — PDF download ho gayi":"इस फोन में सीधे शेयर नहीं हो सकता — PDF डाउनलोड हो गई","Items Count":"आइटम","Kaun sa WhatsApp":"कौन सा WhatsApp","List nahi aayi — internet check karo":"लिस्ट नहीं आई — इंटरनेट चेक करें","List pehle se khali hai":"लिस्ट पहले से खाली है","Live billing":"लाइव बिलिंग","Loading":"लोड हो रहा है","Loading the product list":"प्रोडक्ट लिस्ट लोड हो रही है","MRP BILL":"MRP बिल","MRP Price Bill (Customer":"MRP प्राइस बिल (कस्टमर","MRP with Custom Discount":"MRP के साथ अपना डिस्काउंट","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Matching products":"मिलते-जुलते प्रोडक्ट्स","Maximum amount: {0}":"ज़्यादा से ज़्यादा राशि: {0}","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Naam ya code":"नाम या कोड","Name":"नाम","Name / naam":"नाम","Nayi bill ready":"नया बिल तैयार","Next":"आगे","No":"नहीं","No products found for \"{0}\".":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला।","Normal WhatsApp":"नॉर्मल WhatsApp","OK":"ठीक है","Offline":"ऑफलाइन","Online":"ऑनलाइन","PDF File View":"PDF फाइल व्यू","PDF ban rahi hai":"PDF बन रही है","PDF bhejo / doosre app se (Share":"PDF भेजें / दूसरे ऐप से (शेयर","PDF download ho gayi · {0}":"PDF डाउनलोड हो गई · {0}","PDF nahi ban payi — dobara try karo":"PDF नहीं बन पाई — दोबारा कोशिश करें","Password":"पासवर्ड","Pehle preview dekho":"पहले प्रीव्यू देखें","Pehle product ka naam ya code likho":"पहले प्रोडक्ट का नाम या कोड लिखें","Pehle products jodo":"पहले प्रोडक्ट्स जोड़ें","Pehle products jodo, phir bill banao":"पहले प्रोडक्ट्स जोड़ें, फिर बिल बनाएं","Please wait":"कृपया रुकें","Points":"पॉइंट्स","Price list update ho gayi":"प्राइस लिस्ट अपडेट हो गई","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product Calculator — Mahakal Wellness":"प्रोडक्ट कैलकुलेटर — महाकाल वेलनेस","Product List":"प्रोडक्ट लिस्ट","Product list":"प्रोडक्ट लिस्ट","Product list ({0#} of {1#})":"प्रोडक्ट लिस्ट ({1} में से {0})","Product list ({0#})":"प्रोडक्ट लिस्ट ({0})","Product name":"प्रोडक्ट का नाम","Products":"प्रोडक्ट्स","Purane bills":"पुराने बिल","Purchase Product":"प्रोडक्ट खरीदें","Qty":"मात्रा","Quantity":"मात्रा","Quantity of {0}":"{0} की मात्रा","Quantity to add":"जोड़ने की मात्रा","RETAIL":"रिटेल","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Remark":"रिमार्क","Remove":"हटाएं","Remove {0}":"{0} हटाएं","Replace":"रिप्लेस करें","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search by name or code":"नाम या कोड से खोजें","Search products by code or name":"कोड या नाम से प्रोडक्ट खोजें","Search the product list":"प्रोडक्ट लिस्ट में खोजें","Seedha share karo":"सीधे शेयर करें","Share":"शेयर","Share this bill":"यह बिल शेयर करें","Shop / business name":"शॉप / बिज़नेस का नाम","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Showing the first {0#} of {1#} — type more to narrow down.":"{1} में से पहले {0} दिख रहे हैं — और टाइप करके छांटें।","Submit":"सबमिट करें","Tap again: sab saaf":"दोबारा टैप करें: सब साफ","These prices were saved {0#} days ago and may have changed. Connect to the internet once to get the latest prices.":"ये प्राइस {0} दिन पहले सेव हुए थे और बदल गए हो सकते हैं। नए प्राइस पाने के लिए एक बार इंटरनेट से कनेक्ट करें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total DP price":"कुल DP प्राइस","Total MRP price":"कुल MRP प्राइस","Total SP":"कुल SP","Total points (SP":"कुल पॉइंट्स (SP","Try again":"दोबारा कोशिश करें","Update nahi ho paya — saved list chal rahi hai":"अपडेट नहीं हो पाया — सेव की हुई लिस्ट चल रही है","View this bill":"यह बिल देखें","WELCOME":"स्वागत है","Walk-in Customer":"वॉक-इन कस्टमर","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","WhatsApp / Share":"WhatsApp / शेयर","WhatsApp par seedha share karo":"WhatsApp पर सीधे शेयर करें","Ye products abhi price list me nahi hain":"ये प्रोडक्ट्स अभी प्राइस लिस्ट में नहीं हैं","Yes":"हां","Your details":"आपकी जानकारी","Your mobile":"आपका मोबाइल","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","e.g. delivery on Friday":"जैसे: शुक्रवार को डिलीवरी","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} bill":"{0} बिल","{0#} bills":"{0} बिल","{0#} item":"{0} आइटम","{0#} item hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} items":"{0} आइटम","{0#} items hata diye (ab price list me nahi hain)":"{0} आइटम हटा दिए (अब प्राइस लिस्ट में नहीं हैं)","{0#} product price list me nahi mile":"{0} प्रोडक्ट प्राइस लिस्ट में नहीं मिला","{0#} products":"{0} प्रोडक्ट्स","{0#} products price list me nahi mile":"{0} प्रोडक्ट्स प्राइस लिस्ट में नहीं मिले","~10-digit mobile":"10 अंकों का मोबाइल","~10-digit mobile number":"10 अंकों का मोबाइल नंबर","~Bill download ya share karte hi wo yahan save ho jayegi (sirf is phone me).":"बिल डाउनलोड या शेयर करते ही वह यहां सेव हो जाएगा (सिर्फ इसी फोन में)।","~Bill no.":"बिल नंबर","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~Jo app aapke phone me hai wahi chuno. Dono hain to jisse bhejna ho.":"जो ऐप आपके फोन में है वही चुनें। दोनों हों तो जिससे भेजना हो उसे चुनें।","~MRP":"MRP","~Mobile / मोबाइल":"मोबाइल","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~PDF nahi ban payi. Digital Invoice dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल इनवॉइस देखें या दोबारा कोशिश करें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~Price list load hote hi list yahan dikhegi.":"प्राइस लिस्ट लोड होते ही लिस्ट यहां दिखेगी।","~SP":"SP","~SP, Total SP, MRP aur DP price ki poori jaankari.":"SP, कुल SP, MRP और DP प्राइस की पूरी जानकारी।","~Shop naam, mobile aur bill no.":"शॉप का नाम, मोबाइल और बिल नंबर","~Sirf MRP rate par based retail bill.":"सिर्फ MRP रेट पर बना रिटेल बिल।","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The product list could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट लिस्ट लोड नहीं हो पाई। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~The product list is not loaded yet.":"प्रोडक्ट लिस्ट अभी लोड नहीं हुई है।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~Upar search bar se product jodo.":"ऊपर सर्च बार से प्रोडक्ट जोड़ें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no price list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्राइस लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से कनेक्ट करें।","✓ {0#} product Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट लिस्ट में जुड़ गया","✓ {0#} products Products page se list me jud gaye":"✓ प्रोडक्ट्स पेज से {0} प्रोडक्ट्स लिस्ट में जुड़ गए","Customer jodo (optional":"कस्टमर जोड़ें (ज़रूरी नहीं","Voice search":"बोलकर खोजें","Stop listening":"सुनना बंद करें","Baar-baar wale":"बार-बार वाले","SP target set karo":"SP टारगेट सेट करें","SP target":"SP टारगेट","Custom":"अपना","Kitne SP":"कितने SP","Set":"सेट करें","Remove SP target":"SP टारगेट हटाएं","Products suggest karo":"प्रोडक्ट्स सुझाएं","{0#} SP aur chahiye":"{0} SP और चाहिए","Target pura":"टारगेट पूरा","SP target pura":"SP टारगेट पूरा","SP target 1 se zyada likho":"SP टारगेट 1 से ज़्यादा लिखें","Hisaab":"हिसाब","SP target ke liye products":"SP टारगेट के लिए प्रोडक्ट्स","~Ek product se ye pura nahi hota — products jodte jao.":"एक प्रोडक्ट से यह पूरा नहीं होता — प्रोडक्ट्स जोड़ते जाएं।","Customer pays":"कस्टमर देगा","Total MRP":"कुल MRP","Retail Profit":"रिटेल प्रॉफिट","Total Retail Profit":"कुल रिटेल प्रॉफिट","~Retail Profit = Total MRP − Total DP. Percentage Total MRP par nikala gaya hai.":"रिटेल प्रॉफिट = कुल MRP − कुल DP। प्रतिशत कुल MRP पर निकाला गया है।","~Retail Profit se kam discount dene ke liye.":"रिटेल प्रॉफिट से कम डिस्काउंट देने के लिए।","Is bill me discount nahi de sakte (Retail Profit ₹0 hai":"इस बिल में डिस्काउंट नहीं दे सकते (रिटेल प्रॉफिट ₹0 है","Discount Retail Profit ({0}) se zyada nahi ho sakta":"डिस्काउंट रिटेल प्रॉफिट ({0}) से ज़्यादा नहीं हो सकता","After discount":"डिस्काउंट के बाद","DP total":"DP कुल","{0#} qty":"{0} नग","Bill banao":"बिल बनाओ","Estimate ka type chuno aur PDF preview dekho":"अनुमान (Estimate) का टाइप चुनें और PDF प्रीव्यू देखें","DP Estimate (Distributor":"DP अनुमान (डिस्ट्रीब्यूटर","MRP Estimate (Customer":"MRP अनुमान (कस्टमर","~Sirf MRP rate par based retail estimate.":"सिर्फ MRP रेट पर बना रिटेल अनुमान।","~Shop naam, mobile, estimate no. aur UPI":"शॉप का नाम, मोबाइल, अनुमान नंबर और UPI","~Estimate no.":"अनुमान नंबर","UPI QR lagao (optional":"UPI QR लगाएं (ज़रूरी नहीं","Your UPI ID":"आपका UPI ID","~Customer ke estimate par aapka UPI QR chhap jayega. UPI ID sirf aapke phone me rehti hai.":"कस्टमर के अनुमान पर आपका UPI QR छप जाएगा। UPI ID सिर्फ आपके फोन में रहती है।","~DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).":"DP अनुमान में QR नहीं लगता (वह आपका अंदर का हिसाब है)।","~Apna UPI ID likho (jaise name@bank).":"अपना UPI ID लिखें (जैसे name@bank)।","~UPI ID sahi nahi lag raha (jaise name@bank).":"UPI ID सही नहीं लग रहा (जैसे name@bank)।","~QR ke liye upar Shop / business name likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.":"QR के लिए ऊपर शॉप / बिज़नेस का नाम लिखें — कस्टमर को दिखना चाहिए कि वह किसे पे कर रहा है।","~✓ QR taiyaar. Bhejne se pehle UPI app me naam check kar lo.":"✓ QR तैयार। भेजने से पहले UPI ऐप में नाम चेक कर लें।","Estimate Preview":"अनुमान प्रीव्यू","Digital Estimate":"डिजिटल अनुमान","DP ESTIMATE":"DP अनुमान","MRP ESTIMATE":"MRP अनुमान","DISCOUNT ESTIMATE":"डिस्काउंट अनुमान","~PDF nahi ban payi. Digital Estimate dekho ya dobara try karo.":"PDF नहीं बन पाई। डिजिटल अनुमान देखें या दोबारा कोशिश करें।","ESTIMATED TOTAL":"अनुमानित कुल","Is browser me voice nahi chalti — type karke likho":"इस ब्राउज़र में वॉइस नहीं चलती — टाइप करके लिखें","Mic ki permission nahi mili — settings me Microphone allow karo":"माइक की अनुमति नहीं मिली — सेटिंग्स में माइक्रोफोन की अनुमति दें","Kuch sunai nahi diya — dobara bolo":"कुछ सुनाई नहीं दिया — दोबारा बोलें","Mic nahi mila — phone ka mic check karo":"माइक नहीं मिला — फोन का माइक चेक करें","Voice ke liye internet chahiye":"वॉइस के लिए इंटरनेट चाहिए","Voice me dikkat aayi — type karke likho":"वॉइस में दिक्कत आई — टाइप करके लिखें","Mic shuru nahi ho paya — dobara try karo":"माइक शुरू नहीं हो पाया — दोबारा कोशिश करें","Shop Name / Leader Name":"शॉप नाम / लीडर नाम","Optional":"ज़रूरी नहीं","Payment QR":"पेमेंट QR","Enter your UPI ID":"अपना UPI ID डालें","~Bill ke upar chhapega — khali chhodo to bhi bill ban jayega.":"बिल के ऊपर छपेगा — खाली छोड़ें तो भी बिल बन जाएगा।","~Shop ya leader — jis naam se bill banana ho. Khali chhodo to bill par AWPL Product Calculator & Bill likha aayega.":"शॉप या लीडर — जिस नाम से बिल बनाना हो। खाली छोड़ें तो बिल पर AWPL Product Calculator & Bill लिखा आएगा।","~Your payment QR will appear on the bill PDF. Your UPI ID is saved only on this phone.":"बिल PDF पर आपका पेमेंट QR आ जाएगा। आपका UPI ID सिर्फ इसी फोन में रहता है।","~QR ke liye upar Shop Name / Leader Name bhi likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.":"QR के लिए ऊपर शॉप नाम / लीडर नाम भी लिखें — कस्टमर को दिखना चाहिए कि वह किसे पे कर रहा है।"};
   var lang = 'en', started = false, running = false, patched = false, domReady = D.readyState !== 'loading', waitT = 0;
   var origLang = root.getAttribute('lang');
   var FULL, CORE, PATS, REV = null, compiled = false;
@@ -999,11 +1010,17 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
           </div>
         </div>
       </div>
-      <details class="fold" id="shopFold">
-        <summary>Shop naam, mobile, estimate no. aur UPI</summary>
+      <div class="bo-sum" id="boSum" aria-live="polite">
+        <div class="bo-sum-r"><span id="boSumLab">Customer pays</span><b id="boSumAmt" translate="no">₹0</b></div>
+        <div class="bo-sum-r" id="boSumPfRow" hidden><span>Retail Profit <em>(After discount)</em></span><b id="boSumPf" translate="no">₹0 · 0%</b></div>
+      </div>
+      <div class="bo-sec" id="shopSec">
+        <div class="bo-sec-h"><b>Your details</b><span class="bo-tag">Optional</span></div>
+        <p class="hint bo-sec-d">Bill ke upar chhapega — khali chhodo to bhi bill ban jayega.</p>
         <div class="field">
-          <label for="bShopName">Shop / business name</label>
+          <label for="bShopName">Shop Name / Leader Name</label>
           <input type="text" id="bShopName" translate="no" maxlength="60" autocomplete="off" placeholder="AWPL Product Calculator &amp; Bill" enterkeyhint="next" oninput="onShopField_(this)">
+          <p class="hint fh">Shop ya leader — jis naam se bill banana ho. Khali chhodo to bill par AWPL Product Calculator &amp; Bill likha aayega.</p>
         </div>
         <div class="row2">
           <div class="field">
@@ -1015,18 +1032,21 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
             <input type="text" id="bNo" maxlength="20" autocomplete="off" placeholder="EST-0001" translate="no" enterkeyhint="done" oninput="onShopField_(this)">
           </div>
         </div>
-        <div class="upi-box" id="upiBox">
-          <label class="sw" for="bUpiOn"><input type="checkbox" id="bUpiOn" onchange="onShopField_(this)"><span class="sw-ui" aria-hidden="true"></span><span>UPI QR lagao (optional)</span></label>
-          <div class="field" id="upiField" hidden>
-            <label for="bUpi">Your UPI ID</label>
-            <input type="text" id="bUpi" translate="no" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@bank" enterkeyhint="done" oninput="onShopField_(this)">
-          </div>
-          <p class="hint upi-hint" id="upiHint"></p>
+      </div>
+      <div class="bo-sec" id="upiBox">
+        <div class="bo-sec-h"><b>Payment QR</b><span class="bo-tag">Optional</span></div>
+        <p class="hint bo-sec-d">Your payment QR will appear on the bill PDF. Your UPI ID is saved only on this phone.</p>
+        <div class="field">
+          <label for="bUpi">Enter your UPI ID</label>
+          <input type="text" id="bUpi" translate="no" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@bank" enterkeyhint="done" oninput="onShopField_(this)">
         </div>
-      </details>
-      <div class="bo-acts">
-        <button type="button" class="bo-btn blue" id="boPdf" onclick="openPreview_(null)"><span class="t"><svg class="i"><use href="#i-eye"/></svg>Download PDF</span><small>Pehle preview dekho</small></button>
-        <button type="button" class="bo-btn green" id="boShare" onclick="shareFileNow_(null)"><span class="t"><svg class="i"><use href="#i-share"/></svg>Share</span><small>Seedha share karo</small></button>
+        <p class="hint upi-hint" id="upiHint" hidden></p>
+      </div>
+      <div class="bo-foot">
+        <div class="bo-acts">
+          <button type="button" class="bo-btn blue" id="boPdf" onclick="openPreview_(null)"><span class="t"><svg class="i"><use href="#i-eye"/></svg>Download PDF</span><small>Pehle preview dekho</small></button>
+          <button type="button" class="bo-btn green" id="boShare" onclick="shareFileNow_(null)"><span class="t"><svg class="i"><use href="#i-share"/></svg>Share</span><small>Seedha share karo</small></button>
+        </div>
       </div>
       <button class="share-app wa" id="boWa" type="button" onclick="openShareChooser_(null)"><span class="ic">💬</span><span>WhatsApp par seedha share karo</span></button>
     </div>
@@ -1197,12 +1217,11 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       <div class="sumbar" id="sumBar" hidden>
         <div class="sb-cap" onclick="openHisab_()">
           <span class="sb-meta"><span id="sbN">0 items</span> · <span id="sbSp" translate="no">0 SP</span></span>
-          <span class="sb-pay"><span id="sbLab">Customer pays</span><b id="sbAmt" translate="no">₹0</b></span>
         </div>
         <div class="sb-grid">
           <button type="button" class="sb-t mrp" onclick="openHisab_()"><small>Total MRP</small><b id="sbMrp" translate="no">₹0</b></button>
           <button type="button" class="sb-t dp" onclick="openHisab_()"><small>Total DP</small><b id="sbDp" translate="no">₹0</b></button>
-          <button type="button" class="sb-t pf" onclick="openHisab_()"><span class="pf-l"><small>Retail Profit <em id="sbPfAd" hidden>(After discount)</em></small><b id="sbPf" translate="no">₹0</b></span><i id="sbPct" translate="no">0%</i></button>
+          <button type="button" class="sb-t pf" onclick="openHisab_()"><span class="pf-l"><small>Retail Profit</small><b id="sbPf" translate="no">₹0</b></span><i id="sbPct" translate="no">0%</i></button>
         </div>
         <button type="button" class="sb-go" id="btnBill" onclick="openBill_()">Bill banao ›</button>
       </div>
@@ -1272,7 +1291,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   let VIEW = 'calc';                         // which tab is open: calc / list / hist
   let PL_SIG = '', PL_DIRTY = true, LIST_EL = Object.create(null), LIST_Q = Object.create(null);   // Product List tab: what the list was built from, the row of each code, the quantity each row shows
   const BILL_MAX = { sname: 60, smobile: 10, name: 80, mobile: 10, id: 30, remark: 160, no: 20, upi: 60 };
-  let BILL = { seller: { name: '', mobile: '', upi: '', upiOn: false }, cust: { name: '', mobile: '', id: '', remark: '' }, no: 'EST-0001', next: 'EST-0001', cur: null };   // cur = the History bill being edited; seller.upi / upiOn = the optional UPI QR (kept on this phone only)
+  let BILL = { seller: { name: '', mobile: '', upi: '' }, cust: { name: '', mobile: '', id: '', remark: '' }, no: 'EST-0001', next: 'EST-0001', cur: null };   // cur = the History bill being edited; seller.upi = the optional UPI QR (kept on this phone only)
   let HIST = [];                             // the saved bills, newest first
   let PV = { snap: null, live: false, tab: 'digital', urls: [] };   // the bill shown in the preview
   let SHARE = null;                          // the bill the "which WhatsApp" pop-up is for
@@ -1349,10 +1368,10 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     BILL.next = (typeof s.next === 'string' && s.next.trim()) ? str_(s.next, BILL_MAX.no) : BILL.no;
     BILL.cur = (typeof s.cur === 'string' && s.cur) ? s.cur.slice(0, 40) : null;
     BILL.next = estNo_(BILL.next); if (!BILL.cur) BILL.no = estNo_(BILL.no);          // the old numbers continue as EST- (a bill being edited keeps the number it has)
-    BILL.seller.upi = str_(sl.upi, BILL_MAX.upi); BILL.seller.upiOn = sl.upiOn === true;
+    BILL.seller.upi = (Number(s.v) >= 3 || sl.upiOn === true) ? str_(sl.upi, BILL_MAX.upi) : '';       // (an older save with the QR switched OFF: the QR stays off = no UPI ID; v3 has no switch: a UPI ID is the QR)
   }
   function saveBill_() {
-    lsSet_(LS_BILL, JSON.stringify({ v: 2, seller: BILL.seller, cust: BILL.cust, no: BILL.no, next: BILL.next, cur: BILL.cur }));
+    lsSet_(LS_BILL, JSON.stringify({ v: 3, seller: { name: BILL.seller.name, mobile: BILL.seller.mobile, upi: BILL.seller.upi, upiOn: vpaOk_(BILL.seller.upi) }, cust: BILL.cust, no: BILL.no, next: BILL.next, cur: BILL.cur }));
   }
   // a saved bill: only a well-formed one is used (what is wrong with it is simply left out)
   function cleanSnap_(e) {
@@ -1584,7 +1603,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
           sp = '<span class="pi pi-sp" translate="no"><b>' + trimNum(p.sp) + '</b> SP</span>';
     return '<div class="pinfo">' + (withMrp ? mrp + dp + pr + sp : sp + dp + pr) + '</div>';      // the lists: MRP · DP · Retail Profit · SP;  the cart card: SP (small) · DP · Retail Profit
   }
-  function lineAmt_(l, p) { return money(l.qty * (BTYPE === 'dp' ? p.dp : p.mrp)); }               // a DP estimate adds up the DP, the other two the MRP
+  function lineAmt_(l, p) { return money(l.qty * p.mrp); }                                          // the amount of a card is always the MRP price x quantity (the bill type only matters in Billing Options)
   function rowHtml_(ln) {
     const p = BYCODE[ln.code];
     return '<div class="cl" data-code="' + escapeHtml(p.code) + '">' +
@@ -1779,7 +1798,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   function snapFromState_() {
     const items = [];
     lines_().forEach(function (l) { items.push([l.p.code, l.p.name, l.qty, l.p.mrp, l.p.dp, l.p.sp]); });
-    const cu = BILL.cust, sl = BILL.seller, upi = (sl.upiOn && vpaOk_(sl.upi)) ? String(sl.upi).trim() : '';
+    const cu = BILL.cust, sl = BILL.seller, upi = vpaOk_(sl.upi) ? String(sl.upi).trim() : '';
     return { id: BILL.cur || newId_(), no: BILL.no.trim() || BILL.next || 'EST-0001', t: Date.now(), type: BTYPE, disc: BTYPE === 'disc' ? BDISC : 0,
       cust: { name: cu.name.trim(), mobile: cu.mobile, id: cu.id.trim(), remark: cu.remark.trim() },
       shop: { name: sl.name.trim(), mobile: sl.mobile, upi: upi }, items: items, listAt: LIST_AT || 0 };
@@ -1922,7 +1941,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" shape-rendering="crispEdges" role="img" aria-label="UPI QR code"><rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="' + dark + '"/></svg>';
   }
 
-  // ---- the optional UPI QR on the bill: OFF until the user turns it on and types HIS OWN UPI ID. The UPI ID stays on this phone (and on the bills made with it); nothing is sent to any server.
+  // ---- the optional UPI QR on the bill: no QR until the user types HIS OWN UPI ID in Billing Options (a customer estimate with a shop / leader name gets it). The UPI ID stays on this phone (and on the bills made with it); nothing is sent to any server.
   const UPI_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,49}@[A-Za-z][A-Za-z0-9.-]{1,29}$/;
   function vpaOk_(v) { return UPI_RE.test(String(v == null ? '' : v).trim()); }
   function upiPayload_(vpa, shop, amount, note) {                         // upi://pay?pa=...&pn=...&am=...&cu=INR&tn=...  (every typed part is made safe, so it can never add a field of its own)
@@ -2179,11 +2198,19 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     el_('discMax').textContent = max > 0 ? 'Maximum amount: ' + money(max) : 'Is bill me discount nahi de sakte (Retail Profit ₹0 hai)';
     const set = function (id, v) { const el = el_(id); if (el && el.value !== v) el.value = v; };
     set('bShopName', BILL.seller.name); set('bShopMobile', BILL.seller.mobile); set('bNo', BILL.no); set('bUpi', BILL.seller.upi);
-    syncUpiUi_();
+    syncUpiUi_(); boSum_();
+  }
+  function boSum_() {                                                  // what this bill type comes to (the front page shows the same numbers for every type, so this is where the type shows)
+    const t = cartTotals_(), dp = BTYPE === 'dp', disc = BTYPE === 'disc';
+    const dsc = disc ? Math.min(Math.max(r2_(BDISC), 0), Math.max(0, t.margin)) : 0, pay = dp ? t.dp : r2_(t.mrp - dsc);
+    el_('boSumLab').textContent = dp ? 'DP total' : disc ? 'After discount' : 'Customer pays';
+    el_('boSumAmt').textContent = money(pay);
+    const row = el_('boSumPfRow'); row.hidden = !(disc && dsc > 0);
+    if (!row.hidden) { const pf = r2_(pay - t.dp), pct = pay > 0 ? Math.round(pf / pay * 1000) / 10 : 0; el_('boSumPf').textContent = money(pf) + ' · ' + pct + '%'; }   // the profit left after the discount, and its % of what the customer pays
   }
   function pickType_(t) {
     if (t !== 'dp' && t !== 'mrp' && t !== 'disc') return;
-    BTYPE = t; saveState_(); syncBillModal_(); renderCart_();                  // (the amounts on the cards follow: DP estimate = DP, the others = MRP)
+    BTYPE = t; saveState_(); syncBillModal_();                                  // (the front page does not change with the bill type)
     if (t === 'disc' && !el_('discAmt').disabled) setTimeout(function () { try { el_('discAmt').focus(); } catch (e) {} }, 60);
   }
   function optKey_(e, t) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickType_(t); } }
@@ -2191,7 +2218,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     let v = Number(el.value); const max = maxDisc_();
     if (!isFinite(v) || v < 0) v = 0;
     if (v > max) { v = max; el.value = max > 0 ? String(max) : '0'; toast_('Discount Retail Profit (' + money(max) + ') se zyada nahi ho sakta'); }
-    BDISC = r2_(v); saveState_(); recalc_();
+    BDISC = r2_(v); saveState_(); boSum_();
   }
   function onShopField_(el) {
     if (!el || !el.id) return;
@@ -2199,12 +2226,8 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     else if (el.id === 'bShopMobile') { const v = phone_(el.value); if (el.value !== v) el.value = v; BILL.seller.mobile = v; }
     else if (el.id === 'bNo') BILL.no = str_(el.value, BILL_MAX.no);
     else if (el.id === 'bUpi') BILL.seller.upi = str_(el.value, BILL_MAX.upi);
-    else if (el.id === 'bUpiOn') {
-      BILL.seller.upiOn = !!el.checked;
-      if (el.checked) setTimeout(function () { const f = el_('bUpi'); if (f && !f.value) { try { f.focus(); } catch (e) { /* ignore */ } } }, 60);
-    }
     saveBill_();
-    if (el.id === 'bUpi' || el.id === 'bUpiOn' || el.id === 'bShopName') syncUpiUi_();
+    if (el.id === 'bUpi' || el.id === 'bShopName') syncUpiUi_();
   }
 
   // ---- Bill Preview (the digital invoice, or the PDF pages as they will be sent)
@@ -2741,7 +2764,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     setSpt_(v);
   }
   function sugList_(need) {                                            // one product, enough pieces to reach the target: the least extra SP first, then the cheapest
-    const unit = function (p) { return BTYPE === 'dp' ? p.dp : p.mrp; }, out = [];
+    const unit = function (p) { return p.mrp; }, out = [];
     PRODUCTS.forEach(function (p) {
       if (!(p.sp > 0)) return;
       const q = Math.ceil(need / p.sp - 1e-9);
@@ -2783,18 +2806,13 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     const bar = el_('sumBar'), n = t.items, show = n > 0;
     bar.hidden = !show; syncHasSum_();
     if (!show) return;
-    const dp = BTYPE === 'dp', disc = BTYPE === 'disc';
-    const dsc = disc ? Math.min(Math.max(r2_(BDISC), 0), Math.max(0, t.margin)) : 0, pay = dp ? t.dp : r2_(t.mrp - dsc);
     el_('sbN').textContent = n + (n === 1 ? ' item' : ' items');
     el_('sbSp').textContent = trimNum(t.sp) + ' SP';
-    el_('sbLab').textContent = dp ? 'DP total' : disc ? 'After discount' : 'Customer pays';       // (what the customer is billed: small, it also tells which bill type is on)
-    el_('sbAmt').textContent = money(pay);
-    // the three main totals: Total MRP, Total DP, Retail Profit (what is left over the DP) and its percentage (of the MRP, or of what the customer pays after a discount)
-    const pf = dp ? t.margin : r2_(pay - t.dp), base = dp ? t.mrp : pay, pct = base > 0 ? Math.round(pf / base * 1000) / 10 : 0;
+    // the three main totals: Total MRP, Total DP, Retail Profit (MRP - DP) and its percentage of the MRP. They are the same for every bill type: the type (DP / MRP / discount) is chosen in Billing Options and only matters there
+    const pf = r2_(t.margin), pct = t.mrp > 0 ? Math.round(pf / t.mrp * 1000) / 10 : 0;
     const vals = [money(t.mrp), money(t.dp), money(pf)];
     el_('sbMrp').textContent = vals[0]; el_('sbDp').textContent = vals[1]; el_('sbPf').textContent = vals[2];
     el_('sbPct').textContent = pct + '%';
-    el_('sbPfAd').hidden = !(disc && dsc > 0);                           // "(After discount)" next to Retail Profit only when a discount is given
     const mx = Math.max(vals[0].length, vals[1].length, vals[2].length);
     bar.classList.toggle('l8', mx >= 8); bar.classList.toggle('l10', mx >= 10);                    // long amounts get a smaller type so nothing is cut
     sbMeasure_();
@@ -2846,18 +2864,16 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     } catch (e) { REC = null; setMicUi_(false); toast_('Mic shuru nahi ho paya — dobara try karo'); }
   }
 
-  // the optional UPI QR: the switch, the UPI ID box and the line that tells what is missing
+  // the optional payment QR: the line that tells what is missing (nothing is shown while the UPI ID box is empty and the bill is not a DP estimate)
   function syncUpiUi_() {
-    const sl = BILL.seller, on = !!sl.upiOn, vpa = String(sl.upi || '').trim(), hint = el_('upiHint');
-    el_('bUpiOn').checked = on; el_('upiField').hidden = !on;
-    let txt, cls = '';
-    if (!on) txt = 'Customer ke estimate par aapka UPI QR chhap jayega. UPI ID sirf aapke phone me rehti hai.';
-    else if (BTYPE === 'dp') txt = 'DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).';
-    else if (!vpa) txt = 'Apna UPI ID likho (jaise name@bank).';
+    const sl = BILL.seller, vpa = String(sl.upi || '').trim(), hint = el_('upiHint');
+    let txt = '', cls = '';
+    if (!vpa) txt = BTYPE === 'dp' ? 'DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).' : '';
     else if (!vpaOk_(vpa)) { txt = 'UPI ID sahi nahi lag raha (jaise name@bank).'; cls = 'bad'; }
-    else if (!sl.name.trim()) txt = 'QR ke liye upar Shop / business name likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.';
+    else if (BTYPE === 'dp') txt = 'DP Estimate me QR nahi lagta (wo aapka andar ka hisaab hai).';
+    else if (!sl.name.trim()) txt = 'QR ke liye upar Shop Name / Leader Name bhi likho — customer ko dikhna chahiye ki wo kise pay kar raha hai.';
     else { txt = '✓ QR taiyaar. Bhejne se pehle UPI app me naam check kar lo.'; cls = 'ok'; }
-    hint.textContent = txt; hint.className = 'hint upi-hint' + (cls ? ' ' + cls : '');
+    hint.textContent = txt; hint.hidden = !txt; hint.className = 'hint upi-hint' + (cls ? ' ' + cls : '');
   }
 
   // ---- start

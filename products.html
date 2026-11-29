@@ -191,11 +191,11 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .incart{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--ok);}
 
   .cartbar{position:fixed; left:0; right:0; bottom:0; z-index:40; padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 18px rgba(0,0,0,.12);}
-  .cb-in{max-width:520px; margin:0 auto; display:flex; align-items:center; gap:12px;}
+  .cb-in{max-width:520px; margin:0 auto; display:flex; align-items:center; gap:8px;}
   .cb-txt{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3;}
   .cb-txt b{font-size:15px; color:var(--green-900);}
   .cb-txt span{font-size:12px; color:var(--ink-soft); font-weight:600; overflow-wrap:anywhere;}
-  .cartbar .btn{width:auto; flex:none; padding:11px 18px; font-size:14px;}
+  .cartbar .btn{width:auto; flex:none; padding:11px 14px; font-size:14px;}
   body.has-cart main{padding-bottom:104px;}
 
   .sheet-x{position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(0,0,0,.08); color:#333; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
@@ -213,6 +213,9 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .pd-pr{padding:10px 12px; border-radius:12px; background:var(--bg);}
   .pd-pr .pr b{font-size:16px;}
   .pd-buy{margin:12px 0 4px;}
+  .pd-act{display:flex; align-items:center; gap:8px; margin:12px 0 4px;}
+  .pd-act .pd-buy{flex:1 1 0; min-width:0; margin:0;}
+  .pd-act .pd-calc{flex:1 1 0; width:auto; min-width:0;}
   .pd-sec{margin-top:16px;}
   .pd-sec h3{margin:0 0 5px; font-size:12px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; color:var(--green-800);}
   .pd-sec p{margin:0; font-size:14px; line-height:1.5; color:#333; overflow-wrap:anywhere;}
@@ -286,7 +289,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 (function () {
   'use strict';
   var W = window, D = document, root = D.documentElement, KEY = 'mwLang', SVGNS = 'http://www.w3.org/2000/svg';
-  var RAW = {"About this product":"इस प्रोडक्ट के बारे में","Add":"जोड़ें","Add to cart":"कार्ट में जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Benefits":"फायदे","Book Hall":"हॉल बुक करें","Cancel":"रद्द करें","Cart cleared":"कार्ट खाली हो गया","Cash":"कैश","Categories":"कैटेगरी","Clear":"साफ करें","Clear cart":"कार्ट खाली करें","Clear the search":"सर्च हटाएं","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not load - check the internet":"लोड नहीं हो पाया - इंटरनेट जाँचें","Could not update":"अपडेट नहीं हो पाया","Could not update - the saved list is shown":"अपडेट नहीं हो पाया - सेव की हुई लिस्ट दिखाई जा रही है","Date":"तारीख","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Done":"हो गया","Edit":"बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","Home":"होम","How to use":"इस्तेमाल का तरीका","Ingredients":"सामग्री","Loading":"लोड हो रहा है","Loading the products":"प्रोडक्ट्स लोड हो रहे हैं","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Name":"नाम","Next":"आगे","No":"नहीं","No photo on the website yet":"वेबसाइट पर अभी कोई फोटो नहीं है","No product found for “{0}”. Try another word, or choose All.":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला। कोई और शब्द आज़माएं, या सभी चुनें।","Not available to order":"ऑर्डर के लिए उपलब्ध नहीं","OK":"ठीक है","Offline":"ऑफलाइन","One less":"एक कम","One more":"एक ज़्यादा","Online":"ऑनलाइन","Password":"पासवर्ड","Photo {0}":"फोटो {0}","Photos and details come from":"फोटो और जानकारी इस वेबसाइट से ली गई है:","Photos and details of {0}":"{0} की फोटो और जानकारी","Please wait":"कृपया रुकें","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product PDF":"प्रोडक्ट PDF","Products":"प्रोडक्ट्स","Products updated":"प्रोडक्ट्स अपडेट हो गए","Products — Mahakal Wellness":"प्रोडक्ट्स — महाकाल वेलनेस","Purchase Product":"प्रोडक्ट खरीदें","Quantity":"मात्रा","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Refresh the products":"प्रोडक्ट्स रिफ्रेश करें","Remove":"हटाएं","Remove {0} from the cart":"{0} को कार्ट से हटाएं","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search product or code":"प्रोडक्ट या कोड खोजें","Search products":"प्रोडक्ट्स खोजें","Send to Calculator":"कैलकुलेटर में भेजें","Send to Order Form":"ऑर्डर फॉर्म में भेजें","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Submit":"सबमिट करें","Tap again to clear the cart":"कार्ट खाली करने के लिए दोबारा टैप करें","The cart is full ({0} different products)":"कार्ट भर गया है ({0} अलग-अलग प्रोडक्ट)","This list was saved {0} days ago, so prices may have changed. Connect to the internet once to get the latest.":"यह लिस्ट {0} दिन पहले सेव हुई थी, इसलिए दाम बदल गए हो सकते हैं। ताज़ा दाम पाने के लिए एक बार इंटरनेट से जुड़ें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total MRP":"कुल MRP","Total SP":"कुल SP","Try again":"दोबारा कोशिश करें","View cart":"कार्ट देखें","WELCOME":"स्वागत है","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","Yes":"हां","Your cart":"आपका कार्ट","Your cart ({0} item)":"आपका कार्ट ({0} आइटम)","Your cart ({0} items)":"आपका कार्ट ({0} आइटम)","Your details":"आपकी जानकारी","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} item":"{0} आइटम","{0#} items":"{0} आइटम","{0} of {1} products":"{1} में से {0} प्रोडक्ट्स","{0} product removed from your cart (no longer available)":"{0} प्रोडक्ट आपके कार्ट से हटा दिया गया (अब उपलब्ध नहीं)","{0} products":"{0} प्रोडक्ट्स","{0} products removed from your cart (no longer available)":"{0} प्रोडक्ट्स आपके कार्ट से हटा दिए गए (अब उपलब्ध नहीं)","~. The category shown under each product is its category on that website, so you can find the same product there.":"। हर प्रोडक्ट के नीचे दिखाई गई कैटेगरी उसी वेबसाइट की कैटेगरी है, ताकि आप वही प्रोडक्ट वहां भी ढूंढ सकें।","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~MRP":"MRP","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~No product found. Try another word, or choose All.":"कोई प्रोडक्ट नहीं मिला। कोई और शब्द आज़माएं, या सभी चुनें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~SP":"SP","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The cart could not be passed on (this phone does not allow saving). Please add the products there yourself.":"कार्ट आगे नहीं भेजा जा सका (यह फोन सेव करने नहीं देता)। कृपया प्रोडक्ट्स वहां खुद जोड़ें।","~The order form or the calculator opens with these products and quantities.":"ऑर्डर फॉर्म या कैलकुलेटर इन्हीं प्रोडक्ट्स और मात्रा के साथ खुलेगा।","~The products could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट्स लोड नहीं हो पाए। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no product list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्रोडक्ट लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से जुड़ें।","~asclepiuswellness.com":"asclepiuswellness.com"};
+  var RAW = {"About this product":"इस प्रोडक्ट के बारे में","Add":"जोड़ें","Add to cart":"कार्ट में जोड़ें","Admin Login":"एडमिन लॉगिन","All":"सभी","Amount":"राशि","Back":"वापस","Bahar jaane ke liye ek baar aur back dabao":"बाहर जाने के लिए एक बार और बैक दबाएं","Benefits":"फायदे","Book Hall":"हॉल बुक करें","Cancel":"रद्द करें","Cart cleared":"कार्ट खाली हो गया","Cash":"कैश","Categories":"कैटेगरी","Clear":"साफ करें","Clear cart":"कार्ट खाली करें","Clear the search":"सर्च हटाएं","Close":"बंद करें","Code":"कोड","Continue":"आगे बढ़ें","Could not load - check the internet":"लोड नहीं हो पाया - इंटरनेट जाँचें","Could not update":"अपडेट नहीं हो पाया","Could not update - the saved list is shown":"अपडेट नहीं हो पाया - सेव की हुई लिस्ट दिखाई जा रही है","Date":"तारीख","Delete":"हटाएं","Delete my account":"मेरा अकाउंट डिलीट करें","Done":"हो गया","Edit":"बदलें","Email":"ईमेल","Enter Admin Link Code":"एडमिन लिंक कोड डालें","Hall Admin Login":"हॉल एडमिन लॉगिन","Hide":"छुपाएं","Home":"होम","How to use":"इस्तेमाल का तरीका","Ingredients":"सामग्री","Loading":"लोड हो रहा है","Loading the products":"प्रोडक्ट्स लोड हो रहे हैं","Mahakal Admin Login":"महाकाल एडमिन लॉगिन","Mahakal Wellness":"महाकाल वेलनेस","Mahakal Wellness logo":"महाकाल वेलनेस लोगो","Message us on WhatsApp":"WhatsApp पर हमें मैसेज करें","Mobile":"मोबाइल","Mobile number":"मोबाइल नंबर","Name":"नाम","Next":"आगे","No":"नहीं","No photo on the website yet":"वेबसाइट पर अभी कोई फोटो नहीं है","No product found for “{0}”. Try another word, or choose All.":"“{0}” के लिए कोई प्रोडक्ट नहीं मिला। कोई और शब्द आज़माएं, या सभी चुनें।","Not available to order":"ऑर्डर के लिए उपलब्ध नहीं","OK":"ठीक है","Offline":"ऑफलाइन","One less":"एक कम","One more":"एक ज़्यादा","Online":"ऑनलाइन","Password":"पासवर्ड","Photo {0}":"फोटो {0}","Photos and details come from":"फोटो और जानकारी इस वेबसाइट से ली गई है:","Photos and details of {0}":"{0} की फोटो और जानकारी","Please wait":"कृपया रुकें","Privacy Policy":"प्राइवेसी पॉलिसी","Product Calculator":"प्रोडक्ट कैलकुलेटर","Product PDF":"प्रोडक्ट PDF","Products":"प्रोडक्ट्स","Products updated":"प्रोडक्ट्स अपडेट हो गए","Products — Mahakal Wellness":"प्रोडक्ट्स — महाकाल वेलनेस","Purchase Product":"प्रोडक्ट खरीदें","Quantity":"मात्रा","Refresh":"रिफ्रेश","Refresh the price list":"प्राइस लिस्ट रिफ्रेश करें","Refresh the products":"प्रोडक्ट्स रिफ्रेश करें","Remove":"हटाएं","Remove {0} from the cart":"{0} को कार्ट से हटाएं","SP Set Maker":"SP सेट मेकर","Save":"सेव करें","Search":"खोजें","Search product or code":"प्रोडक्ट या कोड खोजें","Search products":"प्रोडक्ट्स खोजें","Send to Calculator":"कैलकुलेटर में भेजें","Send to Order Form":"ऑर्डर फॉर्म में भेजें","Show":"दिखाएं","Show or hide code":"कोड दिखाएं या छुपाएं","Show or hide password":"पासवर्ड दिखाएं या छुपाएं","Submit":"सबमिट करें","Tap again to clear the cart":"कार्ट खाली करने के लिए दोबारा टैप करें","The cart is full ({0} different products)":"कार्ट भर गया है ({0} अलग-अलग प्रोडक्ट)","This list was saved {0} days ago, so prices may have changed. Connect to the internet once to get the latest.":"यह लिस्ट {0} दिन पहले सेव हुई थी, इसलिए दाम बदल गए हो सकते हैं। ताज़ा दाम पाने के लिए एक बार इंटरनेट से जुड़ें।","Time":"समय","Total":"कुल","Total DP":"कुल DP","Total MRP":"कुल MRP","Total SP":"कुल SP","Try again":"दोबारा कोशिश करें","View cart":"कार्ट देखें","WELCOME":"स्वागत है","Welcome to Mahakal Wellness":"महाकाल वेलनेस में आपका स्वागत है","Yes":"हां","Your cart":"आपका कार्ट","Your cart ({0} item)":"आपका कार्ट ({0} आइटम)","Your cart ({0} items)":"आपका कार्ट ({0} आइटम)","Your details":"आपकी जानकारी","Your mobile number":"आपका मोबाइल नंबर","Your name":"आपका नाम","Your password":"आपका पासवर्ड","Your wellness, our priority":"आपका वेलनेस, हमारी प्राथमिकता","saved list from {0}":"सेव की हुई लिस्ट {0} की","updated {0}":"अपडेट हुआ {0}","updating":"अपडेट हो रहा है","{0#} item":"{0} आइटम","{0#} items":"{0} आइटम","{0} of {1} products":"{1} में से {0} प्रोडक्ट्स","{0} product removed from your cart (no longer available)":"{0} प्रोडक्ट आपके कार्ट से हटा दिया गया (अब उपलब्ध नहीं)","{0} products":"{0} प्रोडक्ट्स","{0} products removed from your cart (no longer available)":"{0} प्रोडक्ट्स आपके कार्ट से हटा दिए गए (अब उपलब्ध नहीं)","~. The category shown under each product is its category on that website, so you can find the same product there.":"। हर प्रोडक्ट के नीचे दिखाई गई कैटेगरी उसी वेबसाइट की कैटेगरी है, ताकि आप वही प्रोडक्ट वहां भी ढूंढ सकें।","~Could not verify right now — try again.":"अभी जाँच नहीं हो पाई — दोबारा कोशिश करें।","~DP":"DP","~Enter the code.":"कोड डालें।","~Incorrect code.":"गलत कोड।","~Internet is slow. Trying again.":"इंटरनेट धीमा है। दोबारा कोशिश हो रही है।","~MRP":"MRP","~No internet connection. Please try again.":"इंटरनेट कनेक्शन नहीं है। कृपया दोबारा कोशिश करें।","~No internet. This page refreshes by itself when the internet is back.":"इंटरनेट नहीं है। इंटरनेट वापस आते ही यह पेज अपने-आप रिफ्रेश हो जाएगा।","~No product found. Try another word, or choose All.":"कोई प्रोडक्ट नहीं मिला। कोई और शब्द आज़माएं, या सभी चुनें।","~Please enter a valid 10-digit mobile number.":"कृपया सही 10 अंकों का मोबाइल नंबर डालें।","~SP":"SP","~Something went wrong. Please try again.":"कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।","~The cart could not be passed on (this phone does not allow saving). Please add the products there yourself.":"कार्ट आगे नहीं भेजा जा सका (यह फोन सेव करने नहीं देता)। कृपया प्रोडक्ट्स वहां खुद जोड़ें।","~The order form or the calculator opens with these products and quantities.":"ऑर्डर फॉर्म या कैलकुलेटर इन्हीं प्रोडक्ट्स और मात्रा के साथ खुलेगा।","~The products could not be loaded. Check the internet and tap the refresh button.":"प्रोडक्ट्स लोड नहीं हो पाए। इंटरनेट जाँचें और रिफ्रेश बटन दबाएं।","~This page could not load. Please check your internet connection and reload.":"यह पेज लोड नहीं हो पाया। कृपया इंटरनेट कनेक्शन चेक करके पेज दोबारा खोलें।","~WhatsApp":"WhatsApp","~WhatsApp Business":"WhatsApp Business","~You are offline and no product list is saved on this phone yet. Connect to the internet once to load it.":"आप ऑफलाइन हैं और इस फोन में अभी कोई प्रोडक्ट लिस्ट सेव नहीं है। लोड करने के लिए एक बार इंटरनेट से जुड़ें।","~asclepiuswellness.com":"asclepiuswellness.com","Calculator":"कैलकुलेटर"};
   var lang = 'en', started = false, running = false, patched = false, domReady = D.readyState !== 'loading', waitT = 0;
   var origLang = root.getAttribute('lang');
   var FULL, CORE, PATS, REV = null, compiled = false;
@@ -597,6 +600,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   <div class="summary-bar cartbar" id="cartBar" hidden>
     <div class="cb-in">
       <div class="cb-txt"><b id="cbCount">0 items</b><span id="cbSub"></span></div>
+      <button type="button" class="btn btn-outline" id="cbCalc">Calculator</button>
       <button type="button" class="btn btn-gold" id="cbOpen">View cart</button>
     </div>
   </div>
@@ -1022,7 +1026,8 @@ function detailHtml_(p) {
     '<h2 class="pd-name" id="pdTitle">' + escapeHtml(p.name) + '</h2>' +
     '<p class="pd-meta">' + metaHtml_(p) + ' · #' + escapeHtml(p.code) + '</p>' +
     '<div class="pd-pr">' + priceHtml_(p) + '</div>' +
-    '<div class="pd-buy" data-buy="' + escapeHtml(p.code) + '">' + buyHtml_(p.code) + '</div>' +
+    '<div class="pd-act"><div class="pd-buy" data-buy="' + escapeHtml(p.code) + '">' + buyHtml_(p.code) + '</div>' +
+      (p.orderable ? '<button type="button" class="btn btn-outline btn-sm pd-calc" data-act="tocalc">Calculator</button>' : '') + '</div>' +
     secs.map(function (s) { return '<div class="pd-sec"><h3>' + escapeHtml(s[0]) + '</h3><p>' + textHtml_(s[1]) + '</p></div>'; }).join('') +
     (p.pdf ? '<a class="btn btn-outline pd-pdf" href="' + escapeHtml(p.pdf) + '" target="_blank" rel="noopener noreferrer">Product PDF</a>' : '') +
     '</div>';
@@ -1115,14 +1120,22 @@ function clearCart_() {
   CART = []; saveCart_(); codes.forEach(renderBuy_); updateCartUi_(true); toast_('Cart cleared');
 }
 // the cart goes to the order form / calculator: written to the phone, they read it ONCE when they open (and take only products they know)
-function sendTo_(to) {
-  const live = CART.filter(function (l) { return BYCODE[l.code]; });
-  if (!live.length) return;
-  if (!lsSet_(LS_HAND, JSON.stringify(makeHandOff_(live, to, Date.now())))) {
+function handOff_(to, lines) {
+  if (!lsSet_(LS_HAND, JSON.stringify(makeHandOff_(lines, to, Date.now())))) {
     toast_('The cart could not be passed on (this phone does not allow saving). Please add the products there yourself.');
     return;
   }
   location.href = (to === 'calc') ? 'calculator.html' : 'order.html';
+}
+function sendTo_(to) {
+  const live = CART.filter(function (l) { return BYCODE[l.code]; });
+  if (!live.length) return;
+  handOff_(to, live);
+}
+function sendOneToCalc_(code) {                                                   // one product (the quantity it has in the cart, else 1) goes to the calculator
+  if (!BYCODE[code]) return;
+  const l = cartFind_(CART, code);
+  handOff_('calc', [{ code: code, qty: l ? l.qty : 1 }]);
 }
 
 // ---- events
@@ -1135,6 +1148,7 @@ function onClick_(e) {
     if (f !== FILTER) { FILTER = f; renderChips_(); renderList_(); renderStatus_(); window.scrollTo(0, 0); }
   } else if (act === 'open') { if (code) openDetail_(code); }
   else if (act === 'add') { if (code) addOne_(code); }
+  else if (act === 'tocalc') { if (code) sendOneToCalc_(code); }
   else if (act === 'minus') { if (code) changeQty_(code, -1); }
   else if (act === 'plus') { if (code) changeQty_(code, 1); }
   else if (act === 'rm') { if (code) removeLine_(code); }
@@ -1166,6 +1180,7 @@ function init_() {
   qx.addEventListener('click', function () { q.value = ''; QUERY = ''; qx.hidden = true; renderList_(); renderStatus_(); q.focus(); });
   el_('refreshBtn').addEventListener('click', function () { refresh_(true); });
   el_('cbOpen').addEventListener('click', openCart_);
+  el_('cbCalc').addEventListener('click', function () { sendTo_('calc'); });
   el_('ctOrder').addEventListener('click', function () { sendTo_('order'); });
   el_('ctCalc').addEventListener('click', function () { sendTo_('calc'); });
   el_('ctClear').addEventListener('click', clearCart_);
