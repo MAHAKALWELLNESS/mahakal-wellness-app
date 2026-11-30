@@ -324,6 +324,8 @@ html.nl #mainChoices .choice-card,html.nl .code-gate button,html.nl .login-opt{t
 @media screen{
 html.nl{--vh:100vh; --ic:42px; --icTop:12px; --band:calc(var(--icTop) + var(--ic) + 4px); --rowH:clamp(64px, calc((var(--vh) * .718 - 96px - var(--gapY)) / 5), 126px); --gapY:clamp(13px, calc(var(--vh) * .022), 19px);}
 @supports (height:100dvh){html.nl{--vh:100dvh;}}
+/* the SMALLEST visible height (the screen with every bar of Chrome / Android showing): it never changes when Chrome's bottom bar slides away, so the last row can not slip under the Android navigation bar (script mwVhGov checks it) */
+@supports (height:100svh){html.nl{--vh:100svh;}}
 html.nl body{min-height:var(--vh); padding:var(--band) 16px 8px;}
 
 /* ---------- the top band: Install pill (left, only when the browser offers it) and the notification bell (right) ---------- */
@@ -2298,6 +2300,88 @@ html[lang="hi"] #mwNotif .mwn-card.mwn-tight .mwn-title{line-height:1.28;}
 })();
 </script>
 <!-- MW-UX-END -->
+<style id="mwVhStyle">#mainBrand p{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}</style>
+<script id="mwVhGov">
+/* SCREEN HEIGHT of the main page (new look). The style above takes --vh from 100svh = the SMALLEST visible height (the screen with every bar of Chrome / Android showing). It does not grow when Chrome's bottom bar slides away, so the last row can not slip
+   under the Android navigation bar (that is what happened after a reload on some new phones). This script only CHECKS that number against what the browser really reports (innerHeight, less the safe area at the bottom = the part the navigation bar covers): when the real window is shorter than the style thinks (an old phone that
+   does not know svh, a window that was made smaller, a page that extends under the navigation bar) it puts the real height into --vh. It looks again on every resize / turn / return to the app, and a few times after the page has loaded. It never works while somebody is typing.
+   For support: press and hold the WELCOME label for 2 seconds (or tap it 7 times quickly) - a black strip shows the numbers; touch it to close. */
+(function () {
+  'use strict';
+  var D = document, W = window, root = D.documentElement, timer = 0, hist = [], T0 = Date.now(), panel = null, probe = null, envProbe = null, holdT = 0, taps = 0, tapT0 = 0;
+  function sup(u) { try { return !!(W.CSS && CSS.supports && CSS.supports('height', u)); } catch (e) { return false; } }
+  var UNIT = sup('100svh') ? '100svh' : (sup('100dvh') ? '100dvh' : '100vh');
+  function mk(css) { var e = D.createElement('div'); e.setAttribute('aria-hidden', 'true'); e.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;z-index:-1;' + css; (D.body || root).appendChild(e); return e; }
+  function hh(e) { try { return Math.round(e.getBoundingClientRect().height * 10) / 10; } catch (x) { return 0; } }
+  function safeBottom() {                                         // the strip at the bottom that the navigation bar covers while the page extends under it (0 on every phone that does not do that)
+    try { if (!envProbe) envProbe = mk('height:0;padding-bottom:env(safe-area-inset-bottom,0px);'); var v = parseFloat(W.getComputedStyle(envProbe).paddingBottom) || 0; return v > 0 && v < 150 ? v : 0; } catch (e) { return 0; }
+  }
+  function typing() { var a = D.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|button|submit|file|range|color)$/i.test(a.type || ''); }
+  function note(tag, cssH, inH, use) { var v = W.visualViewport; hist.push((Date.now() - T0) + 'ms ' + tag + ' in ' + W.innerWidth + 'x' + inH + (v ? ' vv ' + Math.round(v.height) : '') + ' css ' + cssH + ' use ' + use); if (hist.length > 14) hist.shift(); }
+  function look(tag) {
+    try {
+      if (!probe) probe = mk('height:' + UNIT + ';');
+      if (!root.classList.contains('nl')) return;                    // the old look scrolls: nothing to do
+      var cssH = hh(probe), inH = Math.round(W.innerHeight || root.clientHeight || 0), want = cssH, cur = root.style.getPropertyValue('--vh');
+      if (typing() || root.classList.contains('kb-open')) { note(tag + ' typing', cssH, inH, cur || 'css'); return; }
+      var real = inH - safeBottom();                                 // the part of the window that is really free to use
+      if (cssH > 0 && real > 200 && real < cssH - 1) want = Math.round(real);       // the window really is shorter than the style thinks
+      if (want < cssH - 1) {
+        if (!cur || Math.abs((parseFloat(cur) || 0) - want) >= 2) root.style.setProperty('--vh', want + 'px');
+        if (!root.classList.contains('mw-vhjs')) root.classList.add('mw-vhjs');
+      } else if (cur) { root.style.removeProperty('--vh'); }
+      if (want >= cssH - 1 && root.classList.contains('mw-vhjs')) root.classList.remove('mw-vhjs');
+      note(tag, cssH, inH, want < cssH - 1 ? want + 'px' : 'css');
+      if (panel) draw();
+    } catch (e) { /* the style alone is enough */ }
+  }
+  function later(ms, tag) { clearTimeout(timer); timer = setTimeout(function () { look(tag); }, ms); }
+  function draw() {
+    if (!panel) return;
+    try {
+      var v = W.visualViewport, u = ['100vh', '100dvh', '100svh', '100lvh'].map(function (x) { if (!sup(x)) return x.slice(3, 4) + 'vh -'; var e = mk('height:' + x + ';'), r = hh(e); e.parentNode.removeChild(e); return x.slice(3) + ' ' + r; }).join('  ');
+      var ev = mk('height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0;'), cs = W.getComputedStyle(ev), ep = cs.paddingTop + ' / ' + cs.paddingBottom; ev.parentNode.removeChild(ev);
+      var mm = function (q) { try { return W.matchMedia(q).matches; } catch (e) { return false; } };
+      var mode = mm('(display-mode: fullscreen)') ? 'fullscreen' : mm('(display-mode: standalone)') ? 'standalone' : mm('(display-mode: minimal-ui)') ? 'minimal-ui' : 'browser', cr = /Chrome\/(\d+)/.exec(navigator.userAgent);
+      panel.textContent = [
+        'MW screen check (touch to close)',
+        'inner ' + W.innerWidth + 'x' + W.innerHeight + '  outer ' + W.outerWidth + 'x' + W.outerHeight,
+        'client ' + root.clientWidth + 'x' + root.clientHeight + '  screen ' + screen.width + 'x' + screen.height + '  avail ' + screen.availWidth + 'x' + screen.availHeight,
+        'visual ' + (v ? v.width.toFixed(1) + 'x' + v.height.toFixed(1) + ' scale ' + v.scale + ' top ' + v.offsetTop.toFixed(1) : '-'),
+        'units ' + u, 'safe-area top/bottom ' + ep,
+        '--vh in use: ' + (root.style.getPropertyValue('--vh') || 'style (' + UNIT + ')'),
+        'dpr ' + W.devicePixelRatio + '  ' + mode + '  chrome ' + (cr ? cr[1] : '-') + '  html.' + root.className, '', hist.join('\n')].join('\n');
+    } catch (e) { panel.textContent = 'MW screen check: ' + e; }
+  }
+  function show() {
+    if (panel || !D.body) return;
+    panel = D.createElement('div'); panel.id = 'mwDiag';
+    panel.style.cssText = 'position:fixed;left:6px;right:6px;top:70px;z-index:2147483000;background:rgba(0,0,0,.86);color:#fff;font:11px/1.35 monospace;padding:8px 10px;border-radius:10px;white-space:pre-wrap;word-break:break-all;text-align:left;letter-spacing:0;text-transform:none';
+    panel.addEventListener('click', hide); D.body.appendChild(panel); draw();
+  }
+  function hide() { if (panel && panel.parentNode) panel.parentNode.removeChild(panel); panel = null; }
+  function onPill(e) { var t = e && e.target; return !!(t && t.closest && t.closest('#mainBrand p')); }
+  D.addEventListener('pointerdown', function (e) { if (!onPill(e)) return; clearTimeout(holdT); holdT = setTimeout(function () { if (panel) hide(); else show(); }, 1800); }, true);
+  ['pointerup', 'pointercancel'].forEach(function (n) { D.addEventListener(n, function () { clearTimeout(holdT); }, true); });
+  D.addEventListener('contextmenu', function (e) { if (onPill(e)) e.preventDefault(); });
+  D.addEventListener('click', function (e) {                       // or 7 quick taps (within 4 seconds) on WELCOME
+    if (!onPill(e)) return; var now = Date.now(); if (now - tapT0 > 4000) { tapT0 = now; taps = 0; }
+    taps++; if (taps >= 7) { taps = 0; if (panel) hide(); else show(); }
+  }, true);
+  W.addEventListener('resize', function () { later(60, 'resize'); });
+  W.addEventListener('orientationchange', function () { later(350, 'turn'); });
+  W.addEventListener('pageshow', function () { later(30, 'pageshow'); });
+  W.addEventListener('focus', function () { later(100, 'focus'); });
+  W.addEventListener('load', function () { later(30, 'load'); });
+  D.addEventListener('visibilitychange', function () { if (!D.hidden) later(100, 'visible'); });
+  D.addEventListener('focusout', function () { later(500, 'blur'); });
+  if (W.visualViewport) W.visualViewport.addEventListener('resize', function () { later(80, 'vv'); });
+  try { new MutationObserver(function () { later(30, 'class'); }).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) { /* the events above are enough */ }
+  [0, 150, 500, 1200, 2500, 5000].forEach(function (ms) { setTimeout(function () { look('t' + ms); }, ms); });
+  if (/[?&#]diag=1/.test((location.search || '') + (location.hash || ''))) setTimeout(show, 1200);
+  look('start');
+})();
+</script>
 <script id="mwFitJs">
 /* BIG LETTERS / NARROW PHONE: see the style mwBigText above. This script only MEASURES; when something is wrong it adds the classes mw-b1, mw-b2 (top buttons) and mw-r1 ... mw-r4 (boxes) to <html>, one more each time, and at last
    makes the names a little smaller (--mw-fs), until all is readable. It looks again whenever the size, the language or the words change; it never touches the page while all is well. */
