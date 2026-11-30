@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- MW-FLOOR-START (a phone whose screen is narrower than 320 CSS pixels - the biggest "Display size" setting, or a big zoom: the page is laid out 320 wide and shown smaller, never squeezed into the narrow width; every page is made for 320 and more) -->
+<script>
+(function () {
+  try {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var base = m.getAttribute('content') || '';
+    function fit() {
+      var v = window.visualViewport, w = Math.min(window.screen && screen.width ? screen.width : 9999, v ? v.width * v.scale : (window.innerWidth || 9999)), want = base;
+      if (w > 0 && w < 320) { var s = (w / 320).toFixed(4); want = 'width=320, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=1.0' + (/viewport-fit=cover/.test(base) ? ', viewport-fit=cover' : ''); }
+      if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+    }
+    fit();
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fit(); });
+  } catch (e) { /* the page just stays as it is */ }
+})();
+</script>
+<!-- MW-FLOOR-END -->
 <title>Product Calculator — Mahakal Wellness</title>
 <link rel="manifest" href="manifest-calc.json">
 <meta name="theme-color" content="#132E26">
@@ -287,6 +305,9 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
   .fn .bdg{min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#fff; color:var(--green-800); font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 0 1px var(--line);}
   .fn:not(.on) .bdg{background:var(--green-800); color:#fff; box-shadow:none;}
   @media (max-width:390px){ .fn{padding:10px 10px; gap:4px; font-size:12.5px;} .fn svg.i{display:none;} .tc{padding:12px;} }
+  /* big letters / narrow phone: the three tabs go onto a second row instead of sticking out of the screen (with normal letters they fit on one row, nothing changes) */
+  .fnav{width:max-content; flex-wrap:wrap; justify-content:center; border-radius:26px;}
+  .fn{flex:0 1 auto; max-width:100%; white-space:normal; text-align:center; line-height:1.15; overflow-wrap:anywhere;}
   #legalFoot{text-align:center; margin:10px 16px 6px; font-size:12.5px; color:var(--ink-soft);}
   #legalFoot a{color:inherit; text-decoration:underline;}
   html.embed #legalFoot{display:none;}
@@ -488,9 +509,9 @@ setInterval(function(){if(document.visibilityState==='visible')ask();},window.__
 
   /* the SP target */
   .spt{margin:0 0 12px; padding:11px 14px; border:2px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 4px 14px rgba(60,50,150,.08);}
-  .spt-offrow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
-  .spt-t{grid-column:1 / -1; font-size:13.5px; font-weight:800; color:var(--green-900);}
-  .spt-chip{padding:8px 4px; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--green-800); font-family:inherit; font-size:13.5px; font-weight:800; text-align:center; white-space:nowrap; cursor:pointer;}
+  .spt-offrow{display:flex; flex-wrap:wrap; gap:8px;}  /* 4 equal chips in a row; with big letters the last one goes on a second row instead of being cut */
+  .spt-t{flex:0 0 100%; font-size:13.5px; font-weight:800; color:var(--green-900);}
+  .spt-chip{flex:1 1 3em; padding:8px 4px; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--green-800); font-family:inherit; font-size:13.5px; font-weight:800; text-align:center; white-space:nowrap; cursor:pointer;}
   .spt-in{display:flex; gap:8px; margin-top:10px;}
   .spt-in input{flex:1; min-width:0; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:#fff; font-family:inherit; font-size:15px; font-weight:600;}
   .spt-in input:focus{outline:none; border-color:var(--green-700);}
@@ -963,6 +984,14 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 </script>
 <!-- MW-I18N:END -->
 <style id="mwLangPg">.hdr-top .mw-lang.one{--mw-lang-h:38px;--mw-lang-r:12px;--mw-lang-bg:rgba(255,255,255,.14);--mw-lang-fg:#fff;--mw-lang-line:rgba(255,255,255,.3)}.hdr-title h1,html.nl .hdr-title h1{font-size:clamp(15px,5vw,19px)}html[lang="hi"] .hdr-title p{font-size:12.5px}</style>
+<style id="mwHdrFit">
+/* BIG LETTERS / NARROW PHONE: when the name of the page does not fit between the Back button and the other buttons, it goes on a row of its own under them (the script mwHdrFitJs sets the class hdr-wrap on <html>; with normal letters nothing changes) */
+@media screen{
+html.hdr-wrap .hdr-top{flex-wrap:wrap; row-gap:8px;}
+html.hdr-wrap .hdr-top .hdr-title{order:9; flex:1 1 100%;}
+html.hdr-wrap .hdr-top .hdr-title + *{margin-left:auto;}
+}
+</style>
 <!-- MW-BACKCSS-START (the "Back" button: the same in every page, built by tools/apply_back.py) -->
 <style id="mwBackCss">
   .mw-back{display:inline-flex; align-items:center; gap:6px; flex:none; box-sizing:border-box; min-height:40px; margin:0; padding:0 16px 0 10px; border-radius:999px; border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.18); color:#fff; font-family:inherit; font-size:15px; font-weight:700; line-height:1; letter-spacing:0; text-decoration:none; text-transform:none; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-user-select:none; user-select:none;}
@@ -3127,5 +3156,40 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
 })();
 </script>
 <!-- MW-UX-END -->
+<script id="mwHdrFitJs">
+/* BIG LETTERS / NARROW PHONE: see the style mwHdrFit. It only measures: when a word of the page name does not fit (it would touch the buttons), <html> gets the class hdr-wrap; it looks again when the size, the language or the words change. */
+(function () {
+  'use strict';
+  var D = document, W = window, root = D.documentElement, timer = 0, busy = false;
+  function over(e) {                                         // true = the name does not fit in its box
+    if (!e || !e.getClientRects().length) return false;
+    if (e.scrollWidth > e.clientWidth + 1) return true;
+    var w = D.createTreeWalker(e, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var re = /\S+/g, m; while ((m = re.exec(n.nodeValue))) { var rg = D.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); if (rg.getClientRects().length > 1) return true; } }
+    return false;
+  }
+  function fit() {
+    if (busy) return; busy = true;
+    try {
+      var t = D.querySelector('.hdr-title'), bar = D.querySelector('.hdr-top'); if (!t || !bar) return;
+      root.classList.remove('hdr-wrap');
+      if (!bar.getClientRects().length) return;
+      if (over(t.querySelector('p')) || over(t.querySelector('h1'))) root.classList.add('hdr-wrap');
+    } catch (e) { /* the page stays as it is */ } finally { busy = false; }
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(fit, ms || 60); }
+  fit();
+  W.addEventListener('resize', function () { later(80); });
+  W.addEventListener('orientationchange', function () { later(350); });
+  W.addEventListener('load', function () { later(30); });
+  W.addEventListener('pageshow', function () { later(30); });
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { later(30); });
+  try {
+    var mo = new MutationObserver(function () { later(80); });
+    mo.observe(root, { attributes: true, attributeFilter: ['lang'] });
+    var t2 = D.querySelector('.hdr-title'); if (t2) mo.observe(t2, { subtree: true, childList: true, characterData: true });
+  } catch (e) { /* older browser: the triggers above are enough */ }
+})();
+</script>
 </body>
 </html>

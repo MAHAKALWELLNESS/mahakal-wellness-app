@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- MW-FLOOR-START (a phone whose screen is narrower than 320 CSS pixels - the biggest "Display size" setting, or a big zoom: the page is laid out 320 wide and shown smaller, never squeezed into the narrow width; every page is made for 320 and more) -->
+<script>
+(function () {
+  try {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var base = m.getAttribute('content') || '';
+    function fit() {
+      var v = window.visualViewport, w = Math.min(window.screen && screen.width ? screen.width : 9999, v ? v.width * v.scale : (window.innerWidth || 9999)), want = base;
+      if (w > 0 && w < 320) { var s = (w / 320).toFixed(4); want = 'width=320, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=1.0' + (/viewport-fit=cover/.test(base) ? ', viewport-fit=cover' : ''); }
+      if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+    }
+    fit();
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fit(); });
+  } catch (e) { /* the page just stays as it is */ }
+})();
+</script>
+<!-- MW-FLOOR-END -->
 <title>Mahakal Wellness</title>
 <link rel="manifest" href="manifest-main.json">
 <meta name="theme-color" content="#132E26">
@@ -358,6 +376,35 @@ html.nl .footer-note{margin:clamp(8px, calc(var(--vh) * .016), 16px) 0 auto;}
 
 @media (max-height:590px){html.nl #mainBrand p{display:none;} html.nl{--ic:38px; --icTop:8px; --rowH:clamp(64px, calc((var(--vh) - 232px - var(--gapY)) / 5), 126px);}}
 @media (max-height:500px){html.nl .footer-note{display:none;} html.nl{--rowH:clamp(52px, calc((var(--vh) - 206px - var(--gapY)) / 5), 126px);}}
+}
+</style>
+<style id="mwBigText">
+/* BIG LETTERS / NARROW PHONE (new look, main screen only). The page is made to fit ONE screen with the normal letter size. When the phone's "Font size" is Large / Largest, a name would be cut, broken in the middle of a word or
+   the top buttons would sit on each other: the script mwFitJs (below) then adds ONE class at a time to <html> until everything is readable - and adds nothing at all while all is well (normal letters: the page is exactly as before).
+     mw-b1  the App Tour button is only the "?"            mw-b2  the language switch is ONE round button (it shows the other language)
+     mw-r1  the boxes grow with the letters, the names are never cut, the pictures grow with the letters      mw-r2  Products / SP Set Maker one under the other
+     mw-r3  Book Hall + Rate Us side by side, Contact under them      mw-r4  all three one under the other and no arrow circles
+   --mw-fs  (set by the script only when even mw-r4 is not enough) makes the names and pictures a little smaller, step by step, until every name is whole. */
+@media screen{
+html.nl.mw-b1 #mwTourBtn{width:var(--ic); padding:0; justify-content:center;}
+html.nl.mw-b1 #mwTourBtn .mwt-lbl{display:none;}
+html.nl.mw-b2 #mwLangPill{width:var(--ic); border-radius:calc(var(--ic) / 2);}
+html.nl.mw-b2 #mwLangPill button{min-width:0; width:100%; padding:0;}
+html.nl.mw-b2:not([lang="hi"]) #mwLangPill [data-mw-lang="en"], html.nl.mw-b2[lang="hi"] #mwLangPill [data-mw-lang="hi"]{display:none;}
+
+html.nl.mw-r1 #mainChoices{grid-auto-rows:minmax(var(--rowH), auto);}
+html.nl.mw-r1 #mainChoices .choice-card.bento-purchase,html.nl.mw-r1 #mainChoices .choice-card.bento-products,html.nl.mw-r1 #mainChoices .choice-card.bento-calc,html.nl.mw-r1 #mainChoices .choice-card.bento-spset,html.nl.mw-r1 #mainChoices .choice-card.bento-account,
+html.nl.mw-r1 #mainChoices .choice-card.bento-hall,html.nl.mw-r1 #mainChoices .choice-card.bento-rate,html.nl.mw-r1 #mainChoices .choice-card.bento-contact{height:auto; min-height:var(--rowH); padding-top:8px; padding-bottom:8px;}
+html.nl.mw-r1 #mainChoices .choice-card .choice-title{font-size:calc(14px * var(--mw-fs, 1)); display:block; overflow:visible; -webkit-line-clamp:none; overflow-wrap:break-word;}
+/* the picture grows with the letters (its box is measured in the picture's own letter size) */
+html.nl.mw-r1 #mainChoices .choice-card .choice-icon{width:1.8em; height:1.8em; font-size:calc(18px * var(--mw-fs, 1)); border-radius:.55em;}
+html.nl.mw-r2 #mainChoices .choice-card.bento-products,html.nl.mw-r2 #mainChoices .choice-card.bento-spset{grid-column:1 / -1;}
+html.nl.mw-r3 #mainChoices .choice-card.bento-hall,html.nl.mw-r3 #mainChoices .choice-card.bento-rate{grid-column:span 3;}
+html.nl.mw-r3 #mainChoices .choice-card.bento-contact{grid-column:1 / -1;}
+html.nl.mw-r4 #mainChoices .choice-card.bento-hall,html.nl.mw-r4 #mainChoices .choice-card.bento-rate,html.nl.mw-r4 #mainChoices .choice-card.bento-contact{grid-column:1 / -1; flex-direction:row; justify-content:flex-start; align-items:center; text-align:left; gap:12px; padding-left:clamp(10px, 4vw, 16px); padding-right:clamp(10px, 4vw, 16px);}
+html.nl.mw-r4 #mainChoices .bento-hall .choice-title,html.nl.mw-r4 #mainChoices .bento-rate .choice-title,html.nl.mw-r4 #mainChoices .bento-contact .choice-title{text-align:left;}
+html.nl.mw-r4 #mainChoices .bento-purchase::before,html.nl.mw-r4 #mainChoices .bento-calc::before,html.nl.mw-r4 #mainChoices .bento-account::before{display:none;}
+html.nl.mw-r4 #mainChoices .choice-card.bento-purchase,html.nl.mw-r4 #mainChoices .choice-card.bento-calc,html.nl.mw-r4 #mainChoices .choice-card.bento-account{padding-right:clamp(10px, 4vw, 16px);}
 }
 </style>
 <script id="mwLookEarly">(function(){var SU='https://lrrqdmmugvizkbjfwneb.supabase.co',KEY='sb_publishable_3zfx8Ne9j2cX7-UmwjY4yg_FRE2xxrP',d=document.documentElement,m=document.querySelector('meta[name=theme-color]'),orig=m?m.getAttribute('content'):null,cached=null;
@@ -2251,5 +2298,66 @@ html[lang="hi"] #mwNotif .mwn-card.mwn-tight .mwn-title{line-height:1.28;}
 })();
 </script>
 <!-- MW-UX-END -->
+<script id="mwFitJs">
+/* BIG LETTERS / NARROW PHONE: see the style mwBigText above. This script only MEASURES; when something is wrong it adds the classes mw-b1, mw-b2 (top buttons) and mw-r1 ... mw-r4 (boxes) to <html>, one more each time, and at last
+   makes the names a little smaller (--mw-fs), until all is readable. It looks again whenever the size, the language or the words change; it never touches the page while all is well. */
+(function () {
+  'use strict';
+  var D = document, W = window, root = D.documentElement, timer = 0, busy = false;
+  var ALL = ['mw-b1', 'mw-b2', 'mw-r1', 'mw-r2', 'mw-r3', 'mw-r4'];
+  function $(id) { return D.getElementById(id); }
+  function shown(e) { return !!e && W.getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }
+  function clear() { for (var i = 0; i < ALL.length; i++) root.classList.remove(ALL[i]); root.style.removeProperty('--mw-fs'); }
+  function band() {                                          // true = the buttons of the top band are inside the screen and not on each other
+    var rs = [], ids = ['mwTourBtn', 'mwLangPill', 'notifBellBtn', 'installAppBtn'], i, j, a, b, vw = root.clientWidth;
+    for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (shown(e)) rs.push(e.getBoundingClientRect()); }
+    for (i = 0; i < rs.length; i++) {
+      a = rs[i]; if (a.left < 2 || a.right > vw - 2) return false;
+      for (j = i + 1; j < rs.length; j++) { b = rs[j]; if (a.left < b.right + 3 && b.left < a.right + 3 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) return false; }
+    }
+    return true;
+  }
+  function tiles() {                                         // true = every name is whole, inside its box and clear of the picture
+    var cards = D.querySelectorAll('#mainChoices .choice-card'), i;
+    for (i = 0; i < cards.length; i++) {
+      var c = cards[i]; if (c.id === 'installAppBtn' || !shown(c)) continue;
+      var t = c.querySelector('.choice-title'), ic = c.querySelector('.choice-icon'); if (!t || !ic) continue;
+      var cr = c.getBoundingClientRect(), tr = t.getBoundingClientRect(), ir = ic.getBoundingClientRect();
+      if (tr.left < cr.left - 1 || tr.right > cr.right + 1 || tr.top < cr.top - 1 || tr.bottom > cr.bottom + 1 || t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) return false;
+      if (ir.left < cr.left - 1 || ir.right > cr.right + 1 || ir.top < cr.top - 1 || ir.bottom > cr.bottom + 1) return false;
+      if (ic.scrollHeight > ic.clientHeight * 1.12 + 1 || ic.scrollWidth > ic.clientWidth * 1.12 + 1) return false;     // the picture is a lot bigger than its own box
+      var column = W.getComputedStyle(c).flexDirection === 'column';
+      if (column ? ir.bottom > tr.top + 1 : ir.right > tr.left + 1) return false;
+      var w = D.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;                // a word cut in the middle gives two boxes
+      while ((n = w.nextNode())) { var re = /\S+/g, m; while ((m = re.exec(n.nodeValue))) { var rg = D.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); if (rg.getClientRects().length > 1) return false; } }
+    }
+    return true;
+  }
+  function fit() {
+    if (busy) return; busy = true;
+    try {
+      var m = $('mainChoices'); if (!m || !shown(m) || !root.classList.contains('nl')) return;
+      clear();
+      if (!band()) { root.classList.add('mw-b1'); if (!band()) root.classList.add('mw-b2'); }
+      var lvl = 0;
+      while (!tiles() && lvl < 4) { lvl++; root.classList.add('mw-r' + lvl); }
+      for (var fs = 0.9; fs > 0.5 && !tiles(); fs -= 0.1) root.style.setProperty('--mw-fs', fs.toFixed(2));
+    } catch (e) { /* the page stays as it is */ } finally { busy = false; }
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(fit, ms || 60); }
+  fit();
+  W.addEventListener('resize', function () { later(80); });
+  W.addEventListener('orientationchange', function () { later(350); });
+  W.addEventListener('load', function () { later(30); });
+  W.addEventListener('pageshow', function () { later(30); });
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { later(30); });
+  try {
+    var mo = new MutationObserver(function () { later(80); });
+    mo.observe(root, { attributes: true, attributeFilter: ['lang'] });
+    var mc = $('mainChoices'); if (mc) mo.observe(mc, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['style', 'hidden'] });
+  } catch (e) { /* older browser: the size / language triggers above are enough */ }
+  if (W.ResizeObserver && $('mainChoices')) { try { new W.ResizeObserver(function () { later(60); }).observe($('mainChoices')); } catch (e) { /* ignore */ } }
+})();
+</script>
 </body>
 </html>

@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- MW-FLOOR-START (a phone whose screen is narrower than 320 CSS pixels - the biggest "Display size" setting, or a big zoom: the page is laid out 320 wide and shown smaller, never squeezed into the narrow width; every page is made for 320 and more) -->
+<script>
+(function () {
+  try {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var base = m.getAttribute('content') || '';
+    function fit() {
+      var v = window.visualViewport, w = Math.min(window.screen && screen.width ? screen.width : 9999, v ? v.width * v.scale : (window.innerWidth || 9999)), want = base;
+      if (w > 0 && w < 320) { var s = (w / 320).toFixed(4); want = 'width=320, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=1.0' + (/viewport-fit=cover/.test(base) ? ', viewport-fit=cover' : ''); }
+      if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+    }
+    fit();
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fit(); });
+  } catch (e) { /* the page just stays as it is */ }
+})();
+</script>
+<!-- MW-FLOOR-END -->
 <title>Privacy Policy — Mahakal Wellness</title>
 <meta name="description" content="How the Mahakal Wellness website and app collect, use and protect your information, and how to delete your account.">
 <meta name="theme-color" content="#132E26">
@@ -327,6 +345,14 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   html.nl .mw-back.light:focus-visible{outline-color:#4B3FD0;}
 </style>
 <!-- MW-BACKCSS-END -->
+<style id="mwWrapFix">
+/* BIG LETTERS / NARROW PHONE: a long word (the e-mail address) may break at any letter instead of making the page wider than the screen */
+#emailLink{overflow-wrap:anywhere;}
+/* BIG LETTERS (2 times and more) on a 320 wide phone: logo + name + language switch no longer fit on one line - the language switch goes to a second line (it stays at the right). With normal or moderately big letters
+   the name is only allowed to be as narrow as its longest word (min-content), so everything still stands on ONE line exactly as before. */
+header{flex-wrap:wrap; row-gap:8px;}
+header strong{flex:1 1 0; min-width:min-content;}
+</style>
 </head>
 <body>
 <header><img src="icon-192.png" alt="Mahakal Wellness logo" width="40" height="40"><strong>Mahakal Wellness</strong><span class="mw-lang" id="mwLangPill" translate="no"><button type="button" data-mw-lang="en" aria-label="English">EN</button><button type="button" data-mw-lang="hi" aria-label="हिन्दी">हि</button></span></header>

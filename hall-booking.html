@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- MW-FLOOR-START (a phone whose screen is narrower than 320 CSS pixels - the biggest "Display size" setting, or a big zoom: the page is laid out 320 wide and shown smaller, never squeezed into the narrow width; every page is made for 320 and more) -->
+<script>
+(function () {
+  try {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var base = m.getAttribute('content') || '';
+    function fit() {
+      var v = window.visualViewport, w = Math.min(window.screen && screen.width ? screen.width : 9999, v ? v.width * v.scale : (window.innerWidth || 9999)), want = base;
+      if (w > 0 && w < 320) { var s = (w / 320).toFixed(4); want = 'width=320, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=1.0' + (/viewport-fit=cover/.test(base) ? ', viewport-fit=cover' : ''); }
+      if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+    }
+    fit();
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fit(); });
+  } catch (e) { /* the page just stays as it is */ }
+})();
+</script>
+<!-- MW-FLOOR-END -->
 <title>Hall Booking Request — Mahakal Wellness</title>
 <meta name="theme-color" content="#132E26">
 <link rel="icon" href="icon-192.png">
@@ -438,6 +456,14 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   html.nl .mw-back.light:focus-visible{outline-color:#4B3FD0;}
 </style>
 <!-- MW-BACKCSS-END -->
+<style id="mwRowFix">
+/* NARROW PHONE (320 wide): Date and Time Slot one under the other - side by side the Time Slot box was only about 67 px wide */
+@media screen and (max-width:339px){ .field-row{flex-wrap:wrap;} .field-row .field{flex:1 1 100%;} }
+/* BIG LETTERS: when the boxes of a row do not fit side by side they go one under the other (flex-wrap), and a box is never wider than its row (the date box with 2 times bigger letters was 296 px wide in a 246 px row
+   and made the page wider than the screen). When they fit, nothing changes: the wrap decision looks at the smallest size each box can have. */
+.field-row{flex-wrap:wrap;}
+.field-row .field{max-width:100%;}
+</style>
 </head>
 <body>
   <header class="topbar">

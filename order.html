@@ -3,6 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- MW-FLOOR-START (a phone whose screen is narrower than 320 CSS pixels - the biggest "Display size" setting, or a big zoom: the page is laid out 320 wide and shown smaller, never squeezed into the narrow width; every page is made for 320 and more) -->
+<script>
+(function () {
+  try {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var base = m.getAttribute('content') || '';
+    function fit() {
+      var v = window.visualViewport, w = Math.min(window.screen && screen.width ? screen.width : 9999, v ? v.width * v.scale : (window.innerWidth || 9999)), want = base;
+      if (w > 0 && w < 320) { var s = (w / 320).toFixed(4); want = 'width=320, initial-scale=' + s + ', minimum-scale=' + s + ', maximum-scale=1.0' + (/viewport-fit=cover/.test(base) ? ', viewport-fit=cover' : ''); }
+      if (m.getAttribute('content') !== want) m.setAttribute('content', want);
+    }
+    fit();
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) fit(); });
+  } catch (e) { /* the page just stays as it is */ }
+})();
+</script>
+<!-- MW-FLOOR-END -->
 <title>Place an Order — Mahakal Wellness</title>
 <link rel="manifest" href="manifest-order.json">
 <meta name="theme-color" content="#132E26">
