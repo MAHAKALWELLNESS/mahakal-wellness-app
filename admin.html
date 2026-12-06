@@ -416,6 +416,11 @@
 html:not(.nl) .osort-row .quickbtn.on{background:var(--green-800); color:#fff;}
 .ofm-sum{font-size:12px; color:var(--ink-soft); margin:0 0 8px; line-height:1.4;}
 .ofm-none{font-size:14px; font-weight:700; color:var(--ink-faint);}
+/* the line under the customer of every Official row: the cash memo no. and the bill amount (Cash Memo view: the amount only) */
+.ofm-line{margin-top:3px; line-height:1.35; font-size:12.5px; word-break:break-word;}
+.ofm-line strong{font-weight:800; color:var(--ink);}
+.ofm-line .ofm-amt{color:var(--green-800);}
+.ofm-line .ofm-none{font-size:12.5px;}
 </style>
 <style id="mwListCss">.sps-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:13.5px;cursor:pointer;} .sps-imp{border-top:1px solid var(--line);padding:10px 0;} .receipt-meta .rcpt-no,.receipt-meta .rcpt-memo{font-size:15px;font-weight:800;color:var(--green-900);} .rcpt-name{font-weight:800;font-size:14px;color:var(--green-900);} .receipt-meta{flex-wrap:wrap;gap:2px 10px;} [data-pdf-capturing="1"] .screen-only{display:none !important;} @media print{.screen-only{display:none !important;}} .quickbtn.on{background:var(--green-700);color:#fff;border-color:var(--green-700);} .date-filter{margin-top:8px;} .memo-note{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--gold-100);font-size:12.5px;color:var(--ink);} .memo-note a{color:var(--green-800);font-weight:700;}</style>
 <style id="webSyncCss">
@@ -11031,7 +11036,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   let officialSortBy_ = 'memo', officialSortDir_ = 'desc';
   let officialMemoRows_ = [], officialMemoQuery_ = '', officialMemoSearchDebounce_ = null;
   let OFFICIAL_PAGE_ = 1000;                    // the database sends at most 1000 rows per request: a longer list is read page by page
-  const OFFICIAL_MEMO_COLS_ = 'invoice_no, invoice_date, customer_name, total_dp, total_sp, cash_memo_no, cash_memo_more';      // only what the list shows (the whole bill row is much heavier on a long date range)
+  const OFFICIAL_MEMO_COLS_ = 'invoice_no, invoice_date, customer_name, total_dp, total_sp, cash_memo_no, cash_memo_more, customer_type, net_amount, transport_charges';      // only what the list shows (the whole bill row is much heavier on a long date range); the last three make the bill amount (billGrand_)
   try { const sv = String(localStorage.getItem('mwOfficialSort') || '').split(':'); if ((sv[0] === 'memo' || sv[0] === 'date') && (sv[1] === 'asc' || sv[1] === 'desc')) { officialSortBy_ = sv[0]; officialSortDir_ = sv[1]; } } catch (e) { /* nothing saved: the default stays */ }
 
   function switchOfficialView_(name) {
@@ -11077,7 +11082,13 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
   }
   function officialBillRow_(h, used) {
     return { invoiceNo: h.invoice_no, date: h.invoice_date, customer: h.customer_name, totalDP: h.total_dp, totalSP: h.total_sp, usedSP: used, remainingSP: h.total_sp - used,
-      memo: String(h.cash_memo_no || '').trim(), more: String(h.cash_memo_more || '').trim() };
+      memo: String(h.cash_memo_no || '').trim(), more: String(h.cash_memo_more || '').trim(), amount: billGrand_(h) };      // amount = the bill amount, worked out like every other bill list does
+  }
+  // the cash memo numbers of one bill, as they stand on it ("1011, 1012"; '' = none)
+  function officialMemoText_(r) {
+    const out = []; if (r.memo) out.push(r.memo);
+    String(r.more || '').split(/\s*,\s*/).forEach(function (m) { m = m.trim(); if (m) out.push(m); });
+    return out.join(', ');
   }
   async function loadOfficialMemos_() {
     const my = ++officialMemoReq_, box = document.getElementById('officialList');
@@ -11169,7 +11180,8 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     box.innerHTML = '<p class="ofm-sum" id="officialMemoSummary">' + sum + '</p>' + entries.map(function (r) {
       const complete = r.remainingSP <= 0.0001;
       return '<div class="list-row' + sharedInvRowClass_(r.invoiceNo) + '" data-inv="' + escapeHtml(r.invoiceNo) + '"><div style="min-width:0;"><div class="cm-num' + (r.memo ? '' : ' ofm-none') + '">' + (r.memo ? escapeHtml(r.memo) : 'No cash memo no.') + '</div>' +
-        '<div class="result-meta">' + escapeHtml(r.invoiceNo) + ' · ' + escapeHtml(r.customer || 'Walk-in') + ' · ' + escapeHtml(fmtDayIst_(r.date)) + (r.also.length ? ' · <strong>also ' + r.also.map(function (m) { return escapeHtml(m); }).join(', ') + '</strong>' : '') + '</div></div>' +
+        '<div class="result-meta">' + escapeHtml(r.invoiceNo) + ' · ' + escapeHtml(r.customer || 'Walk-in') + ' · ' + escapeHtml(fmtDayIst_(r.date)) + (r.also.length ? ' · <strong>also ' + r.also.map(function (m) { return escapeHtml(m); }).join(', ') + '</strong>' : '') + '</div>' +
+        '<div class="result-meta ofm-line"><strong class="ofm-amt">' + money(r.amount) + '</strong></div></div>' +
         '<div style="text-align:right;flex:none;"><div class="cart-amount"><div class="amt">' + trimNum(r.remainingSP) + ' SP left</div><div class="pts">of ' + trimNum(r.totalSP) + ' total</div></div>' +
         '<span class="badge ' + (complete ? 'badge-paid' : 'badge-partial') + '">' + (complete ? 'Complete' : 'Pending') + '</span>' + sharedInvBadge_(r.invoiceNo) + '</div></div>';
     }).join('');
@@ -11205,7 +11217,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     (invoices || []).forEach(function (h) {
       const used = spUsedByInvoice[h.invoice_no] || 0;
       const remaining = h.total_sp - used;
-      if (remaining > 0.0001) rows.push({ invoiceNo: h.invoice_no, date: h.invoice_date, customer: h.customer_name, totalDP: h.total_dp, totalSP: h.total_sp, usedSP: used, remainingSP: remaining });
+      if (remaining > 0.0001) rows.push(officialBillRow_(h, used));
     });
     renderOfficialList(rows);
   }
@@ -11239,7 +11251,7 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
       if (my !== officialBillReq_ || officialView_ !== 'bill') return;
       const rows = (invoices || []).map(function (h) {
         const used = spUsedByInvoice[h.invoice_no] || 0;
-        return { invoiceNo: h.invoice_no, date: h.invoice_date, customer: h.customer_name, totalDP: h.total_dp, totalSP: h.total_sp, usedSP: used, remainingSP: h.total_sp - used };
+        return officialBillRow_(h, used);
       });
       renderOfficialList(rows);
     }, 250);
@@ -11250,8 +11262,9 @@ html[lang="hi"] body,html[lang="hi"] body *{letter-spacing:normal !important}
     if (!rows || !rows.length) { box.innerHTML = '<div class="empty-cart">Nothing here.</div>'; return; }
     box.innerHTML = rows.map(function (r) {
       const dateStr = new Date(r.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
-      const complete = r.remainingSP <= 0.0001;
-      return '<div class="list-row' + sharedInvRowClass_(r.invoiceNo) + '" data-inv="' + r.invoiceNo + '"><div><div class="result-name">' + r.invoiceNo + '</div><div class="result-meta">' + escapeHtml(r.customer || 'Walk-in') + ' · ' + dateStr + '</div></div>' +
+      const complete = r.remainingSP <= 0.0001, memos = officialMemoText_(r);
+      return '<div class="list-row' + sharedInvRowClass_(r.invoiceNo) + '" data-inv="' + r.invoiceNo + '"><div style="min-width:0;"><div class="result-name">' + r.invoiceNo + '</div><div class="result-meta">' + escapeHtml(r.customer || 'Walk-in') + ' · ' + dateStr + '</div>' +
+        '<div class="result-meta ofm-line">' + (memos ? '<span>Cash memo</span> <strong>' + escapeHtml(memos) + '</strong>' : '<span class="ofm-none">No cash memo no.</span>') + ' · <strong class="ofm-amt">' + money(r.amount) + '</strong></div></div>' +
         '<div style="text-align:right;"><div class="cart-amount"><div class="amt">' + trimNum(r.remainingSP) + ' SP left</div><div class="pts">of ' + trimNum(r.totalSP) + ' total</div></div>' +
         '<span class="badge ' + (complete ? 'badge-paid' : 'badge-partial') + '">' + (complete ? 'Complete' : 'Pending') + '</span>' + sharedInvBadge_(r.invoiceNo) + '</div></div>';
     }).join('');
